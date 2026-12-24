@@ -1,13 +1,16 @@
-import json,re,sys,numpy as np,soundfile as sf
+import json,re,numpy as np,soundfile as sf
 from kokoro_onnx import Kokoro
-st=json.load(open('story.json'));k=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin');out=[];W=[];t=0
-for s in re.findall(r'[^.!?]+[.!?]+',' '.join(st['shots'])):
-    a,sr=k.create(s.strip(),voice=st['voice'],speed=st['speed'],lang='en-us')
-    nz=np.where(abs(a)>.01)[0];a=a[max(0,nz[0]-200):nz[-1]+900];d=len(a)/sr;w=s.split();c=[len(x)+2+(4 if x[-1] in ',' else 0) for x in w];p=0
-    for x,n in zip(w,c):W.append([x,t+d*p/sum(c),t+d*(p+n)/sum(c)]);p+=n
-    out+=[a,np.zeros(int(sr*st['gap']))];t+=d+st['gap']
-out.append(np.zeros(int(sr*.7)));t+=.7;i=0;S=[]
-for x in st['shots']:S.append(W[i][1]);i+=len(x.split())
-S[0]=0;f=[round(s*30) for s in S]+[round(t*30)]
-json.dump(dict(frames=f,words=W,total=f[-1]),open('timing.json','w'));sf.write('voice.wav',np.concatenate(out),sr)
-print(f[-1]/30,'s avg',round(f[-1]/30/len(S),2),'max',max(b-a for a,b in zip(f,f[1:]))/30)
+st=json.load(open('story.json'));k=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin');out=[];W=[];TK=[];F=[0];t=0;sr=24000
+for sh in st['shots']:
+    out.append(np.zeros(int(.08*sr)));t+=.08
+    for who,text,pause in sh:
+        v,sp,pt=st['voices'][who];P=re.findall(r'[^.!?]+[.!?]+',text)
+        for j,s in enumerate(P):
+            raw=s.split();a,_=k.create(s.replace('*','').strip(),voice=v,speed=sp,lang='en-gb' if v[0]=='b' else 'en-us')
+            if pt!=1:a=np.interp(np.arange(0,len(a)-1,pt),np.arange(len(a)),a)
+            nz=np.where(abs(a)>.012)[0];a=a[max(0,nz[0]-240):nz[-1]+1400];a=a/abs(a).max()*.85;d=len(a)/sr
+            c=[len(x.strip('*'))+2+(4 if x[-1]==',' else 0) for x in raw];p=0
+            for x,n in zip(raw,c):W.append([x.replace('*',''),t+d*p/sum(c),t+d*(p+n)/sum(c),'*' in x,who]);p+=n
+            TK.append([who,t,t+d-.05]);out.append(a);t+=d;g=pause if j==len(P)-1 else .22;out.append(np.zeros(int(g*sr)));t+=g
+    F.append(round(t*30))
+json.dump(dict(frames=F,words=W,talk=TK,total=F[-1]),open('timing.json','w'));sf.write('voice.wav',np.concatenate(out),sr);print(F[-1]/30,[round((b-a)/30,1) for a,b in zip(F,F[1:])])
