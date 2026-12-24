@@ -19,9 +19,6 @@ for j in range(int(n/sr/b*2)):
     if j%4==2:add(t,noise(.12,1500,8000)*np.exp(-tt(.12)*32),.09)
     add(t,pluck(220*2**(c[j%3]/12)),.05)
     if j%8==0:add(t,pluck(55*2**(c[0]/12)),.17)
-for a in F[1:-1]:add(max(0,a-.1),whoosh(),.10)
-for s,g in[(3,.35),(8,.3),(13,.75),(15,.5),(16,.5),(17,.4),(24,.6)]:add(F[s],boom(),g)
+# No sounds on cuts. Only real events in the story get one: here, the giant's fist landing.
 add(F[21]+(F[22]-F[21])*.42,boom(1.8),1.0)
-for i,q in enumerate([523,659,784,1047]):add(F[24]+i*.07,bell(q),.10)
-for s in(1,9,25,26):add(F[s]+.1,bell(880 if s!=9 else 392),.09)
 m=o[:n]+v/abs(v).max()*.9;sf.write('mix.wav',np.tanh(m*.95),sr)
