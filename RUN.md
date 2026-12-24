@@ -2,9 +2,9 @@
 
 1. Read stories.md. Invent a rule and a plot that are clearly different from all of them.
 2. `cd tools3d && ./setup.sh`
-3. Style: 3D blocky fantasy characters, glowing magic, dramatic skies, one big word at a time. Put the new narration in story.json, one phrase per shot, and write shots.js again for the new story: one function per shot. lib.js has people, houses, a castle, a giant, numbers, magic circles, sparks, dust and lightning; add new things to it. Never copy characters from other videos. In mix.py, change the shot numbers of the booms, bells and quiet part to fit.
+3. Style: 3D blocky fantasy characters, glowing magic, dramatic skies, one big word at a time. Put the new narration in story.json, one phrase per shot, and write shots.js again for the new story: one function per shot. lib.js has people, houses, a castle, a giant, numbers, magic circles, sparks, dust and lightning; add new things to it. This look is the quality bar asked for by the owner: blocky bodies, big square sleeves, layered gold shoulders, long patterned coats, layered anime hair, detailed eyes, textured town, focus blur. Keep it or make it better. Design new characters each time and never copy characters from other videos. In mix.py, change the shot numbers of the booms, bells and quiet part to fit.
 4. `./build.sh --still`, then look at sheet.jpg. Fix anything cut off, hidden, too bright or unreadable.
-5. `./build.sh out.mp4` (about 7 minutes; run it in the background and wait).
+5. `./build.sh out.mp4` (about 30 to 40 minutes; run it in the background and wait; it resumes if stopped, as long as you run `python3 film.py` again and not build.sh).
 6. `../tools/publish.sh out.mp4 short-slug` prints the public link.
 
 ## Story format

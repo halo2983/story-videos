@@ -6,7 +6,7 @@ const BAKER={coat:'#f0e3cf',trim:'#d98a3a',style:'short',hair:'#6b3a1e',chef:1,b
 const put=(sc,o,x,y,z,ry=0,s=1)=>{const p=person(o);p.position.set(x,y,z);p.rotation.y=ry;p.scale.setScalar(s);sc.add(p);return p};
 const cam=(c,a,b,l,m,fov=42)=>(t,u)=>{const e=1-(1-u)**2.4,q=(p,r)=>p+(r-p)*e;c.fov=fov;c.position.set(q(a[0],b[0]),q(a[1],b[1]),q(a[2],b[2]));c.lookAt(q(l[0],m[0]),q(l[1],m[1]),q(l[2],m[2]));c.position.x+=Math.sin(t*2.3)*.03};
 const shake=(c,t,k)=>{c.position.x+=Math.sin(t*71)*k;c.position.y+=Math.cos(t*83)*k};
-const bob=(p,t,k=0)=>{if(p.num)p.num.position.y=6.5+Math.sin(t*3+k)*.12};
+const bob=(p,t,k=0)=>{if(p.num)p.num.position.y=6.95+Math.sin(t*3+k)*.12};
 const C3='#5ff0ff',GO='#ffc62e',RE='#ff3355';
 export const S=[
 (sc,c)=>{world(sc,'sun');town(sc);const e=embers(sc);const P=[[-3,-4],[2.6,-1],[-1.6,3],[3.2,-9],[-3.4,-12],[.6,-7]].map(([x,z],i)=>tag(put(sc,F[i],x,0,z,x>0?-.4:.4),['3','5','2','3','4','3'][i],C3));const k=cam(c,[0,9,17],[0,5,12],[0,7,-10],[0,6,-10],50);return(t,u)=>{e(t);P.forEach((p,i)=>{p.walk(t+i);bob(p,t,i)});k(t,u)}},
