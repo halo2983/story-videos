@@ -4,3 +4,16 @@ tools/*.onnx
 tools/*.json
 tools/*.mp4
 __pycache__/
+tools3d/node_modules/
+tools3d/v/
+tools3d/*.bin
+tools3d/*.onnx
+tools3d/*.wav
+tools3d/*.jpg
+tools3d/*.mp4
+tools3d/*.ttf
+tools3d/b.js
+tools3d/p.html
+tools3d/l.txt
+tools3d/timing.json
+tools3d/package*.json
