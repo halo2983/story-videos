@@ -1,0 +1,237 @@
+{
+"title": "In this town, nobody has ever seen the narrator",
+"deep": [
+0,
+1
+],
+"chunk": 3,
+"voices": {
+"N0": [
+5,
+1.0,
+1.0
+],
+"N": [
+5,
+1.0,
+1.0
+],
+"S": [
+5,
+0.96,
+1.0
+],
+"sam": [
+5,
+0.98,
+1.05
+],
+"tom": [
+7,
+1.08,
+1.08
+],
+"mary": [
+4,
+1.05,
+1.0
+],
+"lily": [
+1,
+0.97,
+1.17
+]
+},
+"shots": [
+[
+[
+"N0",
+"In this town, nobody has ever seen the *narrator.",
+0.4
+]
+],
+[
+[
+"N",
+"You can hear me. *Everybody can. I tell them what happens next.",
+0.4
+]
+],
+[
+[
+"N",
+"That's Tom. Tom is about to drop his *sandwich.",
+0.7
+]
+],
+[
+[
+"tom",
+"Every single *day!",
+0.4
+]
+],
+[
+[
+"N",
+"Mary is in love with the *postman.",
+0.15
+],
+[
+"mary",
+"*Shh!",
+0.4
+]
+],
+[
+[
+"N",
+"The mayor has asked me to stop talking about his *wig.",
+0.6
+]
+],
+[
+[
+"N",
+"I'm very good at my *job.",
+0.6000000000000001
+]
+],
+[
+[
+"S",
+"But nobody ever says good *morning to me.",
+0.6
+]
+],
+[
+[
+"S",
+"And then, there's *Lily.",
+0.7
+]
+],
+[
+[
+"lily",
+"Where *are you?",
+0.4
+]
+],
+[
+[
+"N",
+"She looked behind the clock. She looked inside the *cow.",
+0.5
+]
+],
+[
+[
+"N",
+"Lily was getting tired. She went *home.",
+0.2
+],
+[
+"lily",
+"No I *didn't.",
+0.4
+]
+],
+[
+[
+"N",
+"Lily gave *up.",
+0.2
+],
+[
+"lily",
+"Nope.",
+0.7
+]
+],
+[
+[
+"S",
+"That never happens. *Everybody does what I say.",
+0.5
+]
+],
+[
+[
+"lily",
+"Are you *lonely?",
+1.1
+]
+],
+[
+[
+"S",
+"The narrator was not *lonely.",
+0.6
+]
+],
+[
+[
+"S",
+"The narrator was *fine.",
+0.8999999999999999
+]
+],
+[
+[
+"lily",
+"You're not very good at *lying.",
+0.5
+]
+],
+[
+[
+"S",
+"Lily walked across the square. She climbed two hundred *stairs.",
+0.4
+]
+],
+[
+[
+"S",
+"She found a very small *door.",
+0.7
+]
+],
+[
+[
+"lily",
+"Found *you.",
+1.1
+]
+],
+[
+[
+"sam",
+"Hi. I'm *Sam.",
+0.6
+]
+],
+[
+[
+"lily",
+"Good morning, *Sam.",
+1.1
+]
+],
+[
+[
+"N",
+"Tom still drops his sandwich. But now there's two of us *laughing.",
+0.6
+]
+],
+[
+[
+"S",
+"So if you can hear me. Say good *morning.",
+0.9
+]
+]
+]
+}
