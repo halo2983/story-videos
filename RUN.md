@@ -2,14 +2,15 @@
 
 1. Read stories.md. Invent a rule and a plot that are clearly different from all of them.
 2. `cd tools3d && ./setup.sh`
-3. Follow the owner's format exactly. It comes from two example videos he chose:
-   - Framing: one person in the middle of the frame, seen from the waist up, camera at eye level. The head with its hair fills about half to two thirds of the width, and the eyes sit about 40% down from the top. Use shot() in shots.js for this. The camera is almost still, with one slow push in. A closer push for a shock.
-   - Wide shots only to set a scene, at most about 1 in 5. Two people side by side only when something passes between them.
-   - Clean, bright, simple backgrounds with one idea behind each person (a shelf, a menu board), a different colour for each person, and a counter or table along the bottom. Never a big building or a crowd behind a face.
-   - People from lib2.js: man() and dog(). Round heads, soft layered hair, simple funny faces: flat, calm, happy, shock, angry, frown, squig, cry. Give each new character new hair, colours and clothes.
-   - Captions: one word at a time, small bold capitals about 70% down, white with a black outline, key words pink (put * before the word in story.json). A small tag at the top: the episode, or the time in a flashback. Flashbacks are in faded brown. overlay.json holds the tags, the flashback shots and the pop-up meters.
-   - The voice is first person, dry and funny. Side characters speak their own lines.
-   - story.json: one list per shot, each line is [who, text, pause after]. shots.js: write it again for every story. mix.py: set the music level and place sounds for each shot. Never put a sound effect on a cut.
+3. Follow the owner's base format. It comes from the example he chose on 24 December 2026 (a loud arena comedy with block people). shots.js, lib3.js and story.json are a finished example of it ("your weapon chooses you").
+   - World: a place full of life with strong colour: blue sky, warm orange buildings, a cheering crowd, banners, strong blue light on one side and warm light on the other. Night or red light for special moments. lib3.js has arena(), crowd, props and effects. Build a new place for each new story world (a school, a market, a ship) with the same light and energy.
+   - People: dude() in lib3.js. Block people with bending arms and knees, hands, thick layered hair, glossy clothes or armour. New hair, colours and clothes for each character.
+   - Faces are big and funny: scream, smug, hero, flat, laugh, evil, grin, calm. Use a different one in nearly every shot.
+   - Bodies act: every shot has a pose or movement (jumping, shaking, pointing, bowing, running), never just standing.
+   - Camera: always moving gently, low angles, tilts, very close faces for shock, wide shots for jokes, sometimes over a shoulder. Keep faces and props inside the frame, and above the captions.
+   - Captions: one lowercase word at a time, round and white with a black outline, about 68% down. No tags or pop-ups unless the story needs them.
+   - Story: first person, fast, dry and funny. A silly problem that keeps getting bigger, a surprise win, then a last twist. Side characters speak their own lines in their own voices.
+   - mix.py: set the music and crowd level for each stretch, with silence before a joke. Never put a sound effect on a cut; only things that happen in the story make a sound.
    - Never copy characters, stories or voices from other videos.
 4. `./build.sh --still`, then look at sheet.jpg. Fix anything cut off, hidden, too bright or unreadable.
 5. `./build.sh out.mp4` (about 45 to 60 minutes; run it in the background and wait; it resumes if stopped, as long as you run `python3 film.py` again and not build.sh).
