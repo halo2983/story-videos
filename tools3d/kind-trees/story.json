@@ -1,0 +1,217 @@
+{
+"title": "In this town, every kind thing you do plants a tree",
+"deep": [
+0,
+3,
+7,
+10,
+11,
+17,
+18,
+24
+],
+"voices": {
+"N0": [
+5,
+1.0,
+1.0
+],
+"N": [
+5,
+1.05,
+1.0
+],
+"S": [
+5,
+0.98,
+1.0
+],
+"hero": [
+5,
+1.02,
+1.05
+],
+"old": [
+9,
+1.0,
+1.0
+]
+},
+"shots": [
+[
+[
+"N0",
+"In this town, every kind thing you do plants a *tree.",
+0.35
+]
+],
+[
+[
+"N",
+"Hold a door. *Tree.",
+0.4
+]
+],
+[
+[
+"N",
+"Give away your last fry. *Tree.",
+0.4
+]
+],
+[
+[
+"N",
+"My mum has *forty.",
+0.4
+]
+],
+[
+[
+"N",
+"My teacher has two. And one of them is a *bush.",
+0.4
+]
+],
+[
+[
+"N",
+"The mayor bought *plastic ones.",
+0.6
+]
+],
+[
+[
+"N",
+"And then, there's Mister *Grey.",
+0.45
+]
+],
+[
+[
+"N",
+"He lives alone, by the forest. No garden. No trees. *Nothing.",
+0.4
+]
+],
+[
+[
+"old",
+"Get off my *grass!",
+0.35
+]
+],
+[
+[
+"N",
+"So everybody knew. He was the meanest man in *town.",
+0.45
+]
+],
+[
+[
+"S",
+"But one night, my ball rolled into the *forest.",
+0.4
+]
+],
+[
+[
+"S",
+"And I saw him. With a *flashlight.",
+0.5
+]
+],
+[
+[
+"S",
+"He wasn't hiding. He was *watering.",
+0.6
+]
+],
+[
+[
+"S",
+"Every tree had a little *tag.",
+0.4
+]
+],
+[
+[
+"S",
+"Paid for a stranger's *lunch.",
+0.35
+]
+],
+[
+[
+"S",
+"Fixed a bike. Never said *who.",
+0.35
+]
+],
+[
+[
+"S",
+"Sat next to someone who was *sad.",
+0.55
+]
+],
+[
+[
+"S",
+"I looked *up. There were *thousands.",
+0.6
+]
+],
+[
+[
+"S",
+"The whole forest was *his.",
+1.1
+]
+],
+[
+[
+"hero",
+"Why didn't you *tell anyone?",
+0.6
+]
+],
+[
+[
+"old",
+"Then it wouldn't be *kind, would it?",
+0.9
+]
+],
+[
+[
+"N",
+"So the next morning, I made him a *sandwich.",
+0.4
+]
+],
+[
+[
+"N",
+"And right there, next to his empty house, my first tree *grew.",
+0.8
+]
+],
+[
+[
+"N",
+"He yelled at me for standing on the *grass.",
+0.5
+]
+],
+[
+[
+"S",
+"So. How big is *your forest?",
+0.8
+]
+]
+]
+}

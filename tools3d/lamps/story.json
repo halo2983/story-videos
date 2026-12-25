@@ -1,0 +1,214 @@
+{
+"title": "In this town, your lamp turns on when somebody misses you",
+"deep": [
+5,
+6,
+18,
+19
+],
+"chunk": 3,
+"voices": {
+"N0": [
+5,
+1.0,
+1.0
+],
+"N": [
+5,
+1.05,
+1.0
+],
+"S": [
+5,
+0.98,
+1.0
+],
+"gran": [
+1,
+0.97,
+1.0
+],
+"leo": [
+7,
+1.08,
+1.1
+]
+},
+"shots": [
+[
+[
+"N0",
+"In this town, when somebody misses you, your lamp turns *on.",
+0.4
+]
+],
+[
+[
+"N",
+"My neighbour leaves her dog, for two minutes. *Click. Click. Click.",
+0.4
+]
+],
+[
+[
+"N",
+"The coolest girl in school has to sleep in *sunglasses.",
+0.45
+]
+],
+[
+[
+"N",
+"The mayor's lamp has never turned on. He says it's *broken.",
+0.55
+]
+],
+[
+[
+"N",
+"So every night, the whole town *glows.",
+0.4
+]
+],
+[
+[
+"S",
+"Except my *house.",
+0.7
+]
+],
+[
+[
+"S",
+"My best friend Leo moved away, last *summer.",
+0.45
+]
+],
+[
+[
+"S",
+"I missed him every single *day.",
+0.5
+]
+],
+[
+[
+"S",
+"But my lamp never turned on. Not *once.",
+0.6
+]
+],
+[
+[
+"N",
+"So I said, fine. I won't miss him *either.",
+0.4
+]
+],
+[
+[
+"N",
+"I took down his drawing. I ate lunch with a *plant.",
+0.45
+]
+],
+[
+[
+"N",
+"The plant was not a good *listener.",
+0.5
+]
+],
+[
+[
+"S",
+"Then last night, my grandma came to *visit.",
+0.4
+]
+],
+[
+[
+"gran",
+"Why is it so *dark in here?",
+0.5
+]
+],
+[
+[
+"S",
+"She climbed on a chair. And she looked at my *lamp.",
+0.5
+]
+],
+[
+[
+"gran",
+"Oh, honey. This bulb is burnt *out.",
+0.8
+]
+],
+[
+[
+"S",
+"She put in a new one. And, *click.",
+0.5
+]
+],
+[
+[
+"S",
+"It was the brightest light I have ever *seen.",
+0.6
+]
+],
+[
+[
+"S",
+"It was him. It was always *him. Every single day.",
+1.0
+]
+],
+[
+[
+"S",
+"So I called *him.",
+0.3
+]
+],
+[
+[
+"leo",
+"Finally! I haven't slept since *July!",
+0.5
+]
+],
+[
+[
+"N",
+"And the mayor? We checked his bulb *too.",
+0.4
+]
+],
+[
+[
+"N",
+"It was *fine.",
+0.8
+]
+],
+[
+[
+"S",
+"So now I miss him a little bit. On *Tuesdays.",
+0.8
+]
+],
+[
+[
+"S",
+"And you? Go check your *bulb.",
+0.9
+]
+]
+]
+}

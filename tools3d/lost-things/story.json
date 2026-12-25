@@ -1,0 +1,230 @@
+{
+"title": "In this town, everything you lose walks home at midnight",
+"chunk": 3,
+"deep": [
+0,
+1,
+2,
+4,
+6,
+9,
+20,
+21
+],
+"voices": {
+"N0": [
+5,
+1.02,
+1.0
+],
+"N": [
+5,
+1.12,
+1.0
+],
+"S": [
+5,
+1.0,
+1.0
+],
+"hero": [
+5,
+1.0,
+1.04
+],
+"kid": [
+1,
+1.0,
+1.16
+]
+},
+"shots": [
+[
+[
+"N0",
+"In this town, everything you lose walks home at *midnight.",
+0.3
+]
+],
+[
+[
+"N",
+"Socks. *Keys.",
+0.3
+]
+],
+[
+[
+"N",
+"Last week, Mister Henderson's *hair came back.",
+0.2
+]
+],
+[
+[
+"N",
+"It looked *angry.",
+0.5
+]
+],
+[
+[
+"N",
+"My neighbour lost her umbrella. It came back with a *boyfriend.",
+0.4
+]
+],
+[
+[
+"N",
+"Somebody's homework came back. It still got a *D.",
+0.45
+]
+],
+[
+[
+"N",
+"One lady lost her temper. We don't go near that *house.",
+0.45
+]
+],
+[
+[
+"N",
+"So we all sleep with the front door *open.",
+0.35
+]
+],
+[
+[
+"S",
+"But last night, something *knocked.",
+1.15
+]
+],
+[
+[
+"S",
+"Lost things never *knock.",
+0.6
+]
+],
+[
+[
+"S",
+"I opened the door. And I looked *down.",
+0.45
+]
+],
+[
+[
+"S",
+"It was a kid. Dinosaur pajamas. Missing *tooth.",
+0.35
+]
+],
+[
+[
+"S",
+"*My missing tooth.",
+0.55
+]
+],
+[
+[
+"S",
+"It was me. Age *seven.",
+0.6
+]
+],
+[
+[
+"hero",
+"Buddy, are you *lost?",
+0.55
+]
+],
+[
+[
+"S",
+"He looked past me, at my *room.",
+0.35
+]
+],
+[
+[
+"S",
+"No drawings. No *dinosaurs.",
+0.25
+],
+[
+"S",
+"Just a laptop, and a pile of *bills.",
+0.5
+]
+],
+[
+[
+"kid",
+"You said we'd be an *astronaut.",
+0.55
+]
+],
+[
+[
+"hero",
+"I know, buddy. I got *busy.",
+0.7
+]
+],
+[
+[
+"kid",
+"Do we still like *dinosaurs?",
+0.35
+]
+],
+[
+[
+"hero",
+"I forgot to *check.",
+0.7
+]
+],
+[
+[
+"kid",
+"It's okay. I'm not *lost.",
+0.6
+]
+],
+[
+[
+"kid",
+"I'm here to pick *you up.",
+1.3
+]
+],
+[
+[
+"S",
+"So I took his hand. Past the socks. Past the keys. Past the hair, which is still *angry.",
+0.6
+]
+],
+[
+[
+"S",
+"And we walked *home.",
+0.7
+]
+],
+[
+[
+"S",
+"Because in this *town.",
+0.6
+]
+]
+]
+}

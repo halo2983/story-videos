@@ -1,0 +1,230 @@
+{
+"title": "In this town, the snowmen turn to face someone every night",
+"deep": [
+0,
+4,
+6,
+7,
+10,
+14,
+15,
+20
+],
+"voices": {
+"N0": [
+5,
+1.0,
+1.0
+],
+"N": [
+5,
+1.05,
+1.0
+],
+"S": [
+5,
+0.98,
+1.0
+],
+"hero": [
+5,
+1.02,
+1.05
+],
+"mayor": [
+7,
+1.0,
+0.96
+],
+"gran": [
+1,
+0.95,
+1.0
+]
+},
+"shots": [
+[
+[
+"N0",
+"In this town, every night, the snowmen turn their *heads.",
+0.4
+]
+],
+[
+[
+"N",
+"They stare at whoever did something *bad.",
+0.4
+]
+],
+[
+[
+"N",
+"The baker sold old bread. *Three snowmen.",
+0.4
+]
+],
+[
+[
+"N",
+"My sister ate my chocolate. *Five. In the kitchen.",
+0.45
+]
+],
+[
+[
+"N",
+"The mayor? They had to build *more.",
+0.5
+]
+],
+[
+[
+"N",
+"So in winter, everybody here is very, very *nice.",
+0.5
+]
+],
+[
+[
+"S",
+"But last night, I looked out of my *window.",
+0.5
+]
+],
+[
+[
+"S",
+"And every snowman in town, was facing *my house.",
+0.8
+]
+],
+[
+[
+"N",
+"So I said sorry. To my mum. My teacher. The *cat.",
+0.4
+]
+],
+[
+[
+"N",
+"I gave back a library book. From *first grade.",
+0.45
+]
+],
+[
+[
+"S",
+"The next night, they were *closer.",
+0.6
+]
+],
+[
+[
+"S",
+"The next night, they were on my *porch.",
+0.6
+]
+],
+[
+[
+"N",
+"So I ran outside, and I *yelled.",
+0.2
+]
+],
+[
+[
+"hero",
+"What did I *do?!",
+0.6
+]
+],
+[
+[
+"S",
+"And the smallest one, slowly, lifted his *arm.",
+0.6
+]
+],
+[
+[
+"S",
+"He wasn't pointing at *me.",
+0.4
+]
+],
+[
+[
+"S",
+"He was pointing at the little house, *behind mine.",
+0.6
+]
+],
+[
+[
+"S",
+"No lights. No smoke. No footprints, for *days.",
+0.5
+]
+],
+[
+[
+"S",
+"I knocked. And old Missus Winter opened the *door.",
+0.5
+]
+],
+[
+[
+"gran",
+"My heater broke. I didn't want to *bother anyone.",
+0.7
+]
+],
+[
+[
+"N",
+"Ten minutes later, the whole town was in her living room. With *soup.",
+0.6
+]
+],
+[
+[
+"S",
+"They were never looking for who was *bad.",
+0.4
+]
+],
+[
+[
+"S",
+"They were looking for who could *help.",
+0.9
+]
+],
+[
+[
+"N",
+"The next morning, they were all facing the *mayor again.",
+0.35
+]
+],
+[
+[
+"mayor",
+"Oh, come *on!",
+0.4
+]
+],
+[
+[
+"S",
+"So. Who are they facing on *your street?",
+0.8
+]
+]
+],
+"chunk": 3
+}

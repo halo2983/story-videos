@@ -45,3 +45,9 @@ Watched muted on TikTok: @talesbyyoshi "everyone has to dance" (1:10, 2.2M likes
 - Newest example of all this: tools3d/sleeping-giant/ (needs lib5.js: giant in bed, beds, drum, pillows; film.py now draws the captions in capitals; voice.py has a "SH" speaker for a shush). Render in two processes with only= lists to save time.
 
 Posting notes: if TikTok through Windsor returns "publishing status failed", do not retry; first list the videos with get_data (tiktok_organic, video_id, video_create_datetime, video_caption). On 2026-12-25 it had posted despite the error. Metricool worked for YouTube in the afternoon.
+
+## Voice and framing since 25 December 2026, 4 pm (the owner asked; these win over anything older above)
+- Narrator: Supertonic 3 (sherpa-onnx, MIT), speaker 5, speed 1.0 to 1.05. Other speakers: 1 grandmother, 7 mayor or friend, 9 old man. The old Kokoro voice was "too robotic". The owner's sample voice comes from a tool not named yet.
+- Camera: wider. shot() multiplies every frame width by 1.25 and adds 1.1 units.
+- Every video is longer than 1 minute and shorter than 2:30.
+- Night of 25 December only: autopilot until midnight Toronto, both platforms, TikTok only once YouTube is capped. YouTube route: Metricool createScheduledPost about 4 minutes ahead.

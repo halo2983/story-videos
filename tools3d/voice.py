@@ -1,6 +1,6 @@
 import json,re,numpy as np,soundfile as sf
-from kokoro_onnx import Kokoro
-st=json.load(open('story.json'));k=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin');out=[];W=[];TK=[];F=[0];t=0;sr=24000
+import sys;sys.path.insert(0,'/home/claude/asr');import tts
+st=json.load(open('story.json'));k=None;out=[];W=[];TK=[];F=[0];t=0;sr=44100
 for sh in st['shots']:
     out.append(np.zeros(int(.08*sr)));t+=.08
     for who,text,pause in sh:
@@ -8,9 +8,9 @@ for sh in st['shots']:
             m=int(.8*sr);x=np.fft.rfft(np.random.default_rng(1).normal(size=m));f=np.fft.rfftfreq(m,1/sr);x*=1/(1+(1900/np.maximum(f,1))**6)/(1+(f/6500)**6);a=np.fft.irfft(x,m);a=a/abs(a).max()*.6*np.minimum(1,np.arange(m)/sr/.05)*np.minimum(1,(.8-np.arange(m)/sr)/.25);W.append(['SHHH',t,t+.8,True,who]);TK.append([who,t,t+.75]);out+=[a,np.zeros(int(pause*sr))];t+=.8+pause;continue
         v,sp,pt=st['voices'][who];P=re.findall(r'[^.!?]+[.!?]+',text)
         for j,s in enumerate(P):
-            raw=s.split();a,_=k.create(s.replace('*','').strip(),voice=v,speed=sp,lang='en-gb' if v[0]=='b' else 'en-us')
+            raw=s.split();a,_=tts.say(s.replace('*','').strip(),v,sp);a=np.asarray(a,dtype=float)
             if pt!=1:a=np.interp(np.arange(0,len(a)-1,pt),np.arange(len(a)),a)
-            nz=np.where(abs(a)>.012)[0];a=a[max(0,nz[0]-240):nz[-1]+1400];a=a/abs(a).max()*.85;d=len(a)/sr
+            nz=np.where(abs(a)>.012)[0];a=a[max(0,nz[0]-int(.01*sr)):nz[-1]+int(.06*sr)];a=a/abs(a).max()*.85;d=len(a)/sr
             c=[len(x.strip('*'))+2+(4 if x[-1]==',' else 0) for x in raw];p=0
             for x,n in zip(raw,c):W.append([x.replace('*',''),t+d*p/sum(c),t+d*(p+n)/sum(c),'*' in x,who]);p+=n
             TK.append([who,t,t+d-.05]);out.append(a);t+=d;g=pause if j==len(P)-1 else .22;out.append(np.zeros(int(g*sr)));t+=g
