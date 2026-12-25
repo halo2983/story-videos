@@ -11,6 +11,7 @@ Never reuse a rule, a plot, a joke or an ending from this list.
 | 2026-12-25 | In this town, every lie you tell comes true at midnight | A boy lies about a dragon called Kevin; his sister uses the last lie on him | kP4g3qW21Rc (public, 2026-12-25) |
 | 2026-12-25 | In this town, everyone whispers | The ground is a sleeping giant; grandma snores, is sent away, and her snoring turns out to be his lullaby | _e9cb4tocds (public, 2026-12-25); TikTok 7723341014370503944 |
 | 2026-12-25 | In this town, everything you lose walks home at midnight | Lost things walk home; the thing that knocks is the hero at age seven | dt91jzepMEc (public, 2026-12-25); also on TikTok |
+| 2026-12-25 | In this town, every kind thing you do plants a tree | The meanest man in town secretly owns the whole forest of kind acts | vMsp-JBXSps (public, 2026-12-25); also on TikTok |
 
 TikTok (halo.oi83, through Windsor, AI label on), 2026-12-25: shadow curfew, spoon, every lie comes true at midnight.
 
