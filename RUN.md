@@ -1,6 +1,6 @@
 # Making one story video
 
-**Posting: only when Sofo says so. Nothing is scheduled.** Route: Buffer connector, YouTube channel "Ha-lo" (upload_asset with the raw GitHub link, then create_post, shareNow, type short, isAiGenerated true). Windsor is the backup, 1 upload a day on its trial.
+**Posting: only when Sofo says so. Nothing is scheduled.** Route: Buffer connector, YouTube channel "Ha-lo" (upload_asset with the raw GitHub link, then create_post, shareNow, type short, isAiGenerated true). Limits: Buffer free plan 1 YouTube Short per 24 hours; Windsor (backup) 1 upload a day on its trial, resets at midnight Pacific (3 am Toronto).
 
 1. Read stories.md. Invent a rule and a plot that are clearly different from all of them.
 2. `cd tools3d && ./setup.sh`
