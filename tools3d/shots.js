@@ -1,46 +1,41 @@
-import {THREE,M,E,mesh,box,person,world,town,house,castle,embers,stall,room,harbour,banner,rnd,rs,cloth,taper} from './lib.js';
-const BOY={coat:'#2f6fb0',trim:'#e6d3a0',hair:'#7a4526',style:'spiky',eye:'#3f9a5a',legs:'#3a3040',plain:1,seed:1};
-const MUM={coat:'#b84a38',trim:'#e8c060',hair:'#8a4522',style:'long',eye:'#3f9a5a',apron:1,plain:1,seed:2};
-const GRAN={coat:'#5a4a94',trim:'#cfc8e8',hair:'#dcd6e2',style:'long',eye:'#3f9a5a',cloak:'#46407a',plain:1,seed:3,old:1,gem:'#7af0b0'};
-const KING={coat:'#6a1fa0',trim:'#ffc62e',hair:'#d9763a',style:'long',crown:1,beard:'#d9763a',cape:'#c0203f',eye:'#c98a1e',kind:'angry',seed:4};
-const V=[{coat:'#2a8a62',hair:'#3a2018',style:'short',skin:'#b97a52'},{coat:'#d0672e',hair:'#ffb04a',style:'long',eye:'#3f7c9a'},{coat:'#4a5fc0',hair:'#1f1f30',style:'spiky'},{coat:'#b8407e',hair:'#f08ac0',style:'long',eye:'#a0327a'},{coat:'#9a7a2a',hair:'#5a3a22',style:'short',beard:'#5a3a22'},{coat:'#3f94a0',hair:'#4ab890',style:'spiky',skin:'#8d5a3c'},{coat:'#7a4a9a',hair:'#e8e0d0',style:'short'},{coat:'#c83a48',hair:'#6b3a1e',style:'long',skin:'#d9a27c'}].map((o,i)=>({plain:1,trim:'#e0c48a',seed:i+5,kind:i%3==1?'happy':'calm',...o}));
-const put=(sc,o,x,y,z,ry=0,s=1)=>{const p=person(o);p.position.set(x,y,z);p.rotation.y=ry;p.scale.setScalar(s);sc.add(p);return p};
-const L=(a,b,e)=>a+(b-a)*e,ss=u=>u*u*(3-2*u);
-// slow, even camera glide with gentle ends
-const cam=(c,a,b,l,m,f=42,g=f)=>u=>{const e=.45*u+.55*ss(u);c.fov=L(f,g,e);c.position.set(L(a[0],b[0],e),L(a[1],b[1],e),L(a[2],b[2],e));c.lookAt(L(l[0],m[0],e),L(l[1],m[1],e),L(l[2],m[2],e))};
-const go=(p,t,sp=1)=>{const a=Math.sin(t*6.2*sp)*.46;p.legs[0].rotation.x=a;p.legs[1].rotation.x=-a;p.skirt[0].rotation.x=a*.55;p.skirt[1].rotation.x=-a*.55;p.arms[0].rotation.x=-a*.7;p.arms[1].rotation.x=a*.7;return Math.abs(Math.cos(t*6.2*sp))*.09};
-const chat=(p,t,k=0)=>{p.live(t,Math.sin(t*1.1+k*2)>-.5);p.arms[k%2].rotation.x=-.75-Math.sin(t*3+k)*.35;p.arms[k%2].rotation.z=(k%2?1:-1)*.25};
-const pairs=(sc,L)=>{const P=[];L.forEach(([x,z,a,b,ry=0],i)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;sc.add(g);for(const[s,v]of[[-1,a],[1,b]]){const p=person(V[v]);p.position.x=s*1.9;p.rotation.y=-s*1.05;g.add(p);P.push(p)}});return t=>P.forEach((p,i)=>chat(p,t+i*.7,i))};
-const market=sc=>{stall(sc,-7.2,-3,'#c8402f',.75);stall(sc,7.4,-5,'#2f62b8',-.75);stall(sc,-7.8,-11,'#2f8a5a',.8);stall(sc,8,-13,'#d99a2a',-.8)};
+import {THREE,M,E,mesh,rb,wood,man,dog,lights,shelfWall,menuWall,counter,loaf,umbrella,busstop,rain,rnd,rs} from './lib2.js';
+const HERO={hair:'#2c3a66',eye:'#3f62b0',top:'#dfe8f6',collar:1,plainTop:1,apron:'#e8965a',seed:1,kind:'flat',hs:{part:.25,front:.17,seed:4,flick:.2}};
+const GIRL={hair:'#e88a5a',eye:'#2f8f7a',coat:'#ffcf3f',top:'#fff',lash:1,seed:2,kind:'calm',hs:{seed:9,front:.2,side:-.55,back:-.6,flick:.1,drop:.55,mess:.7,part:-.2}};
+const GUY={beard:'#6a4028',hair:0,cap:'#4a6a8a',eye:'#5a3420',top:'#b8503e',seed:3,kind:'angry',skin:'#f3bf98'};
+const X=[{hair:'#e9d9a8',top:'#8fb6e0',seed:5,hs:{seed:12}},{hair:'#5a3020',top:'#d98aa8',lash:1,seed:6,hs:{seed:14,drop:.9,mess:.6}},{hair:'#a8a4b0',top:'#6a9a78',seed:7,skin:'#c98e66',hs:{seed:17}},{hair:'#1f1a22',top:'#e0b84a',seed:8,skin:'#8d5a3c',hs:{seed:21}}];
+const put=(sc,o,x,y,z,ry=0,s=1)=>{const p=man(o);p.position.set(x,y,z);p.rotation.y=ry;p.scale.setScalar(s);sc.add(p);return p};
+const L=(a,b,e)=>a+(b-a)*e;
+// The format: one person in the middle, eye level, head about half the frame wide, slow push in.
+const shot=(c,o={})=>{const O={x:0,y:4.62,z:0,w:[3.35,2.95],yaw:0,at:.40,fov:26,h:0,...o};return u=>{const w=L(O.w[0],O.w[1],u),H=w*16/9,d=H/2/Math.tan(O.fov*Math.PI/360),cy=O.y-(.5-O.at)*H,yw=Array.isArray(O.yaw)?L(O.yaw[0],O.yaw[1],u):O.yaw;c.fov=O.fov;c.near=.5;c.position.set(O.x+Math.sin(yw)*d,cy+O.h,O.z+Math.cos(yw)*d);c.lookAt(O.x,cy,O.z)}};
+const free=(c,a,b,l,m,f)=>u=>{c.fov=f;c.position.set(L(a[0],b[0],u),L(a[1],b[1],u),L(a[2],b[2],u));c.lookAt(L(l[0],m[0],u),L(l[1],m[1],u),L(l[2],m[2],u))};
+const rest=p=>{p.arms[0].rotation.set(-.72,0,-.02);p.arms[1].rotation.set(-.72,0,.02)};
+const heroSet=(sc,k,o={})=>{lights(sc,{bg:'#ffeee6'});shelfWall(sc,o);counter(sc);const p=put(sc,{...HERO,kind:k},0,0,0);rest(p);return p};
+const custSet=(sc,o={})=>{lights(sc,{bg:'#cfe9e0',gnd:'#d8d0b8',rim:'#d8fff0'});menuWall(sc,o);counter(sc,{y:1.75,z:2.3})};
+const bakery=sc=>{lights(sc,{bg:'#ffeee6',sh:13});const w=M('#ffe6dc',{roughness:.95});rb(26,14,.4,.05,w,0,7,-7,sc);rb(.4,14,30,.05,M('#cfe9e0',{roughness:.95}),-9,7,4,sc);const f=mesh(new THREE.PlaneGeometry(50,50),wood('#ecd0ac',8,8),0,0,0,sc);f.rotation.x=-Math.PI/2;
+ for(const y of[5.2,7.6]){rb(11,.18,1.1,.04,wood('#d9a566',3,.3),1,y,-6.2,sc);for(let i=0;i<8;i++)loaf(-3.8+i*1.35,y+.09,-6.15,sc,['#d98f3e','#c9782c','#e3a552'][i%3],i%2)}
+ rb(13,2.1,1.9,.08,wood('#f0d9bb',5,1),1.4,1.05,-1.4,sc);rb(13.4,.24,2.2,.07,wood('#e3b077',4,.6),1.4,2.2,-1.4,sc);for(let i=0;i<5;i++)loaf(4+i*.95,2.32,-1.4,sc,'#d98f3e',(i+1)%3);
+ rb(4.2,4.4,.2,.05,wood('#fff',1,1),-8.8,5.6,1.5,sc).rotation.y=Math.PI/2;const g=mesh(new THREE.PlaneGeometry(3.8,4),new THREE.MeshBasicMaterial({color:'#dff4ff'}),-8.66,5.6,1.5,sc);g.rotation.y=Math.PI/2;
+ const h=put(sc,HERO,1.2,0,-3.4);rest(h);const P=[put(sc,{...GUY},.9,0,1.5,Math.PI-.25),put(sc,X[1],-3.1,0,.6,2.5),put(sc,X[0],-5.6,0,.2,1),put(sc,X[2],4.4,0,2.2,-2.3),put(sc,X[3],6.5,0,.8,-.9)];const d=dog();d.position.set(-1.3,-.7,4.2);d.rotation.y=.12;d.scale.setScalar(.62);sc.add(d);return{h,P,d,live:t=>{h.live(t,0);d.live(t,0);P.forEach((p,i)=>{p.live(t,Math.sin(t*1.3+i*2)>-.6);p.arms[i%2].rotation.x=-.9-Math.sin(t*3.2+i)*.4;p.arms[1-i%2].rotation.x=-.1})}}};
+const FB=(sc,o={})=>{busstop(sc);return rain(sc)};
+const KID=.8,HK={...HERO,apron:0,top:'#7f96b8',plainTop:0,collar:0},GK={...GIRL,coat:0,top:'#d8c8b0'};
 export const S=[
-// 0 everyone's mouths move
-(sc,c)=>{world(sc,'day',{sh:22});town(sc,{w:12.5});market(sc);const pp=pairs(sc,[[-5,2.2,0,1,.2],[5.3,1,2,3,-.2],[-4.4,-7,4,5,.3],[4.6,-9,6,7]]);const b=put(sc,BOY,0,0,-6,0,.9);const k=cam(c,[0,9.5,21],[0,5.4,10.5],[0,5,-8],[0,4.2,-2],46,42);return(t,u)=>{pp(t);b.position.z=-6+t*1.5;b.live(t,0,Math.sin(t*1.2)*.4);b.position.y=go(b,t);k(u)}},
-// 1 home
-(sc,c)=>{const f=room(sc);const b=put(sc,BOY,-1.7,.1,-.6,.25,.9),m=put(sc,{...MUM,kind:'angry'},2.3,0,-.9,-.7);const k=cam(c,[-1.6,5.6,12.5],[.9,5.3,10.2],[0,3.9,0],[.5,4.2,0],42);return(t,u)=>{f(t);const q=talk('mum');b.live(t,0,q?.45:.1,q?.08:0);m.live(t,q,-.12);m.arms[0].rotation.set(q?-1.35-Math.sin(t*9)*.16:-.35,0,-.2);m.arms[1].rotation.set(-.2,0,.55);k(u)}},
-// 2 silent market, tracking
-(sc,c)=>{world(sc,'day',{sh:22});town(sc,{w:12.5});market(sc);const pp=pairs(sc,[[-5.4,-1.5,1,6],[-1.2,-4,2,7],[4.4,-2,0,3],[9.4,-3,5,4]]);const b=put(sc,BOY,-3.4,0,3.4,Math.PI/2-.35,.9);const k=cam(c,[-4.6,4.4,14.5],[2.6,4.4,13.8],[-3,3.6,0],[2.6,3.7,0],42);return(t,u)=>{pp(t);b.position.x=-3.6+t*1.75;b.live(t,0,-.35);b.position.y=go(b,t);k(u)}},
-// 3 his face, mouths behind
-(sc,c)=>{world(sc,'day');town(sc,{w:12.5});market(sc);const pp=pairs(sc,[[-3.6,-4.2,3,0],[3.5,-4.8,5,1],[0,-9,4,2]]);const b=put(sc,{...BOY,kind:'flat'},0,0,0,0,.9);const k=cam(c,[-1.9,4.8,8.6],[1,4.7,6.9],[0,4.25,0],[0,4.35,0],40);return(t,u)=>{pp(t);b.live(t,0,L(.4,-.35,ss(u)));k(u)}},
-// 4 the king's speech
-(sc,c)=>{world(sc,'day',{sh:22});castle(sc,0,-26,1.1);banner(sc,-6,-3,'#a3203f',9);banner(sc,4.6,-3,'#a3203f',9);const st=M('#b8a6b8');box(9,3,5,st,0,1.5,-3,sc,.1);box(9.4,.3,5.4,M('#ffc62e',{metalness:.6,roughness:.3}),0,3,-3,sc,.05);const q=put(sc,KING,0,3.1,-2.4);const C=[0,1,2,3,4,5,6].map(i=>put(sc,V[i],-6+i*2,-.6,4.6+(i%2)*1.1,Math.PI+(3-i)*.06,.9));const k=cam(c,[4.6,3.4,15.5],[-1.6,5.4,13],[0,5.6,-2],[0,7.2,-2],46,40);return(t,u)=>{q.live(t,1);q.arms[0].rotation.set(-1.7-Math.sin(t*4.1)*.7,0,-.5);q.arms[1].rotation.set(-1.9+Math.sin(t*3.3)*.8,0,.5);q.position.x=Math.sin(t*1.3)*.7;C.forEach((p,i)=>p.live(t,0,Math.sin(t*.7+i*2)*.35));k(u)}},
-// 5 the stranger passes
-(sc,c)=>{world(sc,'gold',{sh:20});town(sc,{w:11});const b=put(sc,{...BOY,kind:'flat'},1.7,0,-5,0,.9),g=put(sc,GRAN,-1.75,0,5.4,Math.PI);const k=cam(c,[-.2,4.9,15],[-.2,4.8,13],[-.1,4.1,0],[.1,4.2,0],42);return(t,u)=>{b.position.z=-5+t*2;b.live(t,0,0);b.position.y=go(b,t);g.position.z=5-t*3;g.live(t,0,-.2);g.position.y=go(g,t+.4,.9);k(u)}},
-// 6 her line, close, face half in shadow
-(sc,c)=>{world(sc,'gold',{sh:20});town(sc,{w:11});const g=put(sc,GRAN,-1,0,0,.35),b=put(sc,BOY,2.5,0,-2.6,-.15,.9);const k=cam(c,[1.5,5,8.4],[.4,5,7],[-.5,4.6,0],[-.7,4.7,0],40);return(t,u)=>{g.live(t,talk('gran'),L(.25,.05,ss(u)),.05);b.live(t,0,0);k(u)}},
-// 7 he hears it
-(sc,c)=>{world(sc,'gold');town(sc,{w:11});const b=put(sc,{...BOY,kind:'shock'},0,0,0,-.3,.9);const e=embers(sc,30,'#ffd98a',[7,9,5]);const k=cam(c,[2.3,4.9,7.6],[-.7,4.8,5.7],[0,4.3,0],[0,4.45,0],40);return(t,u)=>{e(t*.5);b.live(t,0,L(-.55,.35,ss(Math.min(1,u*1.5))));k(u)}},
-// 8 down to the harbour
-(sc,c)=>{world(sc,'gold',{sh:24,far:210,rot:1.2});const h=harbour(sc);house(sc,-11,-1,1.2,'#c9824f','#7a2338',.9);house(sc,11.5,0,1.25,'#d6a35c','#2f3d73',-.9);const g=put(sc,GRAN,.6,.1,-3,Math.PI),b=put(sc,BOY,-1,0,5,Math.PI,.9);const k=cam(c,[-3.4,8.6,19],[2.6,5.6,14.5],[0,4,-4],[0,4,-10],46);return(t,u)=>{h(t);g.position.z=-3-t*2;g.live(t,0);g.position.y=go(g,t,.85)+(g.position.z<-5?.7:.1);b.position.z=5-t*2.3;b.live(t,0);b.position.y=go(b,t);k(u)}},
-// 9 his question
-(sc,c)=>{world(sc,'gold',{far:210,rot:3.6});house(sc,-8,-12,1.2,'#c9824f','#7a2338',.4);house(sc,7,-13,1.25,'#d6a35c','#2f3d73',-.4);const b=put(sc,BOY,0,0,0,.2,.9);b.kind='shock';const k=cam(c,[-1.3,4.6,7.8],[-.4,4.6,6.8],[0,4.2,0],[0,4.3,0],40);return(t,u)=>{b.live(t,talk('boy'),.1);b.arms[1].rotation.x=-.5-Math.sin(t*2)*.1;k(u)}},
-// 10 the hood comes down
-(sc,c)=>{world(sc,'gold',{sh:20,far:210,rot:1.2});const h=harbour(sc);const g=put(sc,GRAN,0,.75,-9,Math.PI);const e=embers(sc,40,'#ffe6a8',[8,10,16]);const k=cam(c,[1.8,5.9,1.6],[-.5,5.8,-2.3],[0,5.1,-9],[0,5.35,-9],42);return(t,u)=>{h(t);e(t*.5);const q=ss(Math.min(1,Math.max(0,(t-.05)/.75)));g.rotation.y=L(Math.PI*.75,.05,q);const w=ss(Math.min(1,Math.max(0,(t-.45)/.7)));g.hood.rotation.x=-w*1.75;g.hood.position.set(0,.12-w*.72,-w*.72);g.hood.scale.setScalar(1-w*.2);if(t>1.3&&!talk('gran'))g.kind='happy';g.live(t,talk('gran'),0,.03);k(u)}},
-// 11 mum runs in and stops
-(sc,c)=>{world(sc,'gold',{sh:22,far:210,rot:3.6});house(sc,-9,-14,1.3,'#c9824f','#7a2338',.4);house(sc,8.5,-15,1.3,'#d6a35c','#2f3d73',-.4);const m=put(sc,{...MUM,kind:'shock'},1.2,0,-12,0),b=put(sc,BOY,-2.3,0,2.2,.5,.9);const k=cam(c,[-1,5,13.5],[.7,5,10.6],[0,4,-3],[.5,4.3,0],42);return(t,u)=>{const T=1.75,q=Math.min(1,t/T),z=L(-13,.4,1-(1-q)**1.35);m.position.z=z;m.live(t,0);if(q<1){m.position.y=go(m,t,1.9)*1.6;m.rotation.x=.1*(1-q)}else{m.position.y=0;m.rotation.x=0;m.legs.forEach(l=>l.rotation.x=0);m.skirt.forEach(l=>l.rotation.x=0);m.pose([-.25,0,.2],[-.9,0,.05])}b.live(t,0,L(0,1,ss(Math.min(1,t/1.4))));k(u)}},
-// 12 one word
-(sc,c)=>{world(sc,'gold',{far:210,rot:3.6});house(sc,-8,-13,1.2,'#c9824f','#7a2338',.4);house(sc,7.5,-14,1.25,'#d6a35c','#2f3d73',-.4);const m=put(sc,{...MUM,kind:'shock'},0,0,0,-.15);const e=embers(sc,24,'#ffe6a8',[6,9,5]);const k=cam(c,[.9,5.2,7.2],[.3,5.15,5.5],[0,4.65,0],[0,4.8,0],40);return(t,u)=>{e(t*.4);m.live(t,talk('mum'),.12);k(u)}},
-// 13 the hug and the ship
-(sc,c)=>{world(sc,'gold',{sh:22,far:210,rot:1.2});const h=harbour(sc);const g=put(sc,{...GRAN,kind:'happy'},1.15,.75,-9,-1.5),m=put(sc,{...MUM,kind:'happy'},-1.15,.75,-9,1.5),b=put(sc,{...BOY,kind:'happy'},-3.6,0,-2.4,2.6,.9);g.hood.rotation.x=-1.75;g.hood.position.set(0,-.6,-.72);g.hood.scale.setScalar(.8);const e=embers(sc,60,'#ffe6a8',[12,14,16]);const k=cam(c,[-2.4,5.4,2.6],[2.6,8,10],[0,4.8,-9],[1.6,6,-12],42,50);return(t,u)=>{h(t);e(t*.5);const q=ss(Math.min(1,t/1.1));g.position.x=L(2,.92,q);m.position.x=L(-2,-.92,q);g.live(t,0,0,.12);m.live(t,0,0,.12);for(const p of[g,m]){p.arms[0].rotation.set(-1.45*q,0,.22*q);p.arms[1].rotation.set(-1.45*q,0,-.22*q)}b.live(t,0,0);k(u)}},
-// 14 louder
-(sc,c)=>{const f=room(sc);const b=put(sc,{...BOY,kind:'happy',scarf:'#d63a3a'},0,.1,-.7,0,.9),m=put(sc,{...MUM},3,0,-1.6,-.6),g=put(sc,{...GRAN,cloak:0},-3,0,-1.6,.6);const k=cam(c,[0,5.4,11.5],[0,6.2,17],[0,4.3,0],[0,4,0],42);return(t,u)=>{f(t);const A=talk('gran'),B=talk('mum');b.live(t,0,A?-.5:B?.5:0);m.live(t,B||(A&&Math.sin(t*3)>0),-.1);g.live(t,A||B,.1);m.arms[0].rotation.set(B?-1.35-Math.sin(t*9)*.18:-.3,0,-.2);g.arms[1].rotation.set(A||B?-1.35-Math.sin(t*8+1)*.18:-.3,0,.2);k(u)}}
+(sc,c)=>{const b=bakery(sc);const k=free(c,[7.6,10.6,18.5],[5.4,9,16.4],[.7,3.2,-.6],[.8,3.3,-.8],34);return(t,u)=>{b.live(t);k(u)}},
+(sc,c)=>{const b=bakery(sc);const k=free(c,[1.2,5.2,16.4],[.2,4.6,14],[-.8,3.6,0],[-1.1,3.5,1],38);return(t,u)=>{b.live(t);k(u)}},
+(sc,c)=>{lights(sc,{bg:'#d9e6ff',gnd:'#c8c0d8'});menuWall(sc,{c:'#c3d6fb',board:0});counter(sc,{y:1.6,z:2.2});const d=dog();sc.add(d);const k=shot(c,{y:4.45,w:[3.7,3.3],at:.42});return(t,u)=>{d.live(t,talk('dog'));k(u)}},
+(sc,c)=>{const p=heroSet(sc,'flat');const k=shot(c,{w:[3.5,2.95]});return(t,u)=>{p.live(t,0,{look:Math.sin(t*.7)*.1});k(u)}},
+(sc,c)=>{custSet(sc);const p=put(sc,GUY,0,0,0);const k=shot(c,{w:[3.4,2.95]});return(t,u)=>{p.live(t,1,{nod:Math.sin(t*8)*.05,tilt:Math.sin(t*5)*.05});p.arms[0].rotation.set(-1.0-Math.sin(t*9)*.45,0,-.25);p.arms[1].rotation.set(-1.1+Math.sin(t*8)*.45,0,.25);k(u)}},
+(sc,c)=>{const p=heroSet(sc,'flat');const m=loaf(0,0,0,sc,'#c9782c',2);m.scale.setScalar(1.35);const k=shot(c,{w:[3.3,3.1]});return(t,u)=>{const q=Math.min(1,t/.7),e=q*q*(3-2*q);p.live(t,0);p.arms[1].rotation.set(L(-.72,-1.42,e),0,L(0,-.5,e));m.position.set(L(1.5,.55,e),L(1.7,2.9,e),L(1.2,2.15,e));k(u)}},
+(sc,c)=>{custSet(sc);const p=put(sc,{...GUY,kind:'happy'},0,0,0);const m=loaf(0,2.5,1.75,sc,'#c9782c',2);m.scale.setScalar(1.35);p.arms[0].rotation.set(-1.25,0,.55);p.arms[1].rotation.set(-1.25,0,-.55);const k=shot(c,{w:[3.2,3]});return(t,u)=>{p.live(t,0,{tilt:Math.sin(t*4)*.07});m.position.y=2.5+Math.sin(t*4)*.04;k(u)}},
+(sc,c)=>{custSet(sc);const p=put(sc,GIRL,0,0,0);const k=shot(c,{w:[3.35,3.05]});return(t,u)=>{p.kind=talk('girl')?'calm':'happy';p.live(t,talk('girl'),{tilt:.05});p.arms[1].rotation.set(0,0,t<1.1?2.55+Math.sin(t*13)*.2:L(2.55,.05,Math.min(1,(t-1.1)/.4)));k(u)}},
+(sc,c)=>{const p=heroSet(sc,'shock');const k=shot(c,{w:[2.9,2.15],at:.45});return(t,u)=>{p.live(t,0);k(u)}},
+(sc,c)=>{const p=heroSet(sc,'calm');const k=shot(c,{w:[3.4,3.15],at:.44});return(t,u)=>{p.kind=u<.72?'frown':'squig';p.live(t,0,{look:Math.sin(t*2.2)*.16});k(u)}},
+(sc,c)=>{custSet(sc);const p=put(sc,GIRL,0,0,0);const k=shot(c,{w:[3.1,2.7]});return(t,u)=>{p.live(t,talk('girl'),{tilt:L(0,.17,Math.min(1,t*1.6)),look:-.06});k(u)}},
+(sc,c)=>{const p=heroSet(sc,'happy');const k=shot(c,{w:[3.1,2.75]});return(t,u)=>{const a=TM.talk.filter(q=>q[0]==='N'&&q[1]>=TM.frames[11]/30-.05&&q[2]<=TM.frames[12]/30+.1);const two=a.length>1&&TM.frames[11]/30+t>=a[1][1]-.06;p.kind=two?'squig':'happy';p.live(t,!two&&talk('N'),{look:two?.12:0});k(u)}},
+(sc,c)=>{const r=FB(sc);const g=put(sc,{...GK,kind:'cry'},.9,0,-1.6,-.1,KID),b=put(sc,HK,-4.6,0,.6,Math.PI/2-.2,KID);const um=umbrella();um.scale.setScalar(.85);um.position.set(1.1,6.1,.5);b.add(um);b.arms[1].rotation.x=-1.5;const k=free(c,[-3.4,5.4,18],[-2.4,4.9,15.6],[-1.1,3.3,-1],[-1,3.2,-1],33);return(t,u)=>{r(t);g.live(t,0,{nod:.18});b.position.x=-4.8+t*.95;b.live(t,0);const a=Math.sin(t*6.5)*.42;b.legs[0].rotation.x=a;b.legs[1].rotation.x=-a;k(u)}},
+(sc,c)=>{const r=FB(sc);const g=put(sc,{...GK,kind:'cry'},0,0,0);const k=shot(c,{w:[3.3,2.9]});return(t,u)=>{r(t);g.live(t,Math.sin(t*2)>-.6,{nod:.08});k(u)}},
+(sc,c)=>{const r=FB(sc);const b=put(sc,HK,-1.75,0,0,1.15),g=put(sc,{...GK,kind:'frown'},1.75,0,0,-1.15);const um=umbrella();sc.add(um);const k=shot(c,{w:[5.6,5],y:4.3,at:.46});return(t,u)=>{r(t);const q=Math.min(1,t/1.1),e=q*q*(3-2*q);b.live(t,0,{look:.1});g.kind=t>.9?'shock':'cry';g.live(t,0,{look:-.1});b.arms[1].rotation.x=-1.35;g.arms[0].rotation.x=-1.2*e;um.position.set(L(-.6,.75,e),6.75,.55);um.rotation.z=L(.12,-.1,e);k(u)}},
+(sc,c)=>{const r=FB(sc);const g=put(sc,GK,0,0,0);const um=umbrella();um.position.set(.62,6.75,.25);um.rotation.z=-.1;sc.add(um);g.arms[1].rotation.set(-1.15,0,-.3);const k=shot(c,{w:[3.7,3.2],at:.47});return(t,u)=>{r(t);const s=TM.frames[15]/30+t;const tk=t>.35&&t<1.55;g.kind=tk?'calm':'happy';g.live(t,tk,{tilt:.06});k(u)}},
+(sc,c)=>{custSet(sc);const p=put(sc,GIRL,0,0,0);const k=shot(c,{w:[2.75,2.3],at:.43});return(t,u)=>{p.kind=talk('girl')||t<1.3?'calm':'happy';p.live(t,talk('girl'),{tilt:.04});k(u)}},
+(sc,c)=>{const p=heroSet(sc,'cry');const k=shot(c,{w:[3.2,2.65]});return(t,u)=>{p.live(t,0,{nod:Math.sin(t*9)*.02});p.position.y=Math.sin(t*17)*.012;k(u)}},
+(sc,c)=>{lights(sc,{bg:'#d9e6ff',gnd:'#c8c0d8'});menuWall(sc,{c:'#c3d6fb',board:0});counter(sc,{y:1.6,z:2.2});const d=dog();sc.add(d);const k=shot(c,{y:4.45,w:[3.5,2.8],at:.42});return(t,u)=>{d.live(t,talk('dog'));k(u)}}
 ];
