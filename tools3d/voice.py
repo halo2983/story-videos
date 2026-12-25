@@ -4,6 +4,8 @@ st=json.load(open('story.json'));k=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin');
 for sh in st['shots']:
     out.append(np.zeros(int(.08*sr)));t+=.08
     for who,text,pause in sh:
+        if who=='SH':
+            m=int(.8*sr);x=np.fft.rfft(np.random.default_rng(1).normal(size=m));f=np.fft.rfftfreq(m,1/sr);x*=1/(1+(1900/np.maximum(f,1))**6)/(1+(f/6500)**6);a=np.fft.irfft(x,m);a=a/abs(a).max()*.6*np.minimum(1,np.arange(m)/sr/.05)*np.minimum(1,(.8-np.arange(m)/sr)/.25);W.append(['SHHH',t,t+.8,True,who]);TK.append([who,t,t+.75]);out+=[a,np.zeros(int(pause*sr))];t+=.8+pause;continue
         v,sp,pt=st['voices'][who];P=re.findall(r'[^.!?]+[.!?]+',text)
         for j,s in enumerate(P):
             raw=s.split();a,_=k.create(s.replace('*','').strip(),voice=v,speed=sp,lang='en-gb' if v[0]=='b' else 'en-us')

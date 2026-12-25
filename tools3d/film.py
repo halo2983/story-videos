@@ -11,9 +11,9 @@ def font(z):
     return f
 PINK=(255,70,150)
 def word(x,key=0):
-    x=x.lower().rstrip(',.!');z=112;ft=lambda z:ImageFont.truetype('fredoka.ttf',z);f=ft(z)
-    while f.getlength(x)>860:z-=4;f=ft(z)
-    im=Image.new('RGBA',(W,200));d=ImageDraw.Draw(im);d.text((W/2,103),x,font=f,anchor='mm',fill=(8,6,10,255),stroke_width=13,stroke_fill=(8,6,10,255));d.text((W/2,98),x,font=f,anchor='mm',fill='white',stroke_width=11,stroke_fill=(8,6,10,255));d.text((W/2,98),x,font=f,anchor='mm',fill='white',stroke_width=2,stroke_fill='white');return cv2.cvtColor(np.array(im),cv2.COLOR_RGBA2BGRA)
+    x=x.upper().rstrip(',.!');z=150;ft=lambda z:ImageFont.truetype('fredoka.ttf',z);f=ft(z)
+    while f.getlength(x)>900:z-=4;f=ft(z)
+    im=Image.new('RGBA',(W,240));d=ImageDraw.Draw(im);d.text((W/2,126),x,font=f,anchor='mm',fill=(8,6,10,255),stroke_width=20,stroke_fill=(8,6,10,255));d.text((W/2,118),x,font=f,anchor='mm',fill='white',stroke_width=17,stroke_fill=(8,6,10,255));d.text((W/2,118),x,font=f,anchor='mm',fill='white',stroke_width=4,stroke_fill='white');return cv2.cvtColor(np.array(im),cv2.COLOR_RGBA2BGRA)
 def mfont(z):
     f=ImageFont.truetype(MF,z)
     try:f.set_variation_by_axes([900])
@@ -32,7 +32,7 @@ def meter(m,t):
     im=cv2.cvtColor(np.array(im.resize((W,280),Image.LANCZOS)),cv2.COLOR_RGBA2BGRA);return cv2.warpAffine(im,cv2.getRotationMatrix2D((W/2,140),0,s),(W,280))
 def over(im,m,y):
     al=cv2.cvtColor(m[:,:,3],cv2.COLOR_GRAY2BGR);r=im[y:y+m.shape[0]];im[y:y+m.shape[0]]=cv2.add(cv2.multiply(r,255-al,scale=1/255),cv2.multiply(m[:,:,:3],al,scale=1/255))
-SA=np.uint8(np.clip(np.arange(256)*1.05,0,255));EL=np.uint8(np.clip((np.arange(256)-14)*9,0,235));AL=np.uint8(np.clip((np.arange(256)-20)*1.35,0,255));DW,DH=270,480;DEEP={0,7,14,15,16}
+SA=np.uint8(np.clip(np.arange(256)*1.05,0,255));EL=np.uint8(np.clip((np.arange(256)-14)*9,0,235));AL=np.uint8(np.clip((np.arange(256)-20)*1.35,0,255));DW,DH=270,480;DEEP={0,1,5,7,10,14,15,16,17,18,19,24,25,26,27,29}
 V=None
 def grade(im,t,d,fx,deep,si=0,st=0):
     global V
@@ -58,7 +58,7 @@ def grade(im,t,d,fx,deep,si=0,st=0):
     if str(si) in CFG['meters']:over(im,meter(CFG['meters'][str(si)],st),250)
     k=next((i for i,(a,_,_) in reversed(list(enumerate(Wd))) if a<=t+1e-6),0);a,e,m=Wd[k]
     if t<=e+.45 and a>=F[si]/30-.01:
-        q=min(1,(t-a)/.09);M=cv2.getRotationMatrix2D((W/2,98),0,.86+.14*q+.05*np.sin(q*np.pi));over(im,cv2.warpAffine(m,M,(W,200)),1215)
+        q=min(1,(t-a)/.09);M=cv2.getRotationMatrix2D((W/2,118),0,.86+.14*q+.05*np.sin(q*np.pi));over(im,cv2.warpAffine(m,M,(W,240)),1290)
     return im
 _x=np.arange(256)/255;_c=np.clip(_x+.09*(_x-.5)*4*_x*(1-_x)*1.6,0,1);LU=np.uint8(255*np.stack([np.clip(_c*.98+.022*(1-_x),0,1),_c,np.clip(_c*1.02,0,1)],1)).reshape(1,256,3)
 async def go():
@@ -72,12 +72,12 @@ async def go():
             if i not in only or (ALT and not v):continue
             L=F[i+1]-F[i];o=f'v/{i:02d}_{v}.mp4'
             if not still and os.path.exists(o):continue
-            ff=None if still else subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r 30 -i - -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p v/tmp.mp4'.split(),stdin=subprocess.PIPE)
+            ff=None if still else subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r 30 -i - -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p v/tmp{os.getpid()}.mp4'.split(),stdin=subprocess.PIPE)
             for k in ([x0+int((x1-x0-1)*q) for q in pts] if still else range(x0,x1)):
                 d=await pg.evaluate(f'frame({i},{k/30},{k/max(1,L-1)},{v})');q=np.frombuffer(base64.b64decode(await pg.evaluate(f'depth({DW},{DH})')),np.uint8).reshape(DH,DW,2).astype(np.float32)[::-1];q=q[:,:,0]/255+q[:,:,1]/65025;im=grade(cv2.imdecode(np.frombuffer(base64.b64decode(d),np.uint8),1),(F[i]+k)/30,np.maximum(.1,(1/np.maximum(1e-4,1-q)-1)/.08).astype(np.float32),(lambda b:cv2.imdecode(np.frombuffer(base64.b64decode(b),np.uint8),1) if b else None)(await pg.evaluate('fx()')),i in DEEP,i,k/30)
                 if still:I.append(cv2.resize(im,(300,533),interpolation=cv2.INTER_AREA))
                 else:ff.stdin.write(im.tobytes())
-            if ff:ff.stdin.close();assert ff.wait()==0;os.rename('v/tmp.mp4',o);print(i,v,x1-x0,round(time.time()-t0),flush=True)
+            if ff:ff.stdin.close();assert ff.wait()==0;os.rename(f'v/tmp{os.getpid()}.mp4',o);print(i,v,x1-x0,round(time.time()-t0),flush=True)
         if still:
             I+=[I[0]*0]*(-len(I)%10);cv2.imwrite('sheet.jpg',cv2.vconcat([cv2.hconcat(I[j:j+10]) for j in range(0,len(I),10)]));print('stills',round(time.time()-t0))
         else:

@@ -41,3 +41,5 @@ Watched muted on TikTok: @talesbyyoshi "everyone has to dance" (1:10, 2.2M likes
 - Captions: one big bold white word in capitals with a thick black outline, in the lower middle.
 - Daylight, clean low-poly town, lots of empty sky, wide shots mixed with very close faces.
 - Winners become series: same hero, same town, part 2.
+
+- Newest example of all this: tools3d/sleeping-giant/ (needs lib5.js: giant in bed, beds, drum, pillows; film.py now draws the captions in capitals; voice.py has a "SH" speaker for a shush). Render in two processes with only= lists to save time.
