@@ -11,15 +11,16 @@
    - Captions: one lowercase word at a time, round and white with a black outline, about 68% down. No tags or pop-ups unless the story needs them.
    - Story: first person, fast, dry and funny. A silly problem that keeps getting bigger, a surprise win, then a last twist. Side characters speak their own lines in their own voices.
    - mix.py: set the music and crowd level for each stretch, with silence before a joke. Never put a sound effect on a cut; only things that happen in the story make a sound.
+   - Pace: the owner wants it fast. Voices around 200 words a minute over the whole video (speed about 1.4 in story.json, the pauses in seconds kept short), 38 to 45 seconds long, 20 to 24 shots of uneven length, mostly 1.1 to 2.6 seconds. Fill the time with more story, not with pauses. Check voice.py's lengths before drawing.
    - Never copy characters, stories or voices from other videos.
 4. `./build.sh --still`, then look at sheet.jpg. Fix anything cut off, hidden, too bright or unreadable.
-5. `./build.sh out.mp4` (about 45 to 60 minutes; run it in the background and wait; it resumes if stopped, as long as you run `python3 film.py` again and not build.sh).
+5. `./build.sh out.mp4` (about 60 to 75 minutes; run it in the background and wait; it resumes if stopped, as long as you run `python3 film.py` again and not build.sh).
 6. `../tools/publish.sh out.mp4 short-slug` prints the public link.
 
 ## Story format
 - First words: "In this town," then one impossible rule, told as if it were completely normal.
 - A real story, not a list of jokes: a person who wants or misses something, a surprise that comes from the rule, a moment that means something, and a last line that gives the first lines a new meaning.
-- 35 to 50 seconds, about 90 to 120 words, with two or three characters who speak.
+- 38 to 45 seconds, about 120 to 145 words, with two or three characters who speak.
 - Shot lengths must be uneven and unpredictable, between about 1.3 and 5 seconds, for example 3.3, 3.9, 2.4, 4.2, 1.5. Never cut on a steady beat. Change shot when the story needs it. voice.py prints the lengths.
 - Vary the kind of story, narrator, place, time of day and ending from the last few.
 
