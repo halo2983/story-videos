@@ -8,4 +8,4 @@ Never reuse a rule, a plot, a joke or an ending from this list.
 | 2026-12-24 | In this town, you can only hear people who care about you | You only hear people who care about you; a lost grandmother comes home | not posted |
 | 2026-12-24 | In this town, you can only hear people who care about you (Episode 1, bakery) | Same rule as above, new story: a baker hears a customer he once gave an umbrella | not posted |
 | 2026-12-24 | In this town, your weapon chooses you | At eighteen a weapon picks you; the hero gets a spoon that can scoop anything | vssE-wFuT5c (public, 2026-12-25) |
-| 2026-12-25 | In this town, every lie you tell comes true at midnight | A boy lies about a dragon called Kevin; his sister uses the last lie on him | not posted |
+| 2026-12-25 | In this town, every lie you tell comes true at midnight | A boy lies about a dragon called Kevin; his sister uses the last lie on him | kP4g3qW21Rc (public, 2026-12-25) |
