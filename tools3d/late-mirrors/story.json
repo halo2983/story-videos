@@ -1,0 +1,202 @@
+{
+"title": "In this town, every mirror is five seconds late",
+"deep": [],
+"chunk": 3,
+"voices": {
+"N0": [
+5,
+1.0,
+1.0
+],
+"N": [
+5,
+1.05,
+1.0
+],
+"S": [
+5,
+0.98,
+1.0
+],
+"hero": [
+5,
+1.02,
+1.05
+],
+"mum": [
+2,
+1.0,
+1.0
+]
+},
+"shots": [
+[
+[
+"N0",
+"In this town, every mirror is five seconds *late.",
+0.4
+]
+],
+[
+[
+"N",
+"My sister does her make-up from *memory.",
+0.5
+]
+],
+[
+[
+"N",
+"The mayor practises his speech. Then he waits, and *claps for himself.",
+0.45
+]
+],
+[
+[
+"N",
+"And I play rock paper scissors with mine. I *always win.",
+0.5
+]
+],
+[
+[
+"S",
+"Until last *Tuesday.",
+0.4
+]
+],
+[
+[
+"S",
+"I went to brush my teeth. And he was already *brushing.",
+0.6
+]
+],
+[
+[
+"S",
+"He looked at me. And then, he *ducked.",
+0.5
+]
+],
+[
+[
+"hero",
+"What are you *doing?",
+0.4
+]
+],
+[
+[
+"N",
+"So I ducked *too.",
+0.7
+]
+],
+[
+[
+"N",
+"My mirror wasn't late. It was five seconds *early.",
+0.5
+]
+],
+[
+[
+"N",
+"So I put a little one on my *bike.",
+0.35
+]
+],
+[
+[
+"N",
+"He showed me the puddle. The football. The *cow.",
+0.45
+]
+],
+[
+[
+"N",
+"I didn't drop my toast for a whole *week.",
+0.45
+]
+],
+[
+[
+"S",
+"Then on Friday, I looked in the mirror. And he was *crying.",
+0.8
+]
+],
+[
+[
+"S",
+"One. Two. *Three.",
+0.4
+]
+],
+[
+[
+"S",
+"I looked behind me. Nothing was *falling.",
+0.5
+]
+],
+[
+[
+"S",
+"Four. *Five.",
+0.5
+]
+],
+[
+[
+"S",
+"The phone *rang.",
+0.5
+]
+],
+[
+[
+"mum",
+"Are you sitting down? Your brother is coming *home.",
+0.8
+]
+],
+[
+[
+"S",
+"Two *years. I forgot you could cry because something was good.",
+0.9
+]
+],
+[
+[
+"N",
+"So I put a towel over that *mirror. Some things, I want to be surprised by.",
+0.5
+]
+],
+[
+[
+"N",
+"My sister bought it for her *make-up. She looks amazing.",
+0.45
+]
+],
+[
+[
+"N",
+"And at rock paper scissors? I lose. Every. Single. *Time.",
+0.6
+]
+],
+[
+[
+"S",
+"So. Would *you look?",
+0.9
+]
+]
+]
+}
