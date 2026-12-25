@@ -43,3 +43,5 @@ Watched muted on TikTok: @talesbyyoshi "everyone has to dance" (1:10, 2.2M likes
 - Winners become series: same hero, same town, part 2.
 
 - Newest example of all this: tools3d/sleeping-giant/ (needs lib5.js: giant in bed, beds, drum, pillows; film.py now draws the captions in capitals; voice.py has a "SH" speaker for a shush). Render in two processes with only= lists to save time.
+
+Posting notes: if TikTok through Windsor returns "publishing status failed", do not retry; first list the videos with get_data (tiktok_organic, video_id, video_create_datetime, video_caption). On 2026-12-25 it had posted despite the error. Metricool worked for YouTube in the afternoon.
