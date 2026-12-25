@@ -12,3 +12,7 @@ Never reuse a rule, a plot, a joke or an ending from this list.
 | 2026-12-25 | In this town, everyone whispers | The ground is a sleeping giant; grandma snores, is sent away, and her snoring turns out to be his lullaby | _e9cb4tocds (public, 2026-12-25); TikTok 7723341014370503944 |
 
 TikTok (halo.oi83, through Windsor, AI label on), 2026-12-25: shadow curfew, spoon, every lie comes true at midnight.
+
+## Queue for autopilot (Sofo's list, 25 December 2026; use these before inventing new ones)
+Order: A lost things walk home at midnight (full script) > 20 kind acts plant trees, the forest is the "meanest" man's > 16 snowmen face the street, tonight they face my house > 7 a light turns on when someone misses you, the bulb was burnt out > 1 pets talk one hour a year ("we need to talk about the cat") > 22 one person is imaginary (nobody answers me) > 5 mirrors are five seconds late > 12 every excuse becomes real (pirate grandma) > 11 weather follows the mayor's mood > 19 borrow a day from someone who loves you > 13 ghosts pay rent > 24 nobody has seen the narrator ("found you") > 2 last search floats above your head > 3 one refund > 18 old toys write letters > 21 best friends share a shadow > 9 shoes choose > 10 babies know a secret > 14 count your family > 4 never wave back > 17 elevator button > 6 voicemail > 23 photo > 8 the date you leave > 15 ice cream truck.
+Also waiting: giant part 2 (/home/claude/kit/story.json: the giant cannot sleep because of the baby's drum).
