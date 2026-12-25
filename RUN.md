@@ -29,3 +29,15 @@
 ## Limits
 - Fiction only. No real people, brands or existing characters. No gore, sex, self-harm, politics or dangerous stunts.
 - The description always says: "A fictional story, written, drawn and narrated with AI."
+
+## What works in the "In this town" trend (studied 25 December 2026)
+Watched muted on TikTok: @talesbyyoshi "everyone has to dance" (1:10, 2.2M likes, 1.1M shares), parts of @theanimemen "frown shirt" (2:03, 996K likes) and @mystoryysss (1:51, 71K likes). Voice and trend numbers below come from a video-maker site (makeviral.ai), so treat them as a guide.
+- The rule is said AND shown in the first 3 seconds, usually with one huge, instantly readable image (a giant monster over the town).
+- Then 3 quick examples of how ordinary people live with the rule, each sillier (doctor, dog, grandma, funeral).
+- "Except me": the hero is the one person who does not fit. Then a loss or a humiliation, a big public moment, silence, a win, and a twist where the town changes.
+- One action or sound that people can copy (a dance, a chant). This drives shares. Invent our own; do not reuse "huss" or anyone's characters or audio.
+- One clear feeling in the middle (in the dance video: grandma's funeral), then back to the joke.
+- 62 to 92 seconds is the common length. About 1.3 seconds a cut on average, still uneven. Camera always gliding.
+- Captions: one big bold white word in capitals with a thick black outline, in the lower middle.
+- Daylight, clean low-poly town, lots of empty sky, wide shots mixed with very close faces.
+- Winners become series: same hero, same town, part 2.
