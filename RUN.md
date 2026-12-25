@@ -5,7 +5,7 @@
 1. Read stories.md. Invent a rule and a plot that are clearly different from all of them.
 2. `cd tools3d && ./setup.sh`
 3. Follow the owner's base format. It comes from the example he chose on 24 December 2026 (a loud arena comedy with block people). shots.js, lib3.js and story.json are a finished example of it ("your weapon chooses you").
-   - World: a place full of life with strong colour: blue sky, warm orange buildings, a cheering crowd, banners, strong blue light on one side and warm light on the other. Night or red light for special moments. lib3.js has arena(), crowd, props and effects. Build a new place for each new story world (a school, a market, a ship) with the same light and energy.
+   - World: a place full of life with strong colour: blue sky, warm orange buildings, a cheering crowd, banners, strong blue light on one side and warm light on the other. Night or red light for special moments. lib3.js has arena(), crowd, props and effects. lib4.js has a storybook town, honest shops, rooms, a clock tower, a dragon, cake, confetti and smoke (example: midnight-lies/). Build a new place for each new story world (a school, a market, a ship) with the same light and energy.
    - People: dude() in lib3.js. Block people with bending arms and knees, hands, thick layered hair, glossy clothes or armour. New hair, colours and clothes for each character.
    - Faces are big and funny: scream, smug, hero, flat, laugh, evil, grin, calm. Use a different one in nearly every shot.
    - Bodies act: every shot has a pose or movement (jumping, shaking, pointing, bowing, running), never just standing.
@@ -13,7 +13,7 @@
    - Captions: one lowercase word at a time, round and white with a black outline, about 68% down. No tags or pop-ups unless the story needs them.
    - Story: first person, fast, dry and funny. A silly problem that keeps getting bigger, a surprise win, then a last twist. Side characters speak their own lines in their own voices.
    - mix.py: set the music and crowd level for each stretch, with silence before a joke. Never put a sound effect on a cut; only things that happen in the story make a sound.
-   - Pace: the owner wants it fast. Voices around 200 words a minute over the whole video (speed about 1.4 in story.json, the pauses in seconds kept short), 38 to 45 seconds long, 20 to 24 shots of uneven length, mostly 1.1 to 2.6 seconds. Fill the time with more story, not with pauses. Check voice.py's lengths before drawing.
+   - Pace: the owner wants it fast. Voices around 200 words a minute over the whole video (speed about 1.4 in story.json, the pauses in seconds kept short), longer than 1 minute and under 2:30 (owner's rule since 25 December 2026), 30 or more shots of uneven length, mostly 1.1 to 2.9 seconds. Fill the time with more story, not with pauses. Check voice.py's lengths before drawing.
    - Never copy characters, stories or voices from other videos.
 4. `./build.sh --still`, then look at sheet.jpg. Fix anything cut off, hidden, too bright or unreadable.
 5. `./build.sh out.mp4` (about 60 to 75 minutes; run it in the background and wait; it resumes if stopped, as long as you run `python3 film.py` again and not build.sh).
@@ -22,7 +22,7 @@
 ## Story format
 - First words: "In this town," then one impossible rule, told as if it were completely normal.
 - A real story, not a list of jokes: a person who wants or misses something, a surprise that comes from the rule, a moment that means something, and a last line that gives the first lines a new meaning.
-- 38 to 45 seconds, about 120 to 145 words, with two or three characters who speak.
+- Longer than 1 minute, under 2:30: about 210 words or more, with several characters who speak.
 - Shot lengths must be uneven and unpredictable, between about 1.3 and 5 seconds, for example 3.3, 3.9, 2.4, 4.2, 1.5. Never cut on a steady beat. Change shot when the story needs it. voice.py prints the lengths.
 - Vary the kind of story, narrator, place, time of day and ending from the last few.
 

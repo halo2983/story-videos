@@ -1,0 +1,23 @@
+{"title":"In this town, every lie comes true at midnight","voices":{"N0":["am_fenrir",1.17,1.0],"N":["am_fenrir",1.36,1.0],"hero":["am_fenrir",1.25,1.06],"lady":["bf_isabella",1.3,0.95],"teacher":["bf_emma",1.35,1.0],"kevin":["am_onyx",1.15,0.8],"tiny":["am_onyx",0.95,1.5],"mum":["af_heart",1.3,1.0],"sis":["af_sky",1.05,1.15]},
+"shots":[
+[["N0","In this town, every lie you tell comes *true at midnight.",0.25]],
+[["N","So everybody here is painfully *honest.",0.25]],
+[["lady","Your haircut is a *tragedy.",0.4]],
+[["N","Except me. I told my teacher a *dragon ate my homework.",0.3]],
+[["N","*Midnight.",0.75],["kevin","*Homework?",0.35]],
+[["N","He ate my *homework.",0.12],["N","Then my *desk.",0.12],["N","Then the *school.",0.4]],
+[["teacher","Whose dragon is *this?",0.2]],
+[["hero","He's... my *cousin!",0.5]],
+[["N","So now he comes to *dinner.",0.3]],
+[["mum","Elbows off the table, *Kevin.",0.4]],
+[["N","But Kevin kept *growing. And Kevin kept getting *hungry.",0.25]],
+[["N","One minute to midnight, he looks at the *town.",0.3]],
+[["N","I needed one perfect *lie.",0.25]],
+[["hero","Kevin is the size of a *hamster!",1.25]],
+[["tiny","*Rude.",0.55]],
+[["N","I saved everybody. They gave me a *medal.",0.25]],
+[["N","I felt so good, I ate my little sister's *birthday cake.",0.35]],
+[["N","She didn't cry. She just looked at the *clock.",0.55]],
+[["sis","I don't have a *brother.",0.5]],
+[["hero","Wait. What time *is it?",1.9]]
+]}
