@@ -1,0 +1,224 @@
+{
+"title": "In this town, every excuse you make comes true",
+"deep": [
+1,
+13,
+15,
+17
+],
+"chunk": 3,
+"voices": {
+"N0": [
+5,
+1.0,
+1.0
+],
+"N": [
+5,
+1.05,
+1.0
+],
+"S": [
+5,
+0.98,
+1.0
+],
+"hero": [
+5,
+1.02,
+1.05
+],
+"gran": [
+1,
+1.0,
+0.94
+]
+},
+"shots": [
+[
+[
+"N0",
+"In this town, every excuse you make comes *true.",
+0.4
+]
+],
+[
+[
+"N",
+"My teacher said the traffic was bad. So the traffic was *bad.",
+0.4
+]
+],
+[
+[
+"N",
+"My uncle said he had a cold. Now he is *very cold.",
+0.5
+]
+],
+[
+[
+"N",
+"The mayor said he needed to be in three places at *once.",
+0.5
+]
+],
+[
+[
+"N",
+"So people here just tell the *truth. It's faster.",
+0.4
+]
+],
+[
+[
+"N",
+"But on Monday, I forgot my *homework.",
+0.3
+]
+],
+[
+[
+"hero",
+"My dog *ate it.",
+0.4
+]
+],
+[
+[
+"N",
+"I don't have a *dog.",
+0.7
+]
+],
+[
+[
+"N",
+"I do *now.",
+0.5
+]
+],
+[
+[
+"N",
+"Tuesday, I was *late.",
+0.2
+],
+[
+"hero",
+"I was attacked by a *goose!",
+0.4
+]
+],
+[
+[
+"N",
+"That goose knows where I *live.",
+0.5
+]
+],
+[
+[
+"N",
+"Wednesday, it was my turn to clean the *kitchen.",
+0.2
+],
+[
+"hero",
+"I can't. My grandma is coming. She's a *pirate.",
+0.4
+]
+],
+[
+[
+"N",
+"I don't know why I *said that.",
+0.6
+]
+],
+[
+[
+"S",
+"That night, a ship parked in my *street.",
+0.5
+]
+],
+[
+[
+"gran",
+"Where is my *grandson?!",
+0.4
+]
+],
+[
+[
+"N",
+"She made me scrub the *road. She put a flag on my *school.",
+0.4
+]
+],
+[
+[
+"S",
+"She was the best thing that ever *happened to me.",
+0.6
+]
+],
+[
+[
+"S",
+"But on Sunday, the ship was *leaving.",
+0.5
+]
+],
+[
+[
+"gran",
+"The sea is calling, little one. I have no reason to *stay.",
+0.7
+]
+],
+[
+[
+"S",
+"So I told the best excuse of my *life.",
+0.5
+]
+],
+[
+[
+"hero",
+"You can't go. There's a hole in your *ship!",
+0.6
+]
+],
+[
+[
+"gran",
+"Well. That is *terrible.",
+0.7
+]
+],
+[
+[
+"N",
+"So now I have a dog, a goose, and a *pirate.",
+0.4
+]
+],
+[
+[
+"N",
+"And I have never been late *again. The goose makes *sure.",
+0.6
+]
+],
+[
+[
+"S",
+"So. What was your last *excuse?",
+0.9
+]
+]
+]
+}

@@ -1,0 +1,231 @@
+{
+"title": "In this town, one person is imaginary",
+"deep": [
+0,
+1
+],
+"chunk": 3,
+"voices": {
+"N0": [
+5,
+1.0,
+1.0
+],
+"N": [
+5,
+1.05,
+1.0
+],
+"S": [
+5,
+0.98,
+1.0
+],
+"hero": [
+5,
+1.0,
+1.05
+],
+"girl": [
+1,
+1.0,
+1.17
+],
+"gary": [
+9,
+0.95,
+0.95
+]
+},
+"shots": [
+[
+[
+"N0",
+"In this town, exactly one person is *imaginary.",
+0.4
+]
+],
+[
+[
+"N",
+"Nobody knows who. So everybody has a *theory.",
+0.4
+]
+],
+[
+[
+"N",
+"My neighbour thinks it's her *husband. He hasn't moved since *Tuesday.",
+0.4
+]
+],
+[
+[
+"N",
+"The mayor made everybody take a *test.",
+0.4
+]
+],
+[
+[
+"N",
+"My teacher ticked *no. She just wanted a day off.",
+0.45
+]
+],
+[
+[
+"N",
+"But I think it's *Gary. Everybody talks about Gary. I have never *seen Gary.",
+0.5
+]
+],
+[
+[
+"N",
+"So I started to *investigate.",
+0.4
+]
+],
+[
+[
+"N",
+"I asked the baker. He didn't *answer.",
+0.4
+]
+],
+[
+[
+"N",
+"I asked the postman. He walked right *past me.",
+0.45
+]
+],
+[
+[
+"N",
+"At lunch, I asked for the salt. *Nothing.",
+0.4
+]
+],
+[
+[
+"N",
+"People here are so *rude.",
+0.6
+]
+],
+[
+[
+"S",
+"Then, the door at the shop, didn't open for *me.",
+0.5
+]
+],
+[
+[
+"S",
+"And in the school photo, there was a *gap.",
+0.7
+]
+],
+[
+[
+"S",
+"Oh. Oh *no.",
+0.8
+]
+],
+[
+[
+"S",
+"I ran home. Three plates. Not *four.",
+0.6
+]
+],
+[
+[
+"S",
+"And then, a little girl looked right *at me.",
+0.5
+]
+],
+[
+[
+"girl",
+"There you are! I looked *everywhere!",
+0.4
+]
+],
+[
+[
+"hero",
+"You can *see me?",
+0.4
+]
+],
+[
+[
+"girl",
+"Of course I can. I made you *up.",
+0.8
+]
+],
+[
+[
+"girl",
+"I was four. I was scared of the *dark.",
+0.6
+]
+],
+[
+[
+"S",
+"She showed me the drawing. Same hair. Same *jacket.",
+0.6
+]
+],
+[
+[
+"hero",
+"And now? Are you still *scared?",
+0.5
+]
+],
+[
+[
+"girl",
+"No. But I still like *you.",
+0.9
+]
+],
+[
+[
+"S",
+"So I don't get any *salt. But every night, somebody says goodnight to *me.",
+0.7
+]
+],
+[
+[
+"N",
+"Oh, and Gary? Gary is *real.",
+0.3
+]
+],
+[
+[
+"gary",
+"*Hi.",
+0.5
+]
+],
+[
+[
+"S",
+"So. When did somebody last answer *you?",
+0.9
+]
+]
+]
+}

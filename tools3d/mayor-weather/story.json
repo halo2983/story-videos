@@ -1,0 +1,215 @@
+{
+"title": "In this town, the weather is whatever the mayor is feeling",
+"deep": [
+0,
+4,
+9,
+20,
+21
+],
+"chunk": 3,
+"voices": {
+"N0": [
+5,
+1.0,
+1.0
+],
+"N": [
+5,
+1.05,
+1.0
+],
+"S": [
+5,
+0.98,
+1.0
+],
+"hero": [
+5,
+1.0,
+1.05
+],
+"mayor": [
+7,
+1.0,
+0.96
+]
+},
+"shots": [
+[
+[
+"N0",
+"In this town, the weather is whatever the mayor is *feeling.",
+0.4
+]
+],
+[
+[
+"N",
+"He wins at cards. *Sunshine.",
+0.35
+]
+],
+[
+[
+"N",
+"He stubs his toe. *Lightning.",
+0.4
+]
+],
+[
+[
+"N",
+"Once, he watched a sad film about a duck. We had to buy *boats.",
+0.5
+]
+],
+[
+[
+"N",
+"So the whole town works very hard, to keep him *happy.",
+0.4
+]
+],
+[
+[
+"mayor",
+"Knock knock! It's *me!",
+0.2
+]
+],
+[
+[
+"N",
+"We *laugh. Every time.",
+0.4
+]
+],
+[
+[
+"N",
+"We bake him cakes. We even let him win at *football.",
+0.4
+]
+],
+[
+[
+"S",
+"Then one morning, in July, it started to *snow.",
+0.6
+]
+],
+[
+[
+"N",
+"We tried more cake. We tried the *duck again, with a happy ending.",
+0.45
+]
+],
+[
+[
+"S",
+"It only got *colder.",
+0.5
+]
+],
+[
+[
+"N",
+"So they sent *me.",
+0.5
+]
+],
+[
+[
+"S",
+"I found him in his kitchen. Just *sitting there.",
+0.7
+]
+],
+[
+[
+"hero",
+"Are you *sad?",
+0.6
+]
+],
+[
+[
+"mayor",
+"I'm not allowed to be. When I'm sad, everybody gets *wet.",
+0.8
+]
+],
+[
+[
+"S",
+"Then I saw the calendar. It was his mum's *birthday.",
+0.8
+]
+],
+[
+[
+"S",
+"I didn't know what to say. So I sat down, and I opened an *umbrella.",
+0.5
+]
+],
+[
+[
+"hero",
+"It's okay. I like the *rain.",
+0.9
+]
+],
+[
+[
+"S",
+"And he *cried. And it *poured.",
+0.8
+]
+],
+[
+[
+"S",
+"And one by one, the whole town came outside, and stood in it *with him.",
+0.8
+]
+],
+[
+[
+"S",
+"Then the sun came out. The *real one.",
+0.9
+]
+],
+[
+[
+"N",
+"So now, Thursdays are for being *sad. We own very good boots.",
+0.5
+]
+],
+[
+[
+"N",
+"And we stopped laughing at his *jokes.",
+0.3
+]
+],
+[
+[
+"mayor",
+"Knock *knock.",
+1.2
+]
+],
+[
+[
+"S",
+"So. What's your weather *today?",
+0.9
+]
+]
+]
+}
