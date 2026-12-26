@@ -17,6 +17,7 @@ Never reuse a rule, a plot, a joke or an ending from this list.
 | 2026-12-25 | In this town, your pets can talk for one hour a year | The dog spends the hour warning him about a cat they do not have; then says he is happy every day the boy comes back | qHGDNkC_4wg (public, 2026-12-25); also on TikTok |
 | 2026-12-25 | In this town, exactly one person is imaginary | He investigates everybody and finds out it is him; the girl who made him up still likes him; Gary is real | nOvnzexNKH0 (public, 2026-12-25); also on TikTok |
 | 2026-12-25 | In this town, every excuse you make comes true | A dog, an angry goose and a pirate grandmother appear; he uses his best excuse to make her stay | fF5p8zp-Qxs (public, 2026-12-25); also on TikTok |
+| 2026-12-25 | In this town, the weather is whatever the mayor is feeling | Snow in July; he is not allowed to be sad; the boy opens an umbrella and says he likes the rain | NOT YET ON YOUTUBE (limit reached 25 Dec, 7:54 pm); on TikTok |
 
 TikTok (halo.oi83, through Windsor, AI label on), 2026-12-25: shadow curfew, spoon, every lie comes true at midnight.
 
