@@ -1,0 +1,204 @@
+{
+"title": "In this town, your old toys write you letters",
+"deep": [
+8
+],
+"chunk": 3,
+"voices": {
+"N0": [
+5,
+1.0,
+1.0
+],
+"N": [
+5,
+1.03,
+1.0
+],
+"S": [
+5,
+0.97,
+1.0
+],
+"mum": [
+2,
+1.0,
+1.0
+],
+"ger": [
+9,
+1.02,
+0.92
+]
+},
+"shots": [
+[
+[
+"N0",
+"In this town, your old toys write you *letters.",
+0.4
+]
+],
+[
+[
+"N",
+"My teacher gets one from her teddy bear. He asks if she's *eating.",
+0.45
+]
+],
+[
+[
+"N",
+"The mayor's is from a toy soldier. It just says, where is my *leg.",
+0.5
+]
+],
+[
+[
+"N",
+"My sister's doll writes every day. She's still angry about the *haircut.",
+0.5
+]
+],
+[
+[
+"N",
+"And mine come from a dinosaur, called *Gerald.",
+0.45
+]
+],
+[
+[
+"ger",
+"Day one thousand and six, in the box. Spirits are *high.",
+0.4
+]
+],
+[
+[
+"ger",
+"The yo-yo has gone *mad.",
+0.4
+]
+],
+[
+[
+"ger",
+"I still have your *sock. Over and out.",
+0.5
+]
+],
+[
+[
+"N",
+"I always meant to write *back.",
+0.5
+]
+],
+[
+[
+"S",
+"Then last week, the letters *stopped.",
+0.6
+]
+],
+[
+[
+"S",
+"Monday. Nothing. Tuesday. *Nothing.",
+0.6
+]
+],
+[
+[
+"S",
+"So I went to find the box. And the box was *gone.",
+0.5
+]
+],
+[
+[
+"mum",
+"Oh, those old things? I gave them to the *charity shop.",
+0.4
+]
+],
+[
+[
+"S",
+"I have never run so *fast.",
+0.5
+]
+],
+[
+[
+"S",
+"But the shelf was *empty.",
+0.8
+]
+],
+[
+[
+"S",
+"And then, the lady gave me an *envelope.",
+0.5
+]
+],
+[
+[
+"ger",
+"Dear you. I have a new *job.",
+0.5
+]
+],
+[
+[
+"ger",
+"There is a girl here. She is scared of *thunder.",
+0.6
+]
+],
+[
+[
+"ger",
+"So I told her, what you told *me.",
+0.7
+]
+],
+[
+[
+"S",
+"I was *five. I told him, thunder is just the sky, clapping for *us.",
+1.1
+]
+],
+[
+[
+"S",
+"I sat down on the pavement. And I finally wrote *back.",
+0.6
+]
+],
+[
+[
+"S",
+"Dear Gerald. You're doing *great.",
+1.0
+]
+],
+[
+[
+"ger",
+"P S. I'm keeping the *sock.",
+0.7
+]
+],
+[
+[
+"S",
+"So. Who is still waiting for *your letter?",
+0.9
+]
+]
+]
+}

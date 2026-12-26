@@ -15,6 +15,7 @@ Never reuse a rule, a plot, a joke or an ending from this list.
 | 2026-12-25 | In this town, the snowmen turn their heads at night | They were never looking for who was bad, but for who could help the old neighbour | RbJrvs5FSjg (public, 2026-12-25); also on TikTok |
 | 2026-12-25 | In this town, your lamp turns on when somebody misses you | His lamp was not dark because nobody missed him; the bulb was burnt out | s7x8Y7qkFbM (public, 2026-12-25); also on TikTok |
 | 2026-12-25 | In this town, your pets can talk for one hour a year | The dog spends the hour warning him about a cat they do not have; then says he is happy every day the boy comes back | qHGDNkC_4wg (public, 2026-12-25); also on TikTok |
+| 2026-12-25 | In this town, exactly one person is imaginary | He investigates everybody and finds out it is him; the girl who made him up still likes him; Gary is real | nOvnzexNKH0 (public, 2026-12-25); also on TikTok |
 
 TikTok (halo.oi83, through Windsor, AI label on), 2026-12-25: shadow curfew, spoon, every lie comes true at midnight.
 
