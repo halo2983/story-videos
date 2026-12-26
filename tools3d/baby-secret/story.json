@@ -1,0 +1,229 @@
+{
+"title": "In this town, babies know a secret",
+"deep": [],
+"chunk": 3,
+"voices": {
+"N0": [
+5,
+1.0,
+1.0
+],
+"N": [
+5,
+1.02,
+1.0
+],
+"S": [
+5,
+0.96,
+1.0
+],
+"hero": [
+5,
+1.05,
+1.05
+],
+"mum": [
+2,
+1.05,
+1.0
+],
+"gran": [
+1,
+1.05,
+1.0
+],
+"mia": [
+3,
+0.9,
+1.42
+],
+"tax": [
+4,
+0.9,
+1.42
+]
+},
+"shots": [
+[
+[
+"N0",
+"In this town, babies know a *secret.",
+0.4
+]
+],
+[
+[
+"N",
+"You can tell. They stare at something, right behind *you.",
+0.4
+]
+],
+[
+[
+"N",
+"And then they *laugh.",
+0.6
+]
+],
+[
+[
+"N",
+"The mayor offered one of them a thousand *coins. She threw them at his hat.",
+0.5
+]
+],
+[
+[
+"N",
+"Scientists studied it for ten years. They fell *asleep.",
+0.5
+]
+],
+[
+[
+"N",
+"Because there's one problem. The day a baby says its first word, it *forgets.",
+0.6
+]
+],
+[
+[
+"N",
+"My sister Mia is eleven *months old.",
+0.4
+]
+],
+[
+[
+"N",
+"So I was running out of *time.",
+0.4
+]
+],
+[
+[
+"N",
+"I tried puppets. I tried a *map.",
+0.5
+]
+],
+[
+[
+"N",
+"I looked where she was looking. Nothing. Just a *lamp.",
+0.6
+]
+],
+[
+[
+"S",
+"She looked at me, like I was the *slow one.",
+0.6
+]
+],
+[
+[
+"S",
+"Then on Sunday, she opened her *mouth.",
+0.4
+]
+],
+[
+[
+"mum",
+"Say *mama!",
+0.1
+],
+[
+"gran",
+"Say *grandma!",
+0.3
+]
+],
+[
+[
+"hero",
+"No! Don't talk! Not *yet!",
+0.4
+]
+],
+[
+[
+"hero",
+"Mia. Please. What is the *secret?",
+0.8
+]
+],
+[
+[
+"S",
+"She looked behind me. Then she looked at *me.",
+0.6
+]
+],
+[
+[
+"S",
+"And she put her tiny hand, on my *nose.",
+0.7
+]
+],
+[
+[
+"mia",
+"*Sam.",
+1.1
+]
+],
+[
+[
+"S",
+"That was it. That was the whole *secret.",
+0.6
+]
+],
+[
+[
+"S",
+"They already know, who they came here *for.",
+1.0
+]
+],
+[
+[
+"S",
+"She doesn't remember it *now.",
+0.5
+]
+],
+[
+[
+"S",
+"But *I do.",
+1.0
+]
+],
+[
+[
+"N",
+"The mayor's baby said her first word *too.",
+0.3
+]
+],
+[
+[
+"tax",
+"*Tax.",
+0.8
+]
+],
+[
+[
+"S",
+"So. What was *your first word?",
+0.9
+]
+]
+]
+}

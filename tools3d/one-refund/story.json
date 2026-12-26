@@ -1,0 +1,214 @@
+{
+"title": "In this town, you get one refund in your whole life",
+"deep": [],
+"chunk": 3,
+"voices": {
+"N0": [
+5,
+1.0,
+1.0
+],
+"N": [
+5,
+1.03,
+1.0
+],
+"S": [
+5,
+0.97,
+1.0
+],
+"hero": [
+5,
+0.98,
+1.05
+],
+"clerk": [
+4,
+0.98,
+1.0
+],
+"nora": [
+2,
+1.02,
+1.15
+]
+},
+"shots": [
+[
+[
+"N0",
+"In this town, you get one *refund. In your whole life.",
+0.4
+]
+],
+[
+[
+"N",
+"You can return anything. A pizza. A haircut. A *Tuesday.",
+0.45
+]
+],
+[
+[
+"N",
+"My uncle refunded a sandwich. He thinks about it every *day.",
+0.45
+]
+],
+[
+[
+"N",
+"The mayor refunded a *joke. It didn't get funnier.",
+0.5
+]
+],
+[
+[
+"N",
+"My teacher has been saving hers for forty *years.",
+0.45
+]
+],
+[
+[
+"N",
+"But I knew exactly what mine was *for.",
+0.5
+]
+],
+[
+[
+"S",
+"Last spring, I told my best friend Nora something *horrible.",
+0.6
+]
+],
+[
+[
+"S",
+"Four words. And she hasn't talked to me *since.",
+0.7
+]
+],
+[
+[
+"N",
+"So I took my ticket to the refund *office.",
+0.35
+]
+],
+[
+[
+"N",
+"The queue was four hours *long.",
+0.5
+]
+],
+[
+[
+"clerk",
+"What are we *returning?",
+0.4
+]
+],
+[
+[
+"hero",
+"Something I *said.",
+0.7
+]
+],
+[
+[
+"clerk",
+"Okay. But it takes back the whole *day.",
+0.8
+]
+],
+[
+[
+"S",
+"The whole *day.",
+0.7
+]
+],
+[
+[
+"S",
+"That was the day we built a boat, out of a *sofa.",
+0.4
+]
+],
+[
+[
+"S",
+"A swan stole her *hat. She laughed so much she fell in the lake.",
+0.8
+]
+],
+[
+[
+"clerk",
+"So. Do you want it *gone?",
+1.1
+]
+],
+[
+[
+"S",
+"I gave my place to the man *behind me.",
+0.3
+]
+],
+[
+[
+"N",
+"He had a very bad *haircut.",
+0.6
+]
+],
+[
+[
+"S",
+"And I ran to her house. And I said the one thing you can't *return.",
+0.5
+]
+],
+[
+[
+"hero",
+"I'm *sorry.",
+1.2
+]
+],
+[
+[
+"nora",
+"That took you *six months.",
+0.8
+]
+],
+[
+[
+"N",
+"We still have the *boat. It still doesn't float.",
+0.6
+]
+],
+[
+[
+"S",
+"And I still have my *refund.",
+0.5
+]
+],
+[
+[
+"S",
+"So. What would *you return?",
+0.9
+]
+]
+]
+}
