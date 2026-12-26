@@ -20,6 +20,8 @@ Never reuse a rule, a plot, a joke or an ending from this list.
 | 2026-12-25 | In this town, the weather is whatever the mayor is feeling | Snow in July; he is not allowed to be sad; the boy opens an umbrella and says he likes the rain | NOT YET ON YOUTUBE (limit reached 25 Dec, 7:54 pm); on TikTok |
 | 2026-12-25 | In this town, every mirror is five seconds late | His mirror is five seconds early; it cries on Friday, because his brother is coming home | NOT YET ON YOUTUBE (limit reached 25 Dec, 7:54 pm); also on TikTok |
 | 2026-12-25 | In this town, you can borrow a day from somebody who loves you | He used up 206 of grandpa's days, then collects 1,212 from the whole town | NOT YET ON YOUTUBE (limit reached 25 Dec, 7:54 pm); also on TikTok |
+| 2026-12-26 | In this town, there can only be one hundred people | A giant counts everybody at midnight; the baby makes 101; he never took anyone, he only wanted to be counted; grandma is still in the fridge | NOT POSTED (sent to the owner for approval, 26 Dec, 2:35 am) |
+| 2026-12-25 | Ghost rent, narrator, last search, toy letters, baby secret, one refund | Six finished stories in the OLD look | NOT POSTED (the owner disliked the old look; may be remade in Blender) |
 
 TikTok (halo.oi83, through Windsor, AI label on), 2026-12-25: shadow curfew, spoon, every lie comes true at midnight.
 

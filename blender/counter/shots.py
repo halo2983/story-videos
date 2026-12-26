@@ -48,7 +48,7 @@ def indoor(k=170,c='#ffd8a8'):
     world('#5a4a6a','#a88a80',.45);light('AREA',(-1.6,-2.6,3.2),k,c,1.6,look=(0,.2,.9));light('AREA',(2.6,.6,2.6),k*.55,'#ffb070',1.0,look=(0,.2,.9));light('AREA',(1.6,-3.5,1.4),k*.22,'#a8b8ff',2.5,look=(0,.3,.8))
 def unhide(b):
     if b.__dict__.get('_h',1):
-        b.hide(False);b._h=0
+        b.hide(False);wrapbaby(b);b._h=0
 class BigHand:
     def __init__(s,k=11,q=1):
         s.k=k;s.q=q;s.sk=mat('#4a5f9a',.42,.28,bump=.05,bs=6);s.H={}
@@ -191,10 +191,10 @@ def s11():
     return f
 @shot(12)
 def s12():
-    night(fill=0,rim=0);town(far=0);v=3.4;k=KID();b=BABY(.56);pack(k,b);trio((0,0,1),0,0,0);L1=light('AREA',(0,0,0),75,'#ffe0c0',1.2);L2=light('AREA',(0,0,0),190,'#8fb4ff',1.2);lamp(-1.5,1.2);lamp(1.5,3.0);a=Act(k,run=1.15).K(-1,'brave',hp=-.12).K(.55,'fear',hy=.35,gx=.6).K(.95,'brave',hy=0,gx=0,mo=.35).go(lambda t,q:dict(ph=t*2.9,y=4.2-t*v));B=Act(b).K(-1,'laugh','both_up').go(lambda t,q:dict(Lz=.7+.2*math.sin(t*20),Rz=.7+.2*math.sin(t*20+1)));cam=camera(38)
+    night(fill=0,rim=0);town(far=0);v=4.3;k=KID(stride=.30,runlean=2.1);b=BABY(.56);pack(k,b);trio((0,0,1),0,0,0);L1=light('AREA',(0,0,0),75,'#ffe0c0',1.2);L2=light('AREA',(0,0,0),190,'#8fb4ff',1.2);lamp(-1.5,1.2);lamp(1.5,3.0);a=Act(k,run=1.25).K(-1,'brave',hp=-.12).K(.55,'fear',hy=.35,gx=.6).K(.95,'brave',hy=0,gx=0,mo=.35).go(lambda t,q:dict(ph=t*3.3,y=5.0-t*v,z=.05*abs(math.sin(t*3.3*2*pi))));B=Act(b).K(-1,'laugh','both_up').go(lambda t,q:dict(Lz=.7+.2*math.sin(t*20),Rz=.7+.2*math.sin(t*20+1)));cam=camera(38)
     def f(t,u):
-        a(t);B(t);y=4.2-t*v;b.root.location=(.11,.05,.0+.035*abs(math.sin(t*2.9*2*pi)));b.root.rotation_euler=(0,.42+.10*math.sin(t*18),0);b.root.scale=(.56,)*3
-        L1.location=(-1.6,y-2,2.2);L1.rotation_euler=(V((0,y,1))-V(L1.location)).to_track_quat('-Z','Y').to_euler();L2.location=(1.6,y+1.8,2.3);L2.rotation_euler=(V((0,y,1))-V(L2.location)).to_track_quat('-Z','Y').to_euler();aim(cam,add((.55-.9*u,y-2.7,.62),shake(t,.014)),(0,y,.92),roll=.09-.12*u)
+        a(t);B(t);y=5.0-t*v;b.root.location=(.11,.05,.0+.035*abs(math.sin(t*2.9*2*pi)));b.root.rotation_euler=(0,.42+.10*math.sin(t*18),0);b.root.scale=(.56,)*3
+        L1.location=(-1.6,y-2,2.2);L1.rotation_euler=(V((0,y,1))-V(L1.location)).to_track_quat('-Z','Y').to_euler();L2.location=(1.6,y+1.8,2.3);L2.rotation_euler=(V((0,y,1))-V(L2.location)).to_track_quat('-Z','Y').to_euler();aim(cam,add((.75-1.3*u,y-2.9+.5*u,.45),shake(t,.022)),(0,y,.90),roll=.13-.20*u)
     return f
 @shot(13)
 def s13():
