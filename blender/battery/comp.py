@@ -34,7 +34,7 @@ def cap(im,t):
     if not g or t>g['w'][-1][2]+.35 or t>=F[g['s']+1]:return
     k=max(i for i,q in enumerate(g['w']) if q[1]<=t+.01 or i==0);m=card(g,k);q=min(1,(t-g['w'][0][1])/.085);s=.84+.16*q+.06*np.sin(q*np.pi)
     if q<1:m=cv2.warpAffine(m,cv2.getRotationMatrix2D((W/2,m.shape[0]/2),0,s),(W,m.shape[0]))
-    over(im,m,int(1180*K))
+    over(im,m,int((1530 if g['s']==16 else 1445 if g['s'] in(10,12,18,20,30,31,32,33,34) else 1300)*K))
 if __name__=='__main__':
     ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r 24 -i - -i final.wav -map 0:v -map 1:a -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart {OUT}'.split(),stdin=subprocess.PIPE);last=None
     for n in range(N):

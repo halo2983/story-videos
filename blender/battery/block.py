@@ -195,7 +195,7 @@ class Battery:
         s.t=text('100%',.215,(0,-.026,.002),wh,s.g,ext=.001);s.o=text('100%',.215,(0,-.016,.002),glow('#14161e',1.0),s.g,ext=.001);s.o.data.offset=.016
         for q in(s.t,s.o):q.visible_shadow=False;q.visible_diffuse=False;s.parts.append(q)
         s.v=None
-        s.bolt=None
+        for o in s.parts:o.hide_render=True
     def __call__(s,pos,v,cam,t=0,charge=0,low=True,sc_=1.0,show=True,off=0):
         s.g.hide_render=not show
         for o in s.parts:o.hide_render=not show

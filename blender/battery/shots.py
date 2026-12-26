@@ -14,8 +14,9 @@ def _():
     day();street(seed=2);c=camera(38);t0=.52;h=hearts(8);pl=Plus(8,size=.2)
     a=Act(folk(1),x=-1.05,yaw=.80).K(-1,'hugopen','joy').K(t0,'hug',side=0,hr=.10,x=-.31).B(cnt(12,100,t0+.05,w('hug',2)),.95,at=lambda t:(a.q['x']-.18,0,2.15));b=Act(folk(0),x=1.05,yaw=-.80).K(-1,'hugopen','laugh').K(t0,'hug','joy',hr=-.10,x=.31,lean=.05).B(cnt(8,100,t0+.05,w('hug',2)),.95,at=lambda t:(b.q['x']+.18,0,2.15))
     sq=lambda t:1-.10*math.sin(min(1,max(0,(t-t0)/.3))*pi)
-    a.go(lambda t,q:dict(run=1*(1-ss((t-t0+.12)/.15)),ph=t*3.2,sq=sq(t)));b.go(lambda t,q:dict(run=1*(1-ss((t-t0+.12)/.15)),ph=t*3.2+.4,sq=sq(t)))
-    def ex(t,u):h(t,(0,-.3,1.5),c,t>t0,.9,1.2,1.1);pl(max(0,t-t0),(0,-.35,2.0),c.location,9,t>t0+.05,.75,.7)
+    ap=lambda t:.31+.85*max(0,1-t/(t0+.02))
+    a.go(lambda t,q:dict(x=-ap(t),run=1*(1-ss((t-t0+.12)/.15)),ph=t*3.2,sq=sq(t)));b.go(lambda t,q:dict(x=ap(t),run=1*(1-ss((t-t0+.12)/.15)),ph=t*3.2+.4,sq=sq(t)))
+    def ex(t,u):h(t,(0,.55,1.5),c,t>t0,.9,1.2,1.1);pl(max(0,t-t0),(0,.25,2.0),c.location,9,t>t0+.05,.75,.7)
     return show(c,[a,b],((0,-4.7,1.55),(0,0,1.42),(0,-3.7,1.5),(0,0,1.45)),ex)
 def cone(par,loc):
     g=empty(par,loc);cyl(.012,.075,.24,(0,0,0),D('#e0a050'),g,seg=16);s=empty(g,(0,0,.29));ball(.10,(0,0,0),D('#ff8fb8',.5),s,seg=20);return g,s
@@ -91,7 +92,7 @@ def pack(p,c='#3f7ae0'):box((.42,.20,.46),(0,p.td/2+.10,.33),D(c),p.bod,bev=.07)
 def _():
     day();street(0,houses=0,road=0,ln=0);dup(hs(0),(0,2.2,0));dup(hs(3),(-5.0,2.8,0));dup(hs(4),(5.0,2.8,0));meshobj([(-1.6,-9,.005),(-.35,-9,.005),(-.35,2.3,.005),(-1.6,2.3,.005)],[(0,1,2,3)],D('#e4dccb'));box((12,1.6,.06),(0,-1.4,.01),D('#e4dccb'),bev=.02);c=camera(33);k=kid();pack(k);tl=w('left');th=w('home')
     a=Act(k,x=-1.3,y=-1.4,yaw=.9).K(-1,'rest','smile').K(.55,'wave','joy',yaw=1.2).K(tl+.55,'rest','worry',yaw=.75,hy=.25).B(62,.95).go(lambda t,q:dict(x=-1.25+.72*ss(t/1.0),run=.7*(1-ss((t-.8)/.2)),ph=t*2.4));m=mum();B_=box((.40,.16,.30),(.0,-.02,-.40),D('#8a4a2a'),m.arms[1][3],bev=.05)
-    b=Act(m,x=-.1,y=.6,yaw=.45).K(-1,'rest','tired').K(.45,'tiredsmile','wave',hy=-.45,Rp=.1,Ro=.1,Re=.1,Lp=2.6,Lo=.35).K(tl+.35,'rest','tired',hy=0,yaw=1.25,hp=.12).B(8,.95).go(lambda t,q:dict(x=.05+1.25*ss((t-tl)/1.2)+.25*t,y=.6-1.3*ss(t/1.0),run=.6,ph=t*1.8))
+    b=Act(m,x=-.1,y=.6,yaw=.45).K(-1,'rest','tired').K(.45,'tiredsmile','wave',hy=-.45,Rp=.1,Ro=.1,Re=.1,Lp=2.6,Lo=.35).K(tl+.35,'rest','tired',hy=0,yaw=1.25,hp=.12).B(8,.95).go(lambda t,q:dict(x=.05+.72*ss((t-tl)/1.3)+.10*t,y=.6-1.3*ss(t/1.0),run=.6,ph=t*1.8))
     return show(c,[a,b],((0,-5.0,1.65),(0,0,1.32),(.05,-4.5,1.5),(.05,0,1.26)))
 @shot(9)
 def _():
@@ -155,13 +156,26 @@ def _():
     a=inbed(k,'shock',x=-.05,y=.0,eo=1.0).K(w('nothing')-.02,'flat',gx=.5).K(t1,'tired').K(w('nothing',c=1),'off',hr=.18).K(w('nothing',2,1)-.05,'shock').B(cnt(11,10,0,1),.95,at=lambda t:(-.1,1.05,1.80)).go(lambda t,q:dict(pitch=-1.02))
     def ex(t,u):X[0].hide_render=t>=t1;X[1].hide_render=t<t1;e=t-t1 if t>=t1 else t;s_=1+.18*math.exp(-e*9);g.scale=(s_,s_,s_)
     return show(c,[a],((.06,-3.2,1.75),(.0,.3,1.10),(.04,-2.9,1.72),(.0,.3,1.10)),ex)
-def doorroom(op0,op1,t0,t1):
-    room('#4a72d8','#a87048',lower='#3458b0',back=2.6);world('#3a4cb0','#7a86d8',.42);light('AREA',(-2.4,-2.6,3.0),80,'#a0b0ff',1.6,look=(0,1.5,1));g,dk=door(0,2.6,'#e8ecff',0,'#ffd890');l=light('AREA',(0,2.25,1.5),0,'#ffc070',1.1,look=(0,-2,.3));frame(-1.6,2.3);box((1.1,.5,1.0),(1.9,2.3,.5),D('#b8703a'),bev=.04)
+def doorroom(op0,op1,t0,t1,hole=0):
+    if hole:
+        room('#4a72d8','#a87048',back=4.4);wm,lm,tm=D('#4a72d8',.9),D('#3458b0',.8),D('#ffffff',.6)
+        for q in(-1,1):box((3.5,.10,4.2),(q*2.43,2.65,2.1),wm,bev=0);box((3.44,.04,1.25),(q*2.46,2.58,.62),lm,bev=0);box((3.44,.09,.09),(q*2.46,2.56,1.27),tm,bev=.02);box((3.44,.08,.22),(q*2.46,2.56,.11),tm,bev=.02)
+        box((1.359,.10,1.45),(0,2.65,3.475),wm,bev=0)
+    else:room('#4a72d8','#a87048',lower='#3458b0',back=2.6)
+    world('#3a4cb0','#7a86d8',.42);light('AREA',(-2.4,-2.6,3.0),80,'#a0b0ff',1.6,look=(0,1.5,1));g,dk=door(0,2.6,'#e8ecff',0,'#ffd890')
+    if hole:
+        dk.location.y+=1.75;dk.scale=(3,1,1.6)
+        for o in list(sc.objects):
+            if o.type=='MESH' and abs(o.location.y-2.57)<.001 and abs(o.location.z-1.465)<.01:
+                bpy.data.objects.remove(o)
+        for q in(-1,1):box((.17,.16,2.75),(q*.76,2.56,1.375),D('#ffffff',.5),bev=.03)
+        box((1.69,.16,.17),(0,2.56,2.835),D('#ffffff',.5),bev=.03)
+    l=light('AREA',(0,2.9 if hole else 2.25,2.2 if hole else 1.5),0,'#ffc070',1.1,look=(0,-2,.3));frame(-1.6,2.3);box((1.1,.5,1.0),(1.9,2.3,.5),D('#b8703a'),bev=.04)
     def f(t):e=ss((t-t0)/(t1-t0));g.rotation_euler=(0,0,-(op0+(op1-op0)*e));l.data.energy=95*min(1,(op0+(op1-op0)*e)/1.0)
     return f
 @shot(17)
 def _():
-    t0=w('door')-.05;f=doorroom(0,1.75,t0,t0+.75);c=camera(32);a=Act(mum(),y=2.05).K(-1,'rest','tired',lean=.02).go(lambda t,q:dict(x=.0,y=2.9 if t<t0+.05 else 2.9-.55*ss((t-t0-.35)/.8),run=.35*(t>t0+.35),ph=t*1.3));k=quilt_fg()
+    t0=w('door')-.05;f=doorroom(0,1.75,t0,t0+.75,1);c=camera(32);a=Act(mum(),y=2.05).K(-1,'rest','tired',lean=.02).go(lambda t,q:dict(x=.0,y=3.75-1.45*ss((t-t0-.10)/1.05),run=.4*(t0+.1<t<t0+1.1),ph=t*1.6));k=quilt_fg()
     a0=a.p
     def ex(t,u):
         f(t);h=t<t0+.02
@@ -222,7 +236,7 @@ def _():
 def _():
     room('#c8e8f0','#b8d8e0',lower='#98c8d8',back=2.9,planks=0);innight(1.25,(1.5,2.0,1.6),40);window(-1.1,2.35,1.25,1.35,back=2.9,kind='night',cur='#ff8aa0');c=camera(44);d=dur();g=bed(0,.9,0);m=mum(top='#e8f4ff',cuff='#a8d0f0',pants='#e8f4ff',shoe='#ffffff');b=Act(m,y=.35,z=.10,hz=.02).K(-1,'hold','tearjoy',Ll=1.5,Rl=1.5,Lk=.0,Rk=.0,hp=.34,Lp=.72,Rp=.72,Lo=-.30,Ro=-.30,Le=1.25,Re=1.25,lean=-.05).B(cnt(100,3,0,d),1.0,at=lambda t:(.18,.2,2.18)).go()
     q=empty(m.bod,(.02,-.40,.30));q.rotation_euler=(.25,-1.15,.0);box((.30,.26,.58),(0,0,-.05),D('#ffe27a',.9),q,bev=.11,seg=4);h=empty(q,(0,-.05,.33));fc=Person('nb',s=.01,style=None);sk=fc.sk;box((.30,.26,.28),(0,0,0),sk,h,bev=.09,seg=5);box((.33,.20,.32),(0,.06,.01),D('#ffe27a',.9),h,bev=.10,seg=4);F_=Face(h,.30,.26,.28,dict(hair='#4a2c1a',fk=.72,ex=.085));fc.hide(True);box((.05,.05,.09),(.01,-.06,.17),D('#4a2c1a'),h,bev=.02,rot=(0,.4,0));bb=Battery(.85)
-    def ex(t,u):F_({**BASE,**FACE['sleep'],'gx':0,'gy':0,'ms':.7},t,0,1);q.rotation_euler=(.25,-1.15+.05*math.sin(t*3),0);bb((-.45,-.55,1.52),cnt(0,100,0,d)(t),c.location,t,charge=1)
+    def ex(t,u):F_({**BASE,**FACE['sleep'],'gx':0,'gy':0,'ms':.7},t,0,1);q.rotation_euler=(.25,-1.15+.05*math.sin(t*3),0);bb((-.16,-.80,.90),cnt(0,100,0,d)(t),c.location,t,charge=1)
     return show(c,[b],((-.15,-3.4,1.95),(0,0,1.45),(-.1,-2.6,1.85),(0,0,1.42)),ex)
 @shot(26)
 def _():
