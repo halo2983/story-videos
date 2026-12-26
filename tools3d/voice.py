@@ -13,6 +13,6 @@ for sh in st['shots']:
             nz=np.where(abs(a)>.012)[0];a=a[max(0,nz[0]-int(.01*sr)):nz[-1]+int(.06*sr)];a=a/abs(a).max()*.85;d=len(a)/sr
             c=[len(x.strip('*'))+2+(4 if x[-1]==',' else 0) for x in raw];p=0
             for x,n in zip(raw,c):W.append([x.replace('*',''),t+d*p/sum(c),t+d*(p+n)/sum(c),'*' in x,who]);p+=n
-            TK.append([who,t,t+d-.05]);out.append(a);t+=d;g=pause if j==len(P)-1 else .22;out.append(np.zeros(int(g*sr)));t+=g
+            TK.append([who,t,t+d-.05]);out.append(a);t+=d;g=pause if j==len(P)-1 else st.get('gap',.22);out.append(np.zeros(int(g*sr)));t+=g
     F.append(round(t*30))
 json.dump(dict(frames=F,words=W,talk=TK,total=F[-1]),open('timing.json','w'));sf.write('voice.wav',np.concatenate(out),sr);print(F[-1]/30,[round((b-a)/30,1) for a,b in zip(F,F[1:])])

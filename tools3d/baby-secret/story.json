@@ -5,32 +5,32 @@
 "voices": {
 "N0": [
 5,
-1.0,
+1.24,
 1.0
 ],
 "N": [
 5,
-1.02,
+1.265,
 1.0
 ],
 "S": [
 5,
-0.96,
+1.133,
 1.0
 ],
 "hero": [
 5,
-1.05,
+1.239,
 1.05
 ],
 "mum": [
 2,
-1.05,
+1.208,
 1.0
 ],
 "gran": [
 1,
-1.05,
+1.208,
 1.0
 ],
 "mia": [
@@ -49,84 +49,105 @@
 [
 "N0",
 "In this town, babies know a *secret.",
-0.4
+0.2
 ]
 ],
 [
 [
 "N",
 "You can tell. They stare at something, right behind *you.",
-0.4
+0.2
 ]
 ],
 [
 [
 "N",
-"And then they *laugh.",
-0.6
+"And then they *laugh. Rude.",
+0.2
 ]
 ],
 [
 [
 "N",
-"The mayor offered one of them a thousand *coins. She threw them at his hat.",
-0.5
+"The baker's baby does it at the *oven. Now nobody will buy the *bread.",
+0.2
 ]
 ],
 [
 [
 "N",
-"Scientists studied it for ten years. They fell *asleep.",
-0.5
+"The mayor offered one of them a thousand *coins. She threw them at his hat. All one thousand.",
+0.2
+]
+],
+[
+[
+"N",
+"Scientists studied it for ten years. They wrote one page. Then they fell *asleep.",
+0.2
 ]
 ],
 [
 [
 "N",
 "Because there's one problem. The day a baby says its first word, it *forgets.",
-0.6
+0.25
 ]
 ],
 [
 [
 "N",
-"My sister Mia is eleven *months old.",
-0.4
+"My sister Mia is eleven *months old. She has two teeth, and no *respect.",
+0.2
 ]
 ],
 [
 [
 "N",
 "So I was running out of *time.",
-0.4
+0.2
 ]
 ],
 [
 [
 "N",
-"I tried puppets. I tried a *map.",
-0.5
+"I tried puppets. I tried a *map. She ate the map.",
+0.2
 ]
 ],
 [
 [
 "N",
 "I looked where she was looking. Nothing. Just a *lamp.",
-0.6
+0.25
+]
+],
+[
+[
+"N",
+"I asked my grandma. She knew it once. All she remembers is that it was *good.",
+0.25
 ]
 ],
 [
 [
 "S",
 "She looked at me, like I was the *slow one.",
-0.6
+0.25
 ]
 ],
 [
 [
 "S",
 "Then on Sunday, she opened her *mouth.",
-0.4
+0.2
+]
+],
+[
+[
+"N",
+"This was it. The first word. The whole house *froze.",
+0.2
 ]
 ],
 [
@@ -138,92 +159,93 @@
 [
 "gran",
 "Say *grandma!",
-0.3
+0.15
 ]
 ],
 [
 [
 "hero",
 "No! Don't talk! Not *yet!",
-0.4
+0.2
 ]
 ],
 [
 [
 "hero",
 "Mia. Please. What is the *secret?",
-0.8
+0.35
 ]
 ],
 [
 [
 "S",
 "She looked behind me. Then she looked at *me.",
-0.6
+0.3
 ]
 ],
 [
 [
 "S",
 "And she put her tiny hand, on my *nose.",
-0.7
+0.35
 ]
 ],
 [
 [
 "mia",
 "*Sam.",
-1.1
-]
-],
-[
-[
-"S",
-"That was it. That was the whole *secret.",
-0.6
-]
-],
-[
-[
-"S",
-"They already know, who they came here *for.",
-1.0
-]
-],
-[
-[
-"S",
-"She doesn't remember it *now.",
-0.5
-]
-],
-[
-[
-"S",
-"But *I do.",
-1.0
-]
-],
-[
-[
-"N",
-"The mayor's baby said her first word *too.",
-0.3
-]
-],
-[
-[
-"tax",
-"*Tax.",
 0.8
 ]
 ],
 [
 [
 "S",
+"That was it. That was the whole *secret.",
+0.35
+]
+],
+[
+[
+"S",
+"They already know, who they came here *for.",
+0.8
+]
+],
+[
+[
+"S",
+"She doesn't remember it *now. She only remembers snacks.",
+0.3
+]
+],
+[
+[
+"S",
+"But *I do.",
+0.8
+]
+],
+[
+[
+"N",
+"The mayor's baby said her first word *too.",
+0.15
+]
+],
+[
+[
+"tax",
+"*Tax.",
+0.6
+]
+],
+[
+[
+"S",
 "So. What was *your first word?",
-0.9
+0.6
 ]
 ]
-]
+],
+"gap": 0.09
 }

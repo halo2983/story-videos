@@ -8,37 +8,37 @@
 "voices": {
 "N0": [
 5,
-1.0,
+1.24,
 1.0
 ],
 "N": [
 5,
-1.0,
+1.24,
 1.0
 ],
 "S": [
 5,
-0.96,
+1.133,
 1.0
 ],
 "sam": [
 5,
-0.98,
+1.098,
 1.05
 ],
 "tom": [
 7,
-1.08,
+1.242,
 1.08
 ],
 "mary": [
 4,
-1.05,
+1.155,
 1.0
 ],
 "lily": [
 1,
-0.97,
+1.086,
 1.17
 ]
 },
@@ -47,191 +47,218 @@
 [
 "N0",
 "In this town, nobody has ever seen the *narrator.",
-0.4
+0.2
 ]
 ],
 [
 [
 "N",
-"You can hear me. *Everybody can. I tell them what happens next.",
-0.4
+"You can hear me. *Everybody can. I tell them what happens next. And then it *happens.",
+0.2
 ]
 ],
 [
 [
 "N",
 "That's Tom. Tom is about to drop his *sandwich.",
-0.7
+0.3
 ]
 ],
 [
 [
 "tom",
 "Every single *day!",
-0.4
+0.15
 ]
 ],
 [
 [
 "N",
 "Mary is in love with the *postman.",
-0.15
+0.1
 ],
 [
 "mary",
 "*Shh!",
-0.4
+0.15
 ]
 ],
 [
 [
 "N",
-"The mayor has asked me to stop talking about his *wig.",
-0.6
+"The mayor has asked me to stop talking about his *wig. So I won't mention the wig.",
+0.2
+]
+],
+[
+[
+"N",
+"Once, I sneezed. The whole town fell *over. I still feel bad about *that.",
+0.2
 ]
 ],
 [
 [
 "N",
 "I'm very good at my *job.",
-0.6000000000000001
+0.25
 ]
 ],
 [
 [
 "S",
 "But nobody ever says good *morning to me.",
-0.6
+0.25
 ]
 ],
 [
 [
 "S",
 "And then, there's *Lily.",
-0.7
+0.25
 ]
 ],
 [
 [
 "lily",
 "Where *are you?",
-0.4
+0.15
 ]
 ],
 [
 [
 "N",
-"She looked behind the clock. She looked inside the *cow.",
-0.5
+"She looked behind the clock. She looked inside the *cow. The cow was fine about it.",
+0.2
+]
+],
+[
+[
+"N",
+"She asked the mayor's *statue. The statue did not *know.",
+0.2
 ]
 ],
 [
 [
 "N",
 "Lily was getting tired. She went *home.",
-0.2
+0.1
 ],
 [
 "lily",
 "No I *didn't.",
-0.4
+0.15
+]
+],
+[
+[
+"N",
+"Lily suddenly remembered she had *homework.",
+0.1
+],
+[
+"lily",
+"It's *Sunday.",
+0.2
 ]
 ],
 [
 [
 "N",
 "Lily gave *up.",
-0.2
+0.1
 ],
 [
 "lily",
 "Nope.",
-0.7
+0.3
 ]
 ],
 [
 [
 "S",
 "That never happens. *Everybody does what I say.",
-0.5
+0.2
 ]
 ],
 [
 [
 "lily",
 "Are you *lonely?",
-1.1
+0.45
 ]
 ],
 [
 [
 "S",
-"The narrator was not *lonely.",
-0.6
+"The narrator was not *lonely. He had a mug, and a very nice *chair.",
+0.25
 ]
 ],
 [
 [
 "S",
 "The narrator was *fine.",
-0.8999999999999999
+0.4
 ]
 ],
 [
 [
 "lily",
 "You're not very good at *lying.",
-0.5
+0.2
 ]
 ],
 [
 [
 "S",
-"Lily walked across the square. She climbed two hundred *stairs.",
-0.4
+"Lily walked across the square. She climbed two hundred *stairs. She should have brought a snack.",
+0.15
 ]
 ],
 [
 [
 "S",
-"She found a very small *door.",
-0.7
+"She found a very small *door. It said, nobody in here.",
+0.3
 ]
 ],
 [
 [
 "lily",
 "Found *you.",
-1.1
+0.5
 ]
 ],
 [
 [
 "sam",
 "Hi. I'm *Sam.",
-0.6
+0.25
 ]
 ],
 [
 [
 "lily",
 "Good morning, *Sam.",
-1.1
+0.5
 ]
 ],
 [
 [
 "N",
 "Tom still drops his sandwich. But now there's two of us *laughing.",
-0.6
+0.25
 ]
 ],
 [
 [
 "S",
 "So if you can hear me. Say good *morning.",
-0.9
+0.4
 ]
 ]
-]
+],
+"gap": 0.09
 }

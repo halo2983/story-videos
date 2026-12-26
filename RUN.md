@@ -50,4 +50,6 @@ Posting notes: if TikTok through Windsor returns "publishing status failed", do 
 - Narrator: Supertonic 3 (sherpa-onnx, MIT), speaker 5, speed 1.0 to 1.05. Other speakers: 1 grandmother, 7 mayor or friend, 9 old man. The old Kokoro voice was "too robotic". The owner's sample voice comes from a tool not named yet.
 - Camera: wider. shot() multiplies every frame width by 1.25 and adds 1.1 units.
 - Every video is longer than 1 minute and shorter than 2:30.
-- Night of 25 December only: autopilot until midnight Toronto, both platforms, TikTok only once YouTube is capped. YouTube route: Metricool createScheduledPost about 4 minutes ahead.
+- Night of 25 December only: autopilot. It ended at 9:23 pm because TikTok refused post number 16 in 24 hours ("too many posts via OpenAPI"). TikTok takes about 15 a day through apps, Metricool's YouTube quota stopped at 7:54 pm. Never go around a limit with another app; wait for the 24 hours. YouTube route: Metricool createScheduledPost about 4 minutes ahead.
+- Since 9 pm (owner): the narrator is faster and the video is fuller, but not longer. About 225 to 245 words a minute, 250 to 280 words, 27 to 30 shots, 60 to 80 seconds. More jokes and more story, not longer pauses. story.json: narrator speed about 1.24 to 1.28, quiet lines about 1.15, "gap" .09, most pauses .3 to .5, keep one or two longer silences for the emotional lines.
+- tools3d/dense.py turns an existing slow story into a fast one: write dense.json (new lines, new shots), then run redo.sh. toy-letters/ and the other newest folders are examples.

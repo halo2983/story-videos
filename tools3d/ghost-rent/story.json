@@ -5,37 +5,37 @@
 "voices": {
 "N0": [
 5,
-1.0,
+1.24,
 1.0
 ],
 "N": [
 5,
-1.05,
+1.302,
 1.0
 ],
 "S": [
 5,
-0.98,
+1.156,
 1.0
 ],
 "hero": [
 5,
-1.02,
+1.142,
 1.05
 ],
 "agnes": [
 1,
-0.96,
+1.075,
 1.04
 ],
 "lord": [
 8,
-1.0,
+1.15,
 0.95
 ],
 "boo": [
 3,
-1.05,
+1.208,
 1.12
 ]
 },
@@ -44,169 +44,191 @@
 [
 "N0",
 "In this town, ghosts have to pay *rent.",
-0.4
+0.2
 ]
 ],
 [
 [
 "N",
-"The one at the bakery pays in *bread.",
-0.4
+"The one at the bakery pays in *bread. It goes right through *him.",
+0.2
 ]
 ],
 [
 [
 "N",
-"The one at school does the *windows.",
-0.4
+"The one at school does the *windows. He says it helps him *think.",
+0.2
+]
+],
+[
+[
+"N",
+"The one at the gym never paid. So they took his *legs. He didn't *notice.",
+0.2
 ]
 ],
 [
 [
 "N",
 "And the mayor's ghost pays in *compliments.",
-0.25
+0.1
 ]
 ],
 [
 [
 "boo",
 "What a *magnificent hat!",
-0.5
+0.2
 ]
 ],
 [
 [
 "N",
 "Ours is called *Agnes. Every Friday, she leaves one old button on the table.",
-0.45
+0.2
 ]
 ],
 [
 [
 "N",
-"She hides my left *shoe. She hates my *music.",
-0.45
+"She hides my left *shoe. She hates my music, and my feet, and *Tuesdays.",
+0.2
 ]
 ],
 [
 [
 "N",
-"And every night, when I fall asleep, she turns off my *light.",
-0.6
+"But every night, when I fall asleep, she turns off my *light.",
+0.25
 ]
 ],
 [
 [
 "S",
 "Then one Friday, there was no *button.",
-0.6
+0.25
+]
+],
+[
+[
+"S",
+"We looked under the table. We looked under the *cat. No *button.",
+0.2
 ]
 ],
 [
 [
 "lord",
 "No button. No *ghost. Rules are rules.",
-0.5
+0.2
 ]
 ],
 [
 [
 "S",
 "So that night, I went up to the *attic.",
-0.5
+0.2
 ]
 ],
 [
 [
 "S",
 "She was sitting next to an empty *jar.",
-0.6
+0.25
 ]
 ],
 [
 [
 "agnes",
 "That was my last *one.",
-0.7
+0.3
 ]
 ],
 [
 [
 "S",
 "They were from her *coat. She had given us every single one.",
-0.8
+0.35
 ]
 ],
 [
 [
 "hero",
 "Why didn't you just *leave?",
-0.6
+0.25
 ]
 ],
 [
 [
 "agnes",
 "Well. Somebody has to turn off your *light.",
-1.0
+0.45
 ]
 ],
 [
 [
 "S",
 "I didn't say *anything. I went downstairs. And I found the *scissors.",
-0.7
+0.25
 ]
 ],
 [
 [
 "N",
 "In the morning, there was a button on the *table.",
-0.5
+0.2
 ]
 ],
 [
 [
 "N",
 "The landlord looked at the button. Then he looked at my *jacket.",
-0.9
+0.35
+]
+],
+[
+[
+"N",
+"It was a very quiet *moment. Even the ghost held her *breath.",
+0.2
 ]
 ],
 [
 [
 "lord",
 "Rent is *paid.",
-0.7
+0.3
 ]
 ],
 [
 [
 "N",
-"I've got enough for six *weeks.",
-0.4
+"I've got enough for six weeks. And a very cold *stomach.",
+0.2
 ]
 ],
 [
 [
 "N",
 "Then my grandma heard about it. She sent a *truck.",
-0.7
+0.3
 ]
 ],
 [
 [
 "N",
 "I still can't find my left *shoe.",
-0.6
+0.25
 ]
 ],
 [
 [
 "S",
 "So. Who turns off *your light?",
-0.9
+0.45
 ]
 ]
-]
+],
+"gap": 0.09
 }

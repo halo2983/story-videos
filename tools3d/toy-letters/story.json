@@ -1,33 +1,33 @@
 {
 "title": "In this town, your old toys write you letters",
 "deep": [
-8
+10
 ],
 "chunk": 3,
 "voices": {
 "N0": [
 5,
-1.0,
+1.24,
 1.0
 ],
 "N": [
 5,
-1.03,
+1.277,
 1.0
 ],
 "S": [
 5,
-0.97,
+1.164,
 1.0
 ],
 "mum": [
 2,
-1.0,
+1.2,
 1.0
 ],
 "ger": [
 9,
-1.02,
+1.183,
 0.92
 ]
 },
@@ -36,169 +36,198 @@
 [
 "N0",
 "In this town, your old toys write you *letters.",
-0.4
+0.2
 ]
 ],
 [
 [
 "N",
-"My teacher gets one from her teddy bear. He asks if she's *eating.",
-0.45
+"My teacher's teddy bear asks if she's *eating. He's worse than her *mother.",
+0.2
 ]
 ],
 [
 [
 "N",
-"The mayor's is from a toy soldier. It just says, where is my *leg.",
-0.5
+"The mayor's toy soldier wrote, where is my *leg. For forty years.",
+0.2
 ]
 ],
 [
 [
 "N",
-"My sister's doll writes every day. She's still angry about the *haircut.",
-0.5
+"My sister's doll is still angry about the *haircut. She has a *lawyer now.",
+0.2
+]
+],
+[
+[
+"N",
+"The teddy bears' letters are always a bit *damp.",
+0.2
 ]
 ],
 [
 [
 "N",
 "And mine come from a dinosaur, called *Gerald.",
-0.45
+0.2
 ]
 ],
 [
 [
 "ger",
 "Day one thousand and six, in the box. Spirits are *high.",
-0.4
+0.2
 ]
 ],
 [
 [
 "ger",
-"The yo-yo has gone *mad.",
-0.4
+"The yo-yo left us. He came *back. He left again.",
+0.2
+]
+],
+[
+[
+"ger",
+"We held an election. I won. Two *votes. Both mine.",
+0.2
 ]
 ],
 [
 [
 "ger",
 "I still have your *sock. Over and out.",
-0.5
+0.2
 ]
 ],
 [
 [
 "N",
-"I always meant to write *back.",
-0.5
+"I always meant to write *back. But then it was *later.",
+0.25
 ]
 ],
 [
 [
 "S",
-"Then last week, the letters *stopped.",
-0.6
+"Then the letters *stopped.",
+0.25
 ]
 ],
 [
 [
 "S",
-"Monday. Nothing. Tuesday. *Nothing.",
-0.6
+"Monday. Nothing. Tuesday. A pizza *menu.",
+0.25
+]
+],
+[
+[
+"S",
+"The postman checked. He looked under the bag. He looked in his *hat.",
+0.25
 ]
 ],
 [
 [
 "S",
 "So I went to find the box. And the box was *gone.",
-0.5
+0.25
 ]
 ],
 [
 [
 "mum",
-"Oh, those old things? I gave them to the *charity shop.",
-0.4
+"Oh, those? I gave them to the *charity shop.",
+0.2
 ]
 ],
 [
 [
 "S",
-"I have never run so *fast.",
-0.5
+"I ran so *fast, I lost a shoe.",
+0.2
 ]
 ],
 [
 [
 "S",
 "But the shelf was *empty.",
-0.8
+0.35
 ]
 ],
 [
 [
 "S",
-"And then, the lady gave me an *envelope.",
-0.5
+"Then the lady said, are you the one with the sock? And she gave me an *envelope.",
+0.25
 ]
 ],
 [
 [
 "ger",
-"Dear you. I have a new *job.",
-0.5
+"Dear you. Do not panic. I have a new *job.",
+0.25
 ]
 ],
 [
 [
 "ger",
 "There is a girl here. She is scared of *thunder.",
-0.6
+0.25
 ]
 ],
 [
 [
 "ger",
 "So I told her, what you told *me.",
-0.7
+0.35
 ]
 ],
 [
 [
 "S",
-"I was *five. I told him, thunder is just the sky, clapping for *us.",
-1.1
-]
-],
-[
-[
-"S",
-"I sat down on the pavement. And I finally wrote *back.",
+"I was five. I told him, thunder is just the sky, clapping for *us.",
 0.6
 ]
 ],
 [
 [
 "S",
-"Dear Gerald. You're doing *great.",
-1.0
+"So I sat down on the pavement. And after one thousand and six days, I wrote *back.",
+0.3
+]
+],
+[
+[
+"S",
+"Dear Gerald. You're doing great. Sorry I'm *late.",
+0.6
+]
+],
+[
+[
+"ger",
+"She sleeps through the storms *now.",
+0.35
 ]
 ],
 [
 [
 "ger",
 "P S. I'm keeping the *sock.",
-0.7
+0.35
 ]
 ],
 [
 [
 "S",
 "So. Who is still waiting for *your letter?",
-0.9
+0.6
 ]
 ]
-]
+],
+"gap": 0.09
 }
