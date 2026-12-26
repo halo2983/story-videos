@@ -1,0 +1,280 @@
+{
+"title": "In this town, there can only be one hundred people",
+"gap": 0.05,
+"voices": {
+"N": [
+5,
+1.5,
+1.0
+],
+"S": [
+5,
+1.38,
+1.0
+],
+"kid": [
+5,
+1.3,
+1.06
+],
+"may": [
+7,
+1.42,
+1.0
+],
+"gran": [
+1,
+1.38,
+1.0
+],
+"mum": [
+2,
+1.3,
+1.0
+],
+"cnt": [
+9,
+1.0,
+1.32
+],
+"baker": [
+8,
+1.4,
+1.0
+]
+},
+"shots": [
+[
+[
+"N",
+"In this town, there can only be one hundred *people.",
+0.12
+]
+],
+[
+[
+"N",
+"Every night at midnight, the *Counter comes down from the hill, and checks.",
+0.1
+]
+],
+[
+[
+"N",
+"If there's a hundred and one, he takes one *away.",
+0.12
+]
+],
+[
+[
+"N",
+"So today was a bad day for my mum to have a *baby.",
+0.35
+]
+],
+[
+[
+"may",
+"Nobody *panic!",
+0.12
+]
+],
+[
+[
+"N",
+"*Everybody panicked.",
+0.25
+]
+],
+[
+[
+"N",
+"The baker offered his brother. His brother offered the *baker.",
+0.1
+]
+],
+[
+[
+"N",
+"My grandma climbed into the fridge.",
+0.05
+],
+[
+"gran",
+"I'm a *cheese!",
+0.25
+]
+],
+[
+[
+"N",
+"Then the mayor said, let's be fair. We'll *vote.",
+0.15
+]
+],
+[
+[
+"S",
+"And ninety-eight people pointed at my *sister.",
+0.4
+]
+],
+[
+[
+"S",
+"She was four hours old. She didn't even have a *name.",
+0.35
+]
+],
+[
+[
+"N",
+"So I did something really stupid. I put her in my *backpack.",
+0.1
+]
+],
+[
+[
+"N",
+"And I *ran.",
+0.75
+]
+],
+[
+[
+"S",
+"Midnight. The ground started to *shake.",
+0.35
+]
+],
+[
+[
+"cnt",
+"One, two, *three.",
+0.15
+]
+],
+[
+[
+"N",
+"He counted the baker. He counted the brother. He counted the *fridge.",
+0.1
+],
+[
+"gran",
+"Cheese!",
+0.2
+]
+],
+[
+[
+"S",
+"I hid in the bell tower. I held my *breath.",
+0.15
+]
+],
+[
+[
+"cnt",
+"Ninety-eight, ninety-nine, one *hundred.",
+0.35
+]
+],
+[
+[
+"S",
+"He turned around. We were *safe.",
+0.3
+]
+],
+[
+[
+"S",
+"And then my backpack *sneezed.",
+0.9
+]
+],
+[
+[
+"cnt",
+"A hundred, and *one.",
+0.35
+]
+],
+[
+[
+"kid",
+"Take me! Please. She only just *got here!",
+0.4
+]
+],
+[
+[
+"S",
+"He reached in, with one enormous *hand.",
+0.4
+]
+],
+[
+[
+"S",
+"And my sister grabbed his *finger.",
+1.0
+]
+],
+[
+[
+"S",
+"And the Counter started to *cry.",
+0.6
+]
+],
+[
+[
+"S",
+"That's when I saw his book. Every night, he'd written one hundred. And next to it, very small. And *me?",
+0.6
+]
+],
+[
+[
+"S",
+"He never took anybody. He just wanted to be *counted.",
+0.5
+]
+],
+[
+[
+"S",
+"So I took his pencil. And I fixed the *sign.",
+0.25
+]
+],
+[
+[
+"kid",
+"One hundred and *two.",
+0.8
+]
+],
+[
+[
+"N",
+"He babysits now. He's great with *numbers.",
+0.3
+]
+],
+[
+[
+"N",
+"We did forget one *thing.",
+0.35
+],
+[
+"gran",
+"Is he *gone?",
+0.9
+]
+]
+]
+}

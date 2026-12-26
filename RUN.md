@@ -1,5 +1,15 @@
 # Making one story video
 
+## START HERE: the Blender way (since 25 December 2026, 11 pm). It replaces the three.js block people below.
+The owner said the old animation, plots and music were bad and asked for much more effort, however long it takes. Do not go back to the old look.
+- Folder blender/counter is a complete example ("only one hundred people"). pip install bpy scipy mido sherpa-onnx; apt install fluidsynth fluid-soundfont-gm.
+- rig.py: meshes, hands, springs (poses are targets; the springs give overshoot and drag). char.py: Person with faces, mouths, eyelids, hair, clothes (FACE and POSE lists). world.py: town, houses, sign, fridge, rooms, cast (KID, GRAN, MAYOR, BAKER, MUM, FOLK, BABY, COUNTER). shots.py: one function per shot, timed to the words with w('word').
+- Order: story.json > voice.py > shots.py > `film.py N --still .3,.8 --w 324` for each shot > low-quality pass (--w 216 --spp 2 --step 2 --out pre) with comp.py and strip.py, look at the movement > full.sh (3 hours) > score.py > mixdown.py > comp.py fr out.mp4.
+- Voice: record at speed 1.08 or less and speed up with rubberband (voice.py does it). Faster settings swallow words. Check with speech recognition.
+- Story: one strong plot with stakes, a problem in the first 7 seconds, a hero who does something, a twist that changes what the rule means, a funny last line. Not a list of jokes about a rule.
+- Music: score.py writes notes for real instrument samples, scene by scene. Silence before the big moments.
+- Posting: show the owner first unless he has said to post.
+
 **Posting: only when Sofo says so. Nothing is scheduled. "Post it" always means both YouTube (Ha-lo) and TikTok (halo.oi83).** Route: Buffer connector, YouTube channel "Ha-lo" (upload_asset with the raw GitHub link, then create_post, shareNow, type short, isAiGenerated true). Limits: Buffer free plan 1 YouTube Short per 24 hours; Windsor (backup) 1 upload a day on its trial, resets at midnight Pacific (3 am Toronto). Metricool (brand 9244125, free) also works: 20 posts a month, but its shared YouTube quota can run out before 3 am Toronto. TikTok: Windsor account halo.oi83, posts at once and publicly, AI label on. Windsor cannot set the AI label on YouTube; Buffer and Metricool can.
 
 1. Read stories.md. Invent a rule and a plot that are clearly different from all of them.
