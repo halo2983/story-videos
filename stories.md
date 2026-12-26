@@ -18,6 +18,7 @@ Never reuse a rule, a plot, a joke or an ending from this list.
 | 2026-12-25 | In this town, exactly one person is imaginary | He investigates everybody and finds out it is him; the girl who made him up still likes him; Gary is real | nOvnzexNKH0 (public, 2026-12-25); also on TikTok |
 | 2026-12-25 | In this town, every excuse you make comes true | A dog, an angry goose and a pirate grandmother appear; he uses his best excuse to make her stay | fF5p8zp-Qxs (public, 2026-12-25); also on TikTok |
 | 2026-12-25 | In this town, the weather is whatever the mayor is feeling | Snow in July; he is not allowed to be sad; the boy opens an umbrella and says he likes the rain | NOT YET ON YOUTUBE (limit reached 25 Dec, 7:54 pm); on TikTok |
+| 2026-12-25 | In this town, every mirror is five seconds late | His mirror is five seconds early; it cries on Friday, because his brother is coming home | NOT YET ON YOUTUBE (limit reached 25 Dec, 7:54 pm); also on TikTok |
 
 TikTok (halo.oi83, through Windsor, AI label on), 2026-12-25: shadow curfew, spoon, every lie comes true at midnight.
 
