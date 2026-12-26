@@ -1,6 +1,23 @@
 # Making one story video
 
-## START HERE: the Blender way (since 25 December 2026, 11 pm). It replaces the three.js block people below.
+## START HERE: blocky (Roblox-style) people in a bright Blender world (since 26 December 2026)
+Sofo wants the blocky Roblox-style characters kept, with the better 3D look of the big "In this town" accounts. This replaces both the three.js look and the rounded Blender people of blender/counter.
+- Complete example: blender/battery. Install: pip install bpy scipy mido sherpa-onnx; apt install fluidsynth fluid-soundfont-gm. The scripts use the folder /home/claude/rb, and voice.py needs tts.py in /home/claude/asr.
+- block.py: blocky Person (arms and legs bend), printed faces (FACE), poses (POSE), hair styles, Battery (a floating number over a head), Plus ("+1"). A name in POSE wins over the same name in FACE, so keep the names different. town.py: street, houses, trees, mountains, clouds, day(), dawn(), night(), rooms, bed, door, fridge. cast.py: kid, mum, mayor, teacher, Finch, folk(0-5), cat. base.py: Act (keyed acting), show() (camera; keeps every battery inside the picture), hearts. shots.py: one function per shot.
+- Order: story.py > voice.py > asr.py voice.wav (check every word) > `bash stills.sh "0 1 2"` and look at sheet.jpg > full.sh (about 2 hours, 2 shots at once, resumes) > score.py > mixdown.py > comp.py fr out.mp4. If the words change, everything after voice.py must be done again.
+- Voice: very short sentences fail. Join them ("Ten, fifty, a hundred.") and write "three in the morning", not "3 a.m.".
+- Close hugs: turn faces 3/4 to the camera, or both faces disappear.
+- Never copy another channel's characters, story or sound.
+
+## What the biggest "In this town" TikToks do (watched 26 December 2026)
+- @sillystown: 8.8K followers, but 528K likes on "heroes forget who they saved" (2:30) and 163.9K on "if someone misses you, you float" (2:13). HUSS HERO (749K followers): "the blue hoodie kid was never invited", 76K likes, 1:02.
+- The rule can be SEEN over people: stars, a number, floating. It is said and shown in the first 2 seconds.
+- 3 to 5 quick jokes about the rule (fireman, doctor with cake, man with a duck), then one family, small funny moments between them, a loss, and a twist about love near the end. Caption: "wait for the end".
+- Look: blocky people, square printed faces, chunky hair, bright sun, blue sky, clouds, snowy mountains, coloured houses, rooms with props; sunset and night light for sad parts. Hearts, question marks and short words pop up.
+- One lowercase word at a time, white with a black outline, a little below the middle.
+- Tags: #inthistown #roblox #storytime #sadstory #fyp.
+
+## Older: rounded Blender people (25 December 2026, 11 pm)
 The owner said the old animation, plots and music were bad and asked for much more effort, however long it takes. Do not go back to the old look.
 - Folder blender/counter is a complete example ("only one hundred people"). pip install bpy scipy mido sherpa-onnx; apt install fluidsynth fluid-soundfont-gm.
 - rig.py: meshes, hands, springs (poses are targets; the springs give overshoot and drag). char.py: Person with faces, mouths, eyelids, hair, clothes (FACE and POSE lists). world.py: town, houses, sign, fridge, rooms, cast (KID, GRAN, MAYOR, BAKER, MUM, FOLK, BABY, COUNTER). shots.py: one function per shot, timed to the words with w('word').
