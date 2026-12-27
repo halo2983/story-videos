@@ -1,6 +1,6 @@
 # Making one story video
 
-# DAILY RUN (automatic, approved by Sofo on 26 December 2026)
+# DAILY RUN (NOT switched on: Sofo said yes on 26 December 2026, but the scheduled task was declined that night; ask before creating it)
 One new video a day, posted to TikTok AND YouTube without asking. Follow these steps in order. Nobody is watching, so do not ask questions.
 1. Read stories.md (never repeat an idea) and the "Epic dusk look" part below. `git log -3` shows if a video was already made today; if TikTok or the table already has 2 videos dated today, stop.
 2. `bash blender/setup/setup.sh` must end with SETUP OK. It puts a working copy of the newest video in /home/claude/rs. If something is MISSING, fix it or stop and say so.
