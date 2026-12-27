@@ -1,5 +1,30 @@
 # Making one story video
 
+# DAILY RUN (automatic, approved by Sofo on 26 December 2026)
+One new video a day, posted to TikTok AND YouTube without asking. Follow these steps in order. Nobody is watching, so do not ask questions.
+1. Read stories.md (never repeat an idea) and the "Epic dusk look" part below. `git log -3` shows if a video was already made today; if TikTok or the table already has 2 videos dated today, stop.
+2. `bash blender/setup/setup.sh` must end with SETUP OK. It puts a working copy of the newest video in /home/claude/rs. If something is MISSING, fix it or stop and say so.
+3. Invent an original story: starts "In this town,", impossible rule, a problem in the first 7 seconds, funny or touching, builds up, twist, last line that pays off. Alternate: funny and epic one day, touching the next. New hero, clothes and places. Never use another channel's characters, story, words or sound.
+4. Write story.py (about 38 to 44 shots, 61 to 75 seconds; TikTok money needs more than 60). `python3 story.py; python3 voice.py; python3 asr.py voice.wav`, check every word.
+5. Write shots.py with kit2.py, old2.py, town.py, block.py. `bash stills.sh "0 1 2 3"`, look at sheet.jpg, fix, repeat until every shot is good: faces visible, nothing cut off, nothing floating.
+6. Move old frames away (use a new empty fr folder). Run `bash part.sh 0 1 2 ...` in the background (2 hours at most; run it again to continue, it skips finished frames) and wait in the foreground with `bash wt.sh N`. 1,460 frames take about 2 h 15.
+7. score.py and mixdown.py for the new timing, then asr.py final.wav (every line must still be understood). `python3 mot.py 0 1 2 ...` shows the movement.
+8. The number of files in fr must be int(total seconds * 24). Then comp.py fr out.mp4 1080, re-encode: ffmpeg -crf 20 -maxrate 11M -bufsize 22M -movflags +faststart, under 100 MB. Look at frames from the finished file.
+9. Only if everything is good: `tools/publish.sh out.mp4 slug`, then post. If the quality is not good, post nothing and say why.
+   - TikTok: Windsor tiktok_organic_create_video_post, account _000b5zfyauraElMlNGxjb8O9SVRa945-qwG, is_ai_generated true. Caption: hook, then #inthistown #roblox #storytime #fyp. Once only; if the answer is unclear, check get_data before anything else. Never more than 2 a day in total.
+   - YouTube: Buffer organization 6b2dfbf21fe0fd79cf7bba19, channel 6b2dfdb401be4a856ced2db7. upload_asset with the link, then create_post: schedulingType automatic, mode customScheduled, type short, title ending in #shorts, categoryId "1", privacy public, madeForKids false, isAiGenerated true. dueAt = latest scheduled or posted Short + 24 h 5 min (list_posts), or 5 minutes from now if that is later. The free plan allows one Short per 24 hours and 10 waiting posts.
+   - If a site refuses, stop there. Never go around a limit with another app.
+10. Add the story to stories.md with the links, save the new folder as blender/<slug> (scripts and json only), commit and push to main.
+11. End with a short plain message: title, one line about the story, TikTok link, YouTube time, and anything that went wrong.
+
+Lessons: `[ -f shots.py ]` in setup.sh keeps an existing work folder; start in a fresh one. Check the giant's or talker's mouth is visible. Nothing (smoke, clouds) may fly into the camera or cover the hero. A name in POSE wins over the same name in FACE. python3 drop.py 10 12 deletes the frames of those shots so part.sh draws them again. If the computer restarts, run part.sh again.
+
+## Epic dusk look (26 December 2026, evening; the newest look, asked by Sofo)
+He sent a TikTok by @idlemerchantrng (calm little hero, giant show-off, 40K likes in 2 hours) and said "do it like this vid". What makes it work: huge size differences, a calm hero with a short repeated line, a loud villain, glowing dusk sky, spectacular places (sea, desert, ice, space), a long silence before the hit, and the payoff of the first joke at the end.
+- Example: blender/sneeze (folder /home/claude/rs). kit2.py: dusk() sky with clouds and stars, giant(), Feather, soldier and army(), streaks() wind, puffs() smoke, shake(), moonworld(), earth(), camera with blur (camera(50,.9) for close faces). shots.py: desert with camels, wedding, sea bed, moon, wall, flight from dusk to day.
+- Mix daylight scenes in between, so that not everything is purple.
+
+
 ## START HERE: blocky (Roblox-style) people in a bright Blender world (since 26 December 2026)
 Sofo wants the blocky Roblox-style characters kept, with the better 3D look of the big "In this town" accounts. This replaces both the three.js look and the rounded Blender people of blender/counter.
 - Complete example: blender/battery. Install: pip install bpy scipy mido sherpa-onnx; apt install fluidsynth fluid-soundfont-gm. The scripts use the folder /home/claude/rb, and voice.py needs tts.py in /home/claude/asr.
@@ -29,7 +54,7 @@ The owner said the old animation, plots and music were bad and asked for much mo
 - Music: score.py writes notes for real instrument samples, scene by scene. Silence before the big moments.
 - Posting: show the owner first unless he has said to post.
 
-**Posting: only when Sofo says so. Nothing is scheduled. "Post it" always means both YouTube (Ha-lo) and TikTok (halo.oi83).** Route: Buffer connector, YouTube channel "Ha-lo" (upload_asset with the raw GitHub link, then create_post, shareNow, type short, isAiGenerated true). Limits: Buffer free plan 1 YouTube Short per 24 hours; Windsor (backup) 1 upload a day on its trial, resets at midnight Pacific (3 am Toronto). Metricool (brand 9244125, free) also works: 20 posts a month, but its shared YouTube quota can run out before 3 am Toronto. TikTok: Windsor account halo.oi83, posts at once and publicly, AI label on. Windsor cannot set the AI label on YouTube; Buffer and Metricool can.
+**Old posting rule (replaced by DAILY RUN): only when Sofo says so. "Post it" always means both YouTube (Ha-lo) and TikTok (halo.oi83).** Route: Buffer connector, YouTube channel "Ha-lo" (upload_asset with the raw GitHub link, then create_post, shareNow, type short, isAiGenerated true). Limits: Buffer free plan 1 YouTube Short per 24 hours; Windsor (backup) 1 upload a day on its trial, resets at midnight Pacific (3 am Toronto). Metricool (brand 9244125, free) also works: 20 posts a month, but its shared YouTube quota can run out before 3 am Toronto. TikTok: Windsor account halo.oi83, posts at once and publicly, AI label on. Windsor cannot set the AI label on YouTube; Buffer and Metricool can.
 
 1. Read stories.md. Invent a rule and a plot that are clearly different from all of them.
 2. `cd tools3d && ./setup.sh`
