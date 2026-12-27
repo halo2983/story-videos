@@ -33,7 +33,7 @@ def card(g):
     if q not in C:
         ws=[x[0] for x in g['w']];who=g['who'];C[q]=draw([ws],[[HI[who] if (x[3] or who!='M') else (255,255,255) for x in g['w']]],72,200)
     return C[q]
-TITLE=draw([['THE','SEA','OBEYS'],['MY','LINE']],[[(255,255,255)]*3,[(120,255,236)]*2],98,330)
+TITLE=draw([['THE','SEA','OBEYS','ME']],[[(255,255,255)]*3+[(120,255,236)]],100,190)
 def over(im,m,y):
     al=cv2.cvtColor(m[:,:,3],cv2.COLOR_GRAY2BGR);r=im[y:y+m.shape[0]];im[y:y+m.shape[0]]=cv2.add(cv2.multiply(r,255-al,scale=1/255),cv2.multiply(m[:,:,:3],al,scale=1/255))
 x=np.arange(256)/255;c=np.clip(x*1.02,0,1);c=c+.05*(c-.5)*4*c*(1-c);LU=np.uint8(255*np.stack([np.clip(c*.985+.012*(1-x),0,1),np.clip(c,0,1),np.clip(c*1.02,0,1)],1)).reshape(1,256,3);SA=np.uint8(np.clip(np.arange(256)*1.03,0,255))
@@ -43,7 +43,7 @@ def grade(im):
     s=cv2.resize(im,(270,480),interpolation=cv2.INTER_AREA);hot=cv2.subtract(s,(225,225,225,0));g=cv2.addWeighted(cv2.GaussianBlur(hot,(0,0),4),.45,cv2.GaussianBlur(hot,(0,0),18),.50,0);im=cv2.add(im,cv2.resize(g,(W,H)));return cv2.multiply(im,VG,scale=1/255)
 CY={24:.735,38:.80,27:.76,33:.80}
 def cap(im,t):
-    if t<F[1]-.02:over(im,TITLE,int(H*.045))
+    if t<F[1]-.02:over(im,TITLE,int(H*.042))
     g=next((g for g in reversed(GR) if g['w'][0][1]<=t+.01),None)
     if not g or t>g['w'][-1][2]+.40 or t>=F[g['s']+1]:return
     m=card(g);q=min(1,(t-g['w'][0][1])/.08);s=.88+.12*q+.05*np.sin(q*np.pi)

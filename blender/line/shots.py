@@ -264,6 +264,6 @@ def _():
     return show(c,[A],((.5,-3.9,.95),(0,6,2.4),(.25,-3.6,.85),(0,6,3.1)),ex)
 @shot(38)
 def _():
-    b=beach('night',town=0,light_h=0,palms=0);c=camera(30);a=milo4();speak(a,'kid');A=Act(a,x=-.62,y=1.35,yaw=2.05).K(-1,'rest','cool',talk=1,hy=.25).K(.12,'point','peace' if 0 else 'smile',talk=1,Rp=1.45,Ro=-.05,Re=.1).go(lambda t,q:dict(Ro=-.05+.16*math.sin(t*7)));h=her(1.12);HB=hearts(7,'#7dffe0',.09);light('AREA',(-1.2,-1.6,2.6),90,'#ffe0b8',1.6,look=(.2,2,1.1));light('POINT',(1.0,2.6,2.8),60,'#6affe8',.6);ld=[]
-    def ex(t,u):b['sea'](t*.8);h['g'].location=(.92,3.92,1.12+.05*math.sin(t*2.2));h['g'].rotation_euler=(-.05+.05*math.sin(t*2.2),.10*math.sin(t*3.2),-.16);h['j'].rotation_euler=(-.10-.08*math.sin(t*4),0,0);b['line'].set(1,1);HB(t,(.9,1.9,2.2),c,on=t>.45,sp=1.0,rise=1.2)
-    return show(c,[A],((-.25,-3.9,1.5),(.22,2,1.45),(-.2,-3.3,1.45),(.18,2,1.48)),ex)
+    b=beach('night',town=0,light_h=0,palms=0);c=camera(30);a=milo4();speak(a,'kid');A=Act(a,x=-.86,y=1.25,yaw=1.15).K(-1,'rest','cool',talk=1,hy=.25).K(.12,'point','peace' if 0 else 'smile',talk=1,Rp=1.55,Lp=1.55,Lo=0,Le=.1,Ro=-.05,Re=.1).go(lambda t,q:dict(Ro=-.05+.16*math.sin(t*7),Lp=1.55+.18*math.sin(t*7)));h=her(1.12);HB=hearts(7,'#7dffe0',.09);light('AREA',(-1.2,-1.6,2.6),90,'#ffe0b8',1.6,look=(.2,2,1.1));light('POINT',(1.0,2.6,2.8),60,'#6affe8',.6);ld=[]
+    def ex(t,u):b['sea'](t*.8);h['g'].location=(1.02,3.95,1.12+.05*math.sin(t*2.2));h['g'].rotation_euler=(-.05+.05*math.sin(t*2.2),.10*math.sin(t*3.2),-.16);h['j'].rotation_euler=(.06,0,0);b['line'].set(1,1);HB(t,(.9,1.9,2.2),c,on=t>.45,sp=1.0,rise=1.2)
+    return show(c,[A],((.0,-4.1,1.35),(.12,2,1.40),(.0,-3.3,1.30),(.08,2,1.40)),ex)
