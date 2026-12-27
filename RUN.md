@@ -8,6 +8,8 @@ Sofo wants the blocky Roblox-style characters kept, with the better 3D look of t
 - Voice: very short sentences fail. Join them ("Ten, fifty, a hundred.") and write "three in the morning", not "3 a.m.".
 - Close hugs: turn faces 3/4 to the camera, or both faces disappear.
 - Never copy another channel's characters, story or sound.
+- Newest and best base to copy: blender/bell (folder /home/claude/rc). It adds a ringing Bell, riding on shoulders (ride, SIT), the dinosaur boy, grandpa (gramps), props and part.sh, which takes a list of shots. A second half that repeats the shots of the first half with the roles swapped works very well.
+- Posting pace: at most 1 or 2 TikToks a day. On 26 December all 16 TikToks had exactly 0 views although they are public; the account is new, had no photo or bio, and got 15 videos in one day. YouTube: one a day through Buffer, scheduled, with isAiGenerated true.
 
 ## What the biggest "In this town" TikToks do (watched 26 December 2026)
 - @sillystown: 8.8K followers, but 528K likes on "heroes forget who they saved" (2:30) and 163.9K on "if someone misses you, you float" (2:13). HUSS HERO (749K followers): "the blue hoodie kid was never invited", 76K likes, 1:02.
