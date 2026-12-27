@@ -1,0 +1,1 @@
+cd /home/claude/re; rm -f part.done; echo $* | tr " " "\n" | xargs -P2 -I{} sh -c 'for k in 1 2; do python3 film.py {} >full_{}.log 2>&1 && break; done; echo "{} $(date +%T)" >> full.txt'; touch part.done

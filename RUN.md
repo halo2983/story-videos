@@ -27,6 +27,10 @@ Sofo wants the energy of @idlemerchantrng's aura videos (watch the feeling, neve
 - Newest base: blender/line (kit4.py: beach, Sea, Line, Wave, Eye, fleet, vane, her, softdisc, Drops, knit(), round_person()). Make NEW places for new stories: never again a sea, line or admiral episode.
 - Captions: Montserrat Black, capitals, 1 to 3 words, white with black edge, key words coloured (comp.py). Shakes and white flash in SH.
 - Music (score.py): our own 85 BPM half-time song in D minor: ostinato, 808 bass, claps, choir, brass. It plays through the whole video, stops when the rule is broken and drops when his eyes glow. Write a new melody (MEL) and chords (CH) each time.
+- **Newest base since 27 December, 2 pm: blender/moon** (kit5.py: Moon with a face on the far side and look(), String, String-holding milo5(), Baron Snip, Scissors, porter, dog, sock, kite, roofset(), plaza(mood), sky5(mood); setup.sh copies it to /home/claude/re). Never again a moon on a string or Baron Snip as the villain; make a new kit6.py on top.
+- What saved time in blender/moon: write all shots, `stills.sh`, then a tiny preview of everything (`film.py N --w 180 --spp 2 --step 3 --out pre`, 2 minutes in all) and `python3 mot2.py pre 0 1 2` BEFORE the full drawing. The full drawing took 75 minutes for 1,512 frames.
+- voice.py silently drops a line that does not end in . ! or ? (never end a line with a comma). Check the last word of each line on its own; "let go." at the end was swallowed.
+- mixdown.py now uses one steady gain and a limiter. loudnorm made the quiet moments loud.
 - Rendering is slower: 8 to 11 frames a minute with two processes. 1,600 frames need about 3 hours. Run part.sh again after every wait until all frames exist; keep to about 60 to 66 seconds.
 - Daily stop rule: 5 videos a day on TikTok. YouTube: if Buffer has no free day, use Metricool (createScheduledPost, brand 9244125, about 5 minutes ahead, type short, public, FILM_ANIMATION, not for kids, AI content true; its free plan allows 20 posts a month, so check the limit answer and stop there).
 
