@@ -1,3 +1,7 @@
+# TODAY (read this first)
+- **28 December 2026: SKIP.** Sofo and Claude are making today's video in the chat with the new HD graphics. The daily run makes nothing and posts nothing on this date. On later dates: run normally.
+- **Posting limit (Sofo, 28 December, wins over every other number in this file): at most 2 posts a day on each site. Take the whole day to develop them.**
+
 # Making one story video
 
 # DAILY RUN (automatic since 27 December 2026: Sofo asked to never stop posting, up to the limits)
@@ -11,7 +15,7 @@ Each run makes one video, posted to TikTok AND YouTube without asking. Follow th
 7. score.py and mixdown.py for the new timing, then asr.py final.wav (every line must still be understood). `python3 mot.py 0 1 2 ...` shows the movement.
 8. The number of files in fr must be int(total seconds * 24). Then comp.py fr out.mp4 1080, re-encode: ffmpeg -crf 20 -maxrate 11M -bufsize 22M -movflags +faststart, under 100 MB. Look at frames from the finished file.
 9. Only if everything is good: `tools/publish.sh out.mp4 slug`, then post. If the quality is not good, post nothing and say why.
-   - TikTok: Windsor tiktok_organic_create_video_post, account _000b5zfyauraElMlNGxjb8O9SVRa945-qwG, is_ai_generated true. Caption: hook, then #inthistown #roblox #storytime #fyp. Once only; if the answer is unclear, check get_data before anything else. Never more than 3 a day in total.
+   - TikTok: Windsor tiktok_organic_create_video_post, account _000b5zfyauraElMlNGxjb8O9SVRa945-qwG, is_ai_generated true. Caption: hook, then #inthistown #roblox #storytime #fyp. Once only; if the answer is unclear, check get_data before anything else. Never more than 2 a day in total.
    - YouTube: Buffer organization 6b2dfbf21fe0fd79cf7bba19, channel 6b2dfdb401be4a856ced2db7. upload_asset with the link, then create_post: schedulingType automatic, mode customScheduled, type short, title ending in #shorts, categoryId "1", privacy public, madeForKids false, isAiGenerated true. dueAt = latest scheduled or posted Short + 24 h 5 min (list_posts), or 5 minutes from now if that is later. The free plan allows one Short per 24 hours and 10 waiting posts.
    - If a site refuses, stop there. Never go around a limit with another app.
 10. Add the story to stories.md with the links, save the new folder as blender/<slug> (scripts and json only), commit and push to main.
@@ -42,7 +46,7 @@ Sofo wants the energy of @idlemerchantrng's aura videos (watch the feeling, neve
 - voice.py silently drops a line that does not end in . ! or ? (never end a line with a comma). Check the last word of each line on its own; "let go." at the end was swallowed.
 - mixdown.py now uses one steady gain and a limiter. loudnorm made the quiet moments loud.
 - Rendering is slower: 8 to 11 frames a minute with two processes. 1,600 frames need about 3 hours. Run part.sh again after every wait until all frames exist; keep to about 60 to 66 seconds.
-- Daily stop rule: 5 videos a day on TikTok. YouTube: if Buffer has no free day, use Metricool (createScheduledPost, brand 9244125, about 5 minutes ahead, type short, public, FILM_ANIMATION, not for kids, AI content true; its free plan allows 20 posts a month, so check the limit answer and stop there).
+- Daily stop rule: 2 videos a day on TikTok. YouTube: if Buffer has no free day, use Metricool (createScheduledPost, brand 9244125, about 5 minutes ahead, type short, public, FILM_ANIMATION, not for kids, AI content true; its free plan allows 20 posts a month, so check the limit answer and stop there).
 
 ## THE SERIES: MILO (Sofo, 27 December 2026, 1:57 am: "every time it's the same character but a different plot"). This wins over "new hero" above.
 - Every video stars Milo: milo() in kit2.py, never changed: small, black hair with little buns, mustard sweater with four white diamonds, navy trousers, freckles, red clothespin on his nose, bored half-closed eyes, says little and stays polite ("Sir.", "Oh, great.", "I'm fine."). Voice "kid": speaker 3, speed 1.08, pitch 1.10.
@@ -69,7 +73,7 @@ Sofo wants the blocky Roblox-style characters kept, with the better 3D look of t
 - Close hugs: turn faces 3/4 to the camera, or both faces disappear.
 - Never copy another channel's characters, story or sound.
 - Newest and best base to copy: blender/bell (folder /home/claude/rc). It adds a ringing Bell, riding on shoulders (ride, SIT), the dinosaur boy, grandpa (gramps), props and part.sh, which takes a list of shots. A second half that repeats the shots of the first half with the roles swapped works very well.
-- Posting pace: at most 3 TikToks a day (Sofo, 27 December: post up to the limits). On 26 December all 16 TikToks had exactly 0 views although they are public; the account is new, had no photo or bio, and got 15 videos in one day. YouTube: one a day through Buffer, scheduled, with isAiGenerated true.
+- Posting pace: at most 2 TikToks a day (Sofo, 28 December). On 26 December all 16 TikToks had exactly 0 views although they are public; the account is new, had no photo or bio, and got 15 videos in one day. YouTube: one a day through Buffer, scheduled, with isAiGenerated true.
 
 ## What the biggest "In this town" TikToks do (watched 26 December 2026)
 - @sillystown: 8.8K followers, but 528K likes on "heroes forget who they saved" (2:30) and 163.9K on "if someone misses you, you float" (2:13). HUSS HERO (749K followers): "the blue hoodie kid was never invited", 76K likes, 1:02.
