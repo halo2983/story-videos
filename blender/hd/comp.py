@@ -139,7 +139,7 @@ def fx(im,n):
             c=P_['hit']
             for j,dl in enumerate((0,.10,.22)):
                 q=e-dl
-                if 0<q<.7:ring(l,c,1500*q*k,(22-5*j)*k*(1-q/.7),col((255,226,180),1-q/.7),.16)
+                if .04<q<.7:ring(l,c,1700*q*k,(13-3*j)*k*(1-q/.7),col((235,200,150),1-q/.7),.14)
         im=mist(im,P_['hit'],e,700*k,1.5,.55)
     if s==19:rays(np.array((hw*.42,hh*.46)),22,.62,.9,(150,125,85))
     if s==20:
@@ -170,7 +170,11 @@ def fx(im,n):
             for ang,m in((0,1),(np.pi/2,1),(np.pi/4,.42),(-np.pi/4,.42)):
                 dv=np.array((np.cos(ang+q*.5),np.sin(ang+q*.5)));nn=np.array((-dv[1],dv[0]))*5*k*a+1e-3;cv2.fillConvexPoly(l,np.int32([c+dv*z*m,c+nn,c-dv*z*m,c-nn]),col((255,250,232),a),cv2.LINE_AA)
             cv2.circle(l,tuple(np.int32(c)),int(12*k*a)+1,col((255,255,245),a),-1,cv2.LINE_AA)
-    if l.any():im=add(im,glowup(l))
+    if l.any():
+        mp_=pj[:-5]+'.png'
+        if s in(14,16,20,21,27) and e>.12 and os.path.exists(mp_):   # light passes behind him, not over his face
+            q=cv2.GaussianBlur(cv2.resize(cv2.imread(mp_,0),(hw,hh)),(0,0),1.2);l=cv2.multiply(l,cv2.cvtColor(255-q,cv2.COLOR_GRAY2BGR),scale=1/255)
+        im=add(im,glowup(l))
     return im,s,tl,e,d
 def mist(im,c,e,R_,life,g=.5):
     """a cloud of fine water that swells and thins"""

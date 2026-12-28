@@ -31,7 +31,9 @@ Sofo: "make the vids like this, look at all the subdivision and the raytracing",
 - **Light:** warm key close to the face (30 to 60), moon or sun behind for a bright edge. Night must stay readable: storm mood as it is now, never darker.
 - **Motion rules (what makes the reference good):** something always moves; wind up, snap, overshoot, settle; hair and line follow late; the camera whips with the action and flies back on the hit; slow push on faces; the huge thing passes right over the camera; long wordless action shots of about 3 seconds.
 - **Order of work:** story.py, voice.py, asr.py > kit9.py and shots.py > `bash stills.sh "0 1 2" ".3,.9"` > small preview of everything (`film.py N --w 216 --spp 3 --step 4 --out pv`, 7 minutes in all, then `python3 pv.py pv 0 1 2` makes pv_N.jpg) > fix > full drawing.
-- **Full drawing:** 576 wide, 6 samples, about 11 seconds a frame with two processes: 1,470 frames take about 4 hours 40. `bash part.sh ...` in the background stops after 2 hours: start it again, finished frames are kept. Wait in the foreground with `bash wt.sh N`. Start the drawing before 2 pm.
+- **Full drawing:** 576 wide, 6 samples: 1,470 frames took 4 hours 20 (28 December). Draw in the foreground in pieces of ten minutes: `bash chunk.sh 570` again and again until the number of frames is complete; finished frames are kept (put the shot numbers of the new story in chunk.sh, and delete old fin_* files and the fr folder first). Start the drawing before 2 pm.
+- Aura outline: film.py counts the hair strands as part of Milo. `python3 film.py N --mask 1 --out fr` makes only the outlines again, in seconds.
+- comp.py at full size takes about 7 minutes for the whole video: three parts (0 490, 490 980, 980 1469), then join them with concat and add final.wav at crf 20, maxrate 11M.
 - comp.py reads the EXR frames, adds aura, shock rings, mist, lightning and metal captions, and writes 1080 x 1920.
 
 ## NEW LOOK (27 December 2026, 10:30 am). HD LOOK above wins; this part still counts for story, Milo, voice and music

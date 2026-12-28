@@ -121,11 +121,11 @@ v=sosfilt(butter(2,80,'high',fs=sr,output='sos'),v)
 cr=np.zeros(N)
 for who,a,b in T['talk']:
     if who=='deep':cr+=np.clip(np.minimum((tt-a+.03)/.02,(b+.12-tt)/.06),0,1)
-cv=v*np.clip(cr,0,1)*1.0;v=v*(1-np.clip(cr,0,1));ix=np.arange(N);low=np.zeros(N);g_=int(.06*sr)
+cv=v*np.clip(cr,0,1)*1.0;v=v*(1-np.clip(cr,0,1));dry_=cv.copy();ix=np.arange(N);low=np.zeros(N);g_=int(.06*sr)
 for j in range(0,N-2*g_,g_//2):                              # simple octave-down by overlapping grains read at half speed
     if np.abs(cv[j:j+g_]).max()>.01:gr=np.interp(np.arange(g_)*.5,np.arange(g_),cv[j:j+g_])*np.hanning(g_);low[j:j+g_]+=gr
 cv=np.tanh(1.5*(cv*1.0+low*.28+.35*bp(cv,1500,5000)));k_=q(1.6);ir=r.normal(size=(len(k_),2))*np.exp(-k_*4.2)[:,None];ir/=np.sqrt((ir**2).sum(0));hallc=np.stack([fftconvolve(cv,ir[:,c])[:N] for c in(0,1)],1)*.20
-v=v+.22*bp(v,140,320)+.20*bp(v,2600,6500);v=comp(v)*1.5+comp(cv)*1.55
+v=v+.22*bp(v,140,320)+.20*bp(v,2600,6500);wn=((tt>F[25]-.05)&(tt<F[26])).astype(float);v=comp(v)*1.5+comp(cv)*(1.55-.35*wn)+comp(dry_)*1.25*wn
 e=np.sqrt(sosfilt(butter(1,5,fs=sr,output='sos'),v**2).clip(0));duck=1/(1+8.5*np.clip(e,0,.3)/.3*.42);duck2=1/(1+3.2*np.clip(e,0,.3)/.3*.42)
 SEC=[(0,CK-.12,1),(CK-.12,F[5],0),(F[5],OF-.12,1),(OF-.12,F[6],0),(F[6],DG-.12,1),(DG-.12,F[8],0),(F[8],F[13],1),(F[13],F[14],.4),(F[14],TH-1.0,.4),(TH-1.0,TH,0),(TH,CA-.05,2),(CA-.05,TA,0),(TA,TE-.05,1.3),(TE-.05,FA,0),(FA,F[17],2),(F[17],F[18],.4),(F[18],F[19],0),(F[19],DI-.06,2),(DI-.06,DI,0),(DI,LI,2),(LI,SL-.06,1.3),(SL-.06,SL,0),(SL,F[22],2),(F[22],F[23],.4),(F[23],GO,1),(GO,F[27],1.3),(F[27],TR-.06,2),(TR-.06,F[28],0),(F[28],td-.05,1),(td-.05,F[31],0)]
 BD=aurabed.bed(N,SEC,40);BD=BD/np.sqrt((BD**2).mean())*.105

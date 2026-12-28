@@ -11,6 +11,8 @@ def person_mask(p,wd,hh):
         if q[:,0].max()<0 or q[:,0].min()>wd or q[:,1].max()<0 or q[:,1].min()>hh:continue
         q=np.clip(np.round(q),-4000,6000).astype(np.int32);me.calc_loop_triangles();T=np.empty(len(me.loop_triangles)*3,np.int32);me.loop_triangles.foreach_get('vertices',T);tr=q[T.reshape(-1,3)]
         for a_ in tr:cv2.fillConvexPoly(im,a_,255)
+    for o,P_,*_ in getattr(p,'hs',[]):                       # strands of hair count as Milo too
+        c=o.data;n=len(c.points);v=np.empty(n*3,np.float32);(c.attributes['position'].data if 'position' in c.attributes else c.position_data).foreach_get('vector',v);M=np.array(Mi@o.matrix_world);v=v.reshape(-1,3)@M[:3,:3].T+M[:3,3];K_=P_.shape[1];z=np.maximum(-v[:,2],.05);q=np.stack([wd/2+v[:,0]/z*k,hh/2-v[:,1]/z*k],1).reshape(-1,K_,2)[::4];q=np.clip(np.round(q),-4000,6000).astype(np.int32);cv2.polylines(im,list(q),False,255,max(1,int(round(.012*k/float(np.median(z))))))
     return im
 def proj(P_):
     cam=sc.camera;v=cam.matrix_world.inverted()@V(P_);z=-v.z;k=cam.data.lens/16/2;return [round(.5+v.x/max(z,.01)*k*16/9,4),round(.5-v.y/max(z,.01)*k,4),round(z,2)]
@@ -23,7 +25,7 @@ def meta(pth):
         if m is not None:cv2.imwrite(pth[:-4]+'.png',m)
     json.dump(d,open(pth[:-4]+'.json','w'))
 import json
-ap=argparse.ArgumentParser();ap.add_argument('n',type=int);ap.add_argument('--still',type=str);ap.add_argument('--w',type=int,default=576);ap.add_argument('--spp',type=int,default=6);ap.add_argument('--out',default='fr');ap.add_argument('--step',type=int,default=1);ap.add_argument('--mb',type=int,default=1);a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('n',type=int);ap.add_argument('--still',type=str);ap.add_argument('--w',type=int,default=576);ap.add_argument('--spp',type=int,default=6);ap.add_argument('--out',default='fr');ap.add_argument('--step',type=int,default=1);ap.add_argument('--mb',type=int,default=1);ap.add_argument('--mask',type=int,default=0);a=ap.parse_args()
 import hd
 if a.w<400:hd.HQ.update(hair=.35,fuzz=.15,grass=.3)
 G.i=a.n;studio(a.w,a.w*16//9,a.spp);C_=sc.cycles;C_.denoising_prefilter='FAST';C_.denoising_quality='BALANCED' if a.w>500 else 'FAST';C_.denoising_input_passes='RGB_ALBEDO_NORMAL';C_.use_light_tree=False;C_.seed=7;C_.transparent_max_bounces=16;C_.max_bounces=4;C_.diffuse_bounces=2;C_.glossy_bounces=2;C_.transmission_bounces=2;C_.sample_clamp_indirect=3;C_.sample_clamp_direct=0;C_.blur_glossy=.5;sc.cycles_curves.shape='RIBBONS';bpy.context.view_layer.use_pass_z=True
@@ -70,6 +72,7 @@ else:
     os.makedirs(a.out,exist_ok=True)
     for n in N[::a.step]:
         p=f'/home/claude/r6/{a.out}/{n:05d}.exr'
+        if a.mask:FX.clear();f(n/FPS-F[a.n],(n/FPS-F[a.n])/d);FX['look']={**getattr(hd,'LOOK',{}),**FX.get('look',{})};meta(p);continue
         if os.path.exists(p):continue
         t=n/FPS-F[a.n];pose(t);FX['look']={**getattr(hd,'LOOK',{}),**FX.get('look',{})};meta(p);shoot(p);unpose()
     print('done',a.n,len(N))
