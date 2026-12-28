@@ -7,8 +7,8 @@ def font(z):f=ImageFont.truetype(FT,int(z));f.set_variation_by_axes([900]);retur
 f0=font(70*K)
 def groups():
     G=[];cur=[]
-    for x in T['words']:
-        s=next(i for i in range(len(F)-1) if x[1]<F[i+1]-.001)
+    for x in (json.load(open('caps.json'))['words'] if os.path.exists('caps.json') else T['words']):
+        s=x[5] if len(x)>5 else next(i for i in range(len(F)-1) if x[1]<F[i+1]-.001)
         if cur and (cur[0]['s']!=s or len(cur)>=3 or cur[-1]['end'] or len(' '.join(c['t'] for c in cur)+x[0])>17 or cur[0]['who']!=x[4]):G.append(cur);cur=[]
         cur.append(dict(t=x[0].upper().strip('.'),a=x[1],b=x[2],key=x[3],who=x[4],s=s,end=x[0][-1] in '.,?!'))
     G.append(cur);return [dict(s=g[0]['s'],who=g[0]['who'],w=[(c['t'],c['a'],c['b'],c['key']) for c in g]) for g in G]
