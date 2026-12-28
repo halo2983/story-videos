@@ -78,13 +78,19 @@ hum(F[29]+.05,.8,.07,175,147);hum(w(29,'got'),1.0,.10,147,220);sparkle(w(29,'got
 crick(F[34],F[37],.004);wind(F[35],F[36],.02,.03,150,700);creak(F[35]+.5,.7,.035,75);sparkle(w(36,'string')-.2,.05);hum(F[37]+.10,.8,.05,165,147);hum(w(37,'so'),1.3,.11,147,196);sparkle(w(37,'she')+.15,.035);hum(F[38]-1.15,1.05,.06,147,98);crick(F[37],F[38],.004)
 def comp(x,th=.22,ra=3):e=np.sqrt(sosfilt(butter(1,18,fs=sr,output='sos'),x**2).clip(1e-9));return x*np.where(e>th,(e/th)**(1/ra-1),1)
 v=sosfilt(butter(2,80,'high',fs=sr,output='sos'),v);v=v+.22*bp(v,140,320)+.20*bp(v,2600,6500);v=comp(v)*1.5
-e=np.sqrt(sosfilt(butter(1,5,fs=sr,output='sos'),v**2).clip(0));duck=1/(1+8.5*np.clip(e,0,.3)/.3*.42);m=m/np.sqrt((m**2).mean())*.105
+e=np.sqrt(sosfilt(butter(1,5,fs=sr,output='sos'),v**2).clip(0));duck=1/(1+8.5*np.clip(e,0,.3)/.3*.42);m=m/np.sqrt((m**2).mean())*.105;duck2=1/(1+3.2*np.clip(e,0,.3)/.3*.42)
 g=np.ones(N)
 for a,b,kk in((F[2],F[7],1.30),(F[17],to,1.5),(F[22],F[24],1.5),(F[28]+1.0,F[30],2.0),(F[30],F[34],1.25),(F[34],F[37],2.0),(F[37],F[38],1.7),(F[20],F[22],1.12),(TH+1,th,1.12)):g*=1+(kk-1)*np.clip(np.minimum((tt-a)/.05,(b-tt)/.1),0,1)
 g*=1-.93*np.clip(np.minimum((tt-(F[26]-.05))/.30,(TH-tt)/.004),0,1)
 g*=1-.45*np.clip(np.minimum((tt-TH)/.004,(TH+1.1-tt)/.5),0,1)
 g=np.convolve(g,np.ones(800)/800,'same')
-mus=m*(duck*g)[:,None];o=mus+np.stack([v,v],1)*.70+fx[:N]*.9*(duck**.6)[:,None]+fxa[:N]*1.15*(duck**.35)[:,None];o=np.tanh(o*1.05)*.95;sf.write('mix.wav',o,sr)
+# MILO'S AURA BACKGROUND plays under everything; the old score only stays in the tender moments
+import aurabed;tq=F[26]-.10
+SEC=[(0,F[7],1),(F[7],ts,1.15),(ts,F[17],0),(F[17],to-.35,.4),(to-.35,to,0),(to,F[22],1.6),(F[22],F[24],.4),(F[24],tq,1.15),(tq,TH,0),(TH,th,2),(th,F[30],0),(F[30],F[34],1),(F[34],w(37,'so')-.03,.4)]
+BD=aurabed.bed(N,SEC,40);BD=BD/np.sqrt((BD**2).mean())*.125
+keep=np.zeros(N)
+for a,b in((ts,to),(th,F[30]),(F[34],F[38])):keep=np.maximum(keep,np.clip(np.minimum((tt-a)/.05,(b-tt)/.05),0,1))
+mus=m*(duck*g*keep)[:,None]+BD*duck2[:,None];o=mus+np.stack([v,v],1)*.70+fx[:N]*.9*(duck**.6)[:,None]+fxa[:N]*1.15*(duck**.35)[:,None];o=np.tanh(o*1.05)*.95;sf.write('mix.wav',o,sr)
 import re
 # keep the quiet moments quiet: one steady gain and a limiter instead of loudnorm
 G=0
