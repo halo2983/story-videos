@@ -71,8 +71,8 @@ to=w(19,'head')-.02;powup(F[17]+.25,to-F[17]-.4,.14,36,62);creak(F[17]+.4,2.2,.0
 blast(to,.45,2.0);hum(to+.12,1.5,.13,110,147);sparkle(to+.05,.05)
 wind(F[20],F[22],.10,.26,80,1600);powup(F[20],F[22]-F[20],.20,30,58);wind(F[22],F[24],.10,.12,100,1500);[thud(F[20]+.3+i*.31,.2) for i in range(8)]
 [thud(F[24]+.04+i*.085,.17) for i in range(9)];wind(F[24],F[26],.14,.13,100,1700);whoosh(F[25]+.05,.35,.16)
-powup(w(26,'color')-.10,.7,.16,120,520);sparkle(w(26,'color')-.05,.06)
-th=w(28,'stopped')-.02;wind(F[26],F[27],.10,.16,100,2000);wind(F[27],th+.02,.16,.42,70,2600);powup(F[27],th-F[27],.24,28,70);blast(th,.80,2.4);thud(th,.6);put(th,nz(1.6,3000,11000)*np.exp(-q(1.6)*3.2),.06)
+import aura;TH=40.62;AU,pre=aura.cue(TH-w(26,'color')+.10,root=40);fxa=np.zeros((N+6*sr,2));i0=int((TH-pre)*sr);fxa[i0:i0+len(AU)]+=AU[:len(fxa)-i0]
+th=w(28,'stopped')-.02;wind(TH+.4,F[27],.04,.16,100,2000);wind(F[27],th+.02,.16,.42,70,2600);powup(F[27],th-F[27],.24,28,70);blast(th,.80,2.4);thud(th,.6);put(th,nz(1.6,3000,11000)*np.exp(-q(1.6)*3.2),.06)
 hum(F[29]+.05,.8,.07,175,147);hum(w(29,'got'),1.0,.10,147,220);sparkle(w(29,'got')+.2,.035)
 [pop(F[30]+.10+i*.37,.12,300) for i in range(3)];pop(F[30]+1.12,.2,240);birds(F[31],F[34],.012);pop(F[31]+.02,.25,200);creak(F[31]+.2,1.2,.05,180);cry(F[31]+.9,.03);creak(F[33]+.2,1.4,.04,210);pop(F[33]+.8,.13,560)
 crick(F[34],F[37],.004);wind(F[35],F[36],.02,.03,150,700);creak(F[35]+.5,.7,.035,75);sparkle(w(36,'string')-.2,.05);hum(F[37]+.10,.8,.05,165,147);hum(w(37,'so'),1.3,.11,147,196);sparkle(w(37,'she')+.15,.035);hum(F[38]-1.15,1.05,.06,147,98);crick(F[37],F[38],.004)
@@ -80,9 +80,11 @@ def comp(x,th=.22,ra=3):e=np.sqrt(sosfilt(butter(1,18,fs=sr,output='sos'),x**2).
 v=sosfilt(butter(2,80,'high',fs=sr,output='sos'),v);v=v+.22*bp(v,140,320)+.20*bp(v,2600,6500);v=comp(v)*1.5
 e=np.sqrt(sosfilt(butter(1,5,fs=sr,output='sos'),v**2).clip(0));duck=1/(1+8.5*np.clip(e,0,.3)/.3*.42);m=m/np.sqrt((m**2).mean())*.105
 g=np.ones(N)
-for a,b,kk in((F[2],F[7],1.30),(F[17],to,1.5),(F[22],F[24],1.5),(F[28]+1.0,F[30],2.0),(F[30],F[34],1.25),(F[34],F[37],2.0),(F[37],F[38],1.7),(F[20],F[22],1.12),(F[26]+.6,th,1.12)):g*=1+(kk-1)*np.clip(np.minimum((tt-a)/.05,(b-tt)/.1),0,1)
+for a,b,kk in((F[2],F[7],1.30),(F[17],to,1.5),(F[22],F[24],1.5),(F[28]+1.0,F[30],2.0),(F[30],F[34],1.25),(F[34],F[37],2.0),(F[37],F[38],1.7),(F[20],F[22],1.12),(TH+1,th,1.12)):g*=1+(kk-1)*np.clip(np.minimum((tt-a)/.05,(b-tt)/.1),0,1)
+g*=1-.93*np.clip(np.minimum((tt-(F[26]-.05))/.30,(TH-tt)/.004),0,1)
+g*=1-.45*np.clip(np.minimum((tt-TH)/.004,(TH+1.1-tt)/.5),0,1)
 g=np.convolve(g,np.ones(800)/800,'same')
-mus=m*(duck*g)[:,None];o=mus+np.stack([v,v],1)*.70+fx[:N]*.9*(duck**.6)[:,None];o=np.tanh(o*1.05)*.95;sf.write('mix.wav',o,sr)
+mus=m*(duck*g)[:,None];o=mus+np.stack([v,v],1)*.70+fx[:N]*.9*(duck**.6)[:,None]+fxa[:N]*1.15*(duck**.35)[:,None];o=np.tanh(o*1.05)*.95;sf.write('mix.wav',o,sr)
 import re
 # keep the quiet moments quiet: one steady gain and a limiter instead of loudnorm
 G=0

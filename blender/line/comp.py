@@ -62,7 +62,7 @@ def shk(im,t):
         if u>0:im=cv2.addWeighted(im,1-u,np.full_like(im,(255,252,238)),u,0)
     return im
 _w=lambda k,p:[x for x in T['words'] if F[k]-.02<=x[1]<F[k+1] and x[0].lower().startswith(p)][0][1]
-SH=[(0,16,.25),(F[15],10,.12),(F[19]+.1,14,.7),(_w(22,'opened')-.15,34,.28),(F[25]+.42,12,.10),(_w(27,'color')-.10,26,.2),(F[37]+.35,10,.5)]
+SH=[(0,16,.25),(F[15],10,.12),(F[19]+.1,14,.7),(_w(22,'opened')-.15,34,.28),(F[25]+.42,12,.10),(_w(27,'color')-.10,7,.12),(46.05,38,.26),(F[37]+.35,10,.5)]
 if __name__=='__main__':
     ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r 24 -i - -i final.wav -map 0:v -map 1:a -c:v libx264 -crf 19 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart {OUT}'.split(),stdin=subprocess.PIPE);last=None
     for n in range(N):

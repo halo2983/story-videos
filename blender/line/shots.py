@@ -189,9 +189,10 @@ def _():
     return show(c,[A],((-.35,-2.5,.75),(0,.8,.78),(-.2,-2.2,.8),(0,.8,.95)),ex)
 @shot(27)
 def _():
-    b=beach('green',town=0,light_h=0,back=0);wv=Wave(y=22,w=90,h=36);c=camera(62);a=milo4();A=Act(a,y=.9).K(-1,'rest','open',hp=.16).K(.25,hp=0).go();dr=Drops(40,((-1.2,1.2),(-.6,1.6),(.6,2.2)),(.008,.026));l=light('POINT',(0,-.25,1.25),0,'#7dffee',.2);tr=[]
+    b=beach('green',town=0,light_h=0,back=0);wv=Wave(y=22,w=90,h=36);c=camera(62);a=milo4();A=Act(a,y=.9).K(-1,'rest','open',hp=.16).K(.25,hp=0).go();dr=Drops(40,((-1.2,1.2),(-.6,1.6),(.6,2.2)),(.008,.026));dr.L=[(o,V((p.x+(.75 if p.x>=0 else -.75)*(abs(p.x)<.45),max(p.y,.35),p.z)),r_,h_) for o,p,r_,h_ in dr.L];l=light('POINT',(0,-.25,1.25),0,'#7dffee',.2);TH=46.05-F[27];au=[(softdisc('#3dffe0',1.5,.95,None,1.1),.2,1.35,.16),(softdisc('#c8fff6',1.6,.9,None,1.9),.2,.85,.10)]
     def ex(t,u):
-        k=M_(t,w('color')-.1,.35);a.pw=k;l.data.energy=9*k;b['sea'](t*.4);wv(t*.4);dr(t,off=(0,0,.10*t),k=.02)
+        k=M_(t,w('color')-.1,.35);h=max(0,t-TH);z=1.0*math.exp(-h*4.5) if h>0 else 0;wob=.06*math.sin(h*17.8) if h>0 else 0;a.pw=(.55*k if h<=0 else .95+wob)+.75*z*min(1,h/.05);l.data.energy=5*k+(9+26*z if h>0 else 0);b['sea'](t*.4+1.2*h);wv(t*.4+2.0*h);dr(t,off=(0,0,.06*t+1.9*h*min(1,h/.15)),k=.02)
+        for q,(o,s0,s1,d_) in enumerate(au):g=ss(h/d_);o.hide_render=h<=0;v=s0+(s1-s0)*g+wob*.5;o.location=(0,1.9+.1*q,1.22);o.scale=(v,1,v*1.12)
     return show(c,[A],((.10,-2.1,1.28),(0,.9,1.30),(.03,-1.15,1.28),(0,.9,1.30)),ex)
 @shot(28)
 def _():

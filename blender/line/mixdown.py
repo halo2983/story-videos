@@ -53,7 +53,7 @@ chime(w(21,'green')-.1,.10)
 to=w(22,'opened')-.15;blast(to,.55,2.0);whale(to+.1,1.9,.20,60,105)
 th=F[25]+.42;clank(th,.14,520);thud(th,.3)
 for i in range(int((F[27]-F[23])/.72)):pass
-powup(w(27,'color')-.10,.7,.16,120,520);ding(w(27,'color'),.09,1760)
+import aura;TH=46.05;AU,pre=aura.cue(1.03);fxa=np.zeros((N+6*sr,2));i0=int((TH-pre)*sr);fxa[i0:i0+len(AU)]+=AU[:len(fxa)-i0]
 wind(F[28],F[30],.05,.06,200,1200);put(F[29],nz(F[30]-F[29],900,5000)*.5,.07);powup(F[29],F[30]-F[29],.07,200,420)
 wind(F[30],F[30]+1.35,.10,.42,80,2600);blast(F[30]+1.35,.75,2.2);wind(F[30]+1.35,F[31]+.5,.34,.02,200,5000)
 birds(F[31]+.3,F[32],.016);surf(F[32],F[35],.04);cry(F[33]+.6,.035);cry(F[34]+.8,.03);surf(F[35],F[39],.035)
@@ -62,8 +62,10 @@ def comp(x,th=.22,ra=3):e=np.sqrt(sosfilt(butter(1,18,fs=sr,output='sos'),x**2).
 v=sosfilt(butter(2,80,'high',fs=sr,output='sos'),v);v=v+.22*bp(v,140,320)+.20*bp(v,2600,6500);v=comp(v)*1.5
 e=np.sqrt(sosfilt(butter(1,5,fs=sr,output='sos'),v**2).clip(0));duck=1/(1+8.5*np.clip(e,0,.3)/.3*.42);m=m/np.sqrt((m**2).mean())*.105
 g=np.ones(N)
-for a,b,kk in((F[1],F[6],1.45),(F[23],F[27],1.6),(F[35],F[37],1.9),(F[34],F[35],1.35),(F[27],F[30]+1.3,1.18),(F[19],F[22],1.15),(F[37]+.2,F[38],1.15)):g*=1+(kk-1)*np.clip(np.minimum((tt-a)/.05,(b-tt)/.1),0,1)
+for a,b,kk in((F[1],F[6],1.45),(F[23],F[27],1.6),(F[35],F[37],1.9),(F[34],F[35],1.35),(TH+.9,F[30]+1.3,1.18),(F[19],F[22],1.15),(F[37]+.2,F[38],1.15)):g*=1+(kk-1)*np.clip(np.minimum((tt-a)/.05,(b-tt)/.1),0,1)
+g*=1-.93*np.clip(np.minimum((tt-(F[27]-.05))/.30,(TH-tt)/.004),0,1)
+g*=1-.45*np.clip(np.minimum((tt-TH)/.004,(TH+1.1-tt)/.5),0,1)
 g=np.convolve(g,np.ones(800)/800,'same')
-mus=m*(duck*g)[:,None];o=mus+np.stack([v,v],1)*.70+fx[:N]*.9*(duck**.6)[:,None];o=np.tanh(o*1.05)*.95;sf.write('mix.wav',o,sr)
+AG=1.15;mus=m*(duck*g)[:,None];o=mus+np.stack([v,v],1)*.70+fx[:N]*.9*(duck**.6)[:,None]+fxa[:N]*AG*(duck**.35)[:,None];o=np.tanh(o*1.05)*.95;sf.write('mix.wav',o,sr)
 subprocess.run('ffmpeg -y -loglevel error -i mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 final.wav',shell=True)
 d=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1);print('voice',d(v*.62),'music',d(mus),'fx',d(fx[:N]*.9));print('music per shot',[d(mus[int(a*sr):int(b*sr)]) for a,b in zip(F,F[1:])])
