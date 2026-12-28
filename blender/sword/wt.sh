@@ -1,0 +1,1 @@
+for i in $(seq 57); do [ $(ls /home/claude/r5/fr/*[0-9].jpg 2>/dev/null| wc -l) -ge $1 ] && break; [ -f /home/claude/r5/part.done ] && break; sleep 10; done; ls /home/claude/r5/fr/*[0-9].jpg | wc -l; TZ=America/Toronto date +%T
