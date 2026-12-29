@@ -34,6 +34,13 @@ Sofo has the paid ElevenLabs plan (Creator, 131,000 credits a month; one episode
 - Check with creative_transcribe_audio on the finished mix: every line must be understood. Start each cut .2 seconds before the word (measure the sound, not only the word times).
 - `tools/publish.sh` and `publish_many.sh` REPLACE everything on the upload branch: older links stop working.
 
+## NEWEST BASE SINCE 29 DECEMBER 2026: blender/sign (episode 7, eerie). Same HD look, wins over blender/hd for new places
+- Needs the files of blender/hd too (kit8.py, hd.py, env8.py, look.py ...); all are copied in blender/sign. Work folder /home/claude/r7 (paths inside the scripts).
+- kit9.py: street9(mood night / morning / fog; S.dark(y) switches off every light further than y), Road (wet mirrors, rings), Rain (falls or hangs still as glass drops, push = blown away), Paddle, car9/carmesh, duck9/Family, Beast (fur, bow, sit, gallop, mood(1) burning eyes, mood(0) brown eyes), It (street lamp head). Do not use the sign, the beast or It again unless Sofo asks for a part 2.
+- plan7.py makes timing.json, caps.json, lines.json and a stand-in voice.wav straight from the ElevenLabs word lists. mix7.py is the mix; music and rain stop whenever the sign stops something.
+- Sofo asked for "a bad ending and very eerie" for this one. Eerie recipe: quiet clues early (figure in front of the moon), lights going out one by one, a rule broken at the end, first line repeated by the wrong voice, everything freezes, black.
+- Drawing: 576 wide, 4 to 5 samples, 1,871 frames took 5 hours; fur scenes cost double. Euler flips gave one spinning frame: film.py near_() fixes it.
+
 ## HD LOOK (28 December 2026). THE NEWEST BASE: blender/hd (work folder /home/claude/r6, setup.sh copies it). THIS WINS OVER EVERYTHING BELOW
 Sofo: "make the vids like this, look at all the subdivision and the raytracing", "the movie has good motion and graphics, make ours like that too", "take the whole day to develop them". One HD video a day is enough. Never go back to the older, flatter pictures.
 - **Files.** hd.py: people with real hair strands, knitted wool, skin and fingers: `milo8()` is Milo (never change him), `HD(Person)` for others. kit8.py: baker8, teacher8, oldman8, folk8(0-4), dog8 (his dog Biscuit, red collar), furball, Deep (sky angler), hook8/Bait, Rod with a bending line, Splash, Crown, foam, pier, Ceil (clouds that tear), shore, `scene8(mood)` with moods sunset, dusk, storm (moonlit night), pink. env8.py: Grass (wind, push), Lake (waves, rings), mountains, pine8, grade(). look.py: the film look from the raw EXR picture. film.py: motion blur, EXR + json + aura mask for each frame.
