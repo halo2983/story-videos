@@ -103,7 +103,7 @@ def _():
     return show(c,[S.B],lambda t,u:(V((-.35-.05*u,.10+.22*u,1.38))+hh(t,.5),(-1.10,2.6,1.13),0,2.45-.2*u),lambda t,u:(S.t(t),S.N(t,end=(-.4,1.55,.6))))
 @shot(11)
 def _():
-    S=den(cx=-1.3,cy=.6,h=.7);c=camera(21,0);p=milo8();dx=S.dx;to=1.02;W=Winter(arms=(0,0),pines=0);SN=Snow(1500,((-3,3),(-1,8),(0,3.2)),6);S.B.K(-1,'rest','calm',**KNIT,hp=.24).go(knitwork);bl=light('AREA',(dx,4.75,1.2),0,'#5ac8ff',1.1,look=(dx,1,.6));M_=Mug(1);DV=[0]
+    S=den(cx=-1.3,cy=.6,h=.7);c=camera(21,0);p=milo8();dx=S.dx;to=1.02;W=Winter(arms=(0,0),pines=0);[setattr(e_[5].data.materials[0].node_tree.nodes['Principled BSDF'].inputs[n_],'default_value',v_) for e_ in W.eye for n_,v_ in(('Coat Weight',0),('Roughness',1),('Specular IOR Level',0))];SN=Snow(1500,((-3,3),(-1,8),(0,3.2)),6);S.B.K(-1,'rest','calm',**KNIT,hp=.24).go(knitwork);bl=light('AREA',(dx,4.75,1.2),0,'#5ac8ff',1.1,look=(dx,1,.6));M_=Mug(1);DV=[0]
     A=Act(p,x=dx,y=1.4,yaw=pi).K(-1,'rest','flat',Rp=.8,Re=1.4,Rf=.6).K(.72,Lp=1.25,Le=.35,Lo=.1,Lf=.6,hp=-.05).K(1.10,Lp=.5,Le=.5,hp=-.12,lean=-.05).go(lambda t,q:dict(y=1.1+2.35*seg(t,0,.80)-.28*ss((t-to)/.3),x=dx-.12-.50*ss((t-to-.12)/.35),run=.55*(1-ss((t-.62)/.2)),ph=t*2.4))
     def ex(t,u):
         o=back(seg(t,to-.08,to+.30),.9);S.t(t);S.N(t,end=(-1.2,1.4,.5));S.door.rotation_euler=(0,0,-1.75*o);e=max(0,t-to);bl.data.energy=520*seg(t,to-.05,to+.12);k=ss(e/.35)

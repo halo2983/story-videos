@@ -191,7 +191,7 @@ class Winter:
         s.seed=77;s.hs=[];s.root=empty();s.b=empty(s.root);g=np.random.default_rng(4);ic=s.ice=icemat('#6aa6d6','#dcefff',.55,.04,.22,.35);sk=s.skin=icemat('#3f7fbc','#a9d0ee',1.3,.03,.28,.22,'f');lm=sk.copy();LI=lm.node_tree.nodes['Principled BSDF'].inputs;LI['Coat Weight'].default_value=0;LI['Roughness'].default_value=.62;LI['Specular IOR Level'].default_value=.25;sn=snowmat('#e4ecfa',1,.02,'w');s.sn=sn
         if body:
             z,a,b,cy=smoothz([(-1,7.2,5.2,1.2),(2,6.4,4.9,1.0),(6,5.4,4.3,.6),(9.6,5.2,3.9,-.1),(11.6,5.3,3.5,-.7),(12.8,4.0,2.8,-1.2),(13.5,2.4,2.0,-1.5),(13.7,.6,.6,-1.6)],52);q=fbm(96,5,8,0,4);R_=rings(z,a,b,96,2.2,cy=cy);nr=len(z);cen=R_.mean(1,keepdims=True);R_=cen+(R_-cen)*(1+.20*(q[np.linspace(0,95,nr).astype(int)]-.5))[...,None];o=uvloft(R_,sn,s.b,name='wbody');s.body=o
-            f=ffur(o,'#7f9fc8','#f2f7ff',int(20000*fur),2.3,r=.030,seed=1,par=s.b,flow=(0,.12,-1),droop=.93);s.fur=f
+            f=ffur(o,'#7f9fc8','#f2f7ff',int(20000*fur),2.3,r=.030,seed=1,par=s.b,flow=(0,.12,-1),droop=.93);s.fur=f;q_=np.empty(len(f.data.points)*3,np.float32);(f.data.attributes['position'].data if 'position' in f.data.attributes else f.data.position_data).foreach_get('vector',q_);q_=q_.reshape(-1,5,3);i_=(np.abs(q_[...,0])<2.9)&(q_[...,1]<-.6)&(q_[...,2]>10.9);q_[i_.any(1)]=(0,0,2.0);setc(f,q_)
             if pines:
                 for i,(x,y,zz,k) in enumerate(((-4.3,-.3,11.7,.62),(-3.2,1.3,12.3,.50),(4.4,.1,11.7,.56),(3.4,1.6,12.2,.44),(-5.2,.9,10.4,.42),(5.3,1.2,10.4,.46))):p=pinesnow(0,0,0,k,i);p.parent=s.b;p.location=(x,y,zz)
         s.nk=empty(s.b,(0,-1.9,12.7));s.hd=empty(s.nk);H=s.H=empty(s.hd,(0,-.7,1.9));H.scale=(s.HS,)*3;s.hc=H
@@ -212,12 +212,12 @@ class Winter:
             G_=[];r=random.Random(6)
             for q in(-1,1):
                 for i in range(9):G_.append(([(q*(.02+.012*i),-.50+.006*i,-.165-.004*i),(q*(.12+.016*i),-.60,-.175),(q*(.27+.018*i),-.56,-.27-.02*i),(q*(.37+.020*i),-.47,-.50-.035*i-.05*r.random())],.034,0))
-            s.groom(G_,'#eef4ff',n=int(200*fur),r=.0036,fr=.022);G_=[];h0=s.hc;s.hc=s.jaw
+            s.groom(G_,'#eef4ff',n=int(200*fur),r=.0036,fr=.022);s.trim(lambda p:(np.abs(p[...,0])<.185)&(p[...,2]<-.215));G_=[];h0=s.hc;s.hc=s.jaw
             for k,(y0,z0,l) in enumerate(((-.475,-.135,1.0),(-.43,-.215,1.18),(-.30,-.28,1.28))):
                 for i in range(11):u=i/5-1;x=u*.36;ll=l*(1-.42*u*u)*(.9+.2*r.random());G_.append(([(x,y0+.13*u*u,z0+.10*u*u),(x*1.12,y0-.13+.12*u*u,z0-.18*ll),(x*1.0,y0-.17+.12*u*u,z0-.55*ll),(x*.62+.03*r.uniform(-1,1),y0-.10+.06*u*u,z0-ll)],.050,0 if r.random()<.72 else 1))
             for q in(-1,1):
                 for i in range(5):G_.append(([(q*.47,-.24+.09*i,.20),(q*.55,-.30+.09*i,-.02),(q*.52,-.32+.08*i,-.40),(q*.40,-.30+.07*i,-.85-.1*r.random())],.050,0))
-            s.groom(G_,'#eaf2ff',n=int(210*fur),r=.0042,c2='#a9c6ea',fr=.030);s.hc=h0
+            n0=len(s.hs);s.groom(G_,'#eaf2ff',n=int(210*fur),r=.0042,c2='#a9c6ea',fr=.030);s.trim(lambda p:(np.abs(p[...,0])<.27)&(p[...,2]>-.085),n0);s.hc=h0
             G_=[]
             for q in(-1,1):
                 for i in range(9):y=-.16+.075*i;G_.append(([(q*.30,y,.52),(q*.53,y,.36),(q*.60,y+.03,-.02),(q*(.60+.05*(i%2)),y+.06,-.55-.15*(i%3)*.5)],.050,0 if i%3 else 1))
@@ -234,6 +234,10 @@ class Winter:
             n=40;o=meshobj(np.zeros((n*22,3)),gridfaces(n,22),ic,None);nz=1+.16*(fbm(40,5,20+i,0,5)[:,:22]-.5)*2;g_=empty();h=Hand(g_,q,ic,1.0,(0,0,-.03));h.g.scale=(23.0,)*3;cf=ffur(ball(1.25,(0,0,.25),sn,g_,seg=26,scale=(1.05,1.05,.62)),'#b8cdec','#ffffff',int(2600*fur),1.0,r=.03,seed=30+i,par=g_,flow=(0,0,-1),droop=.35);K=int(1500*max(.3,HQ['hair'])*fur);rg=np.random.default_rng(50+i);st=curves(np.zeros((K,5,3)),.034*(1.5 if HQ['hair']<.9 else 1)*np.array([1,1,.9,.7,.15]),frost('#86a8d0','#f2f8ff'),None,'sleeve');s.arm.append((q,o,nz,g_,h,st,rg.uniform(.02,.86,K),rg.uniform(0,2*np.pi,K),rg.uniform(.6,1.0,K),rg.uniform(0,6.28,K)))
         s.mood(1)
     groom=HD.groom;blow=HD.blow
+    def trim(s,bad,n0=0):
+        """hairs that would stand in his mouth are folded into their root"""
+        for o,P_,*_ in s.hs[n0:]:
+            i=bad(P_).any(1);P_[i]=P_[i][:,:1]*np.array((.5,0,1.0))+np.array((0,.05,.05));setc(o,P_)
     def mood(s,rage,pu=1.0,gw=1.0):
         """1 = burning ice-blue eyes; 0 = big soft eyes"""
         for q,E,w,gl,ir,p,hl,up,dn,br in s.eye:gl.hide_render=not rage;ir.hide_render=bool(rage);w.hide_render=bool(rage);hl.hide_render=bool(rage);p.scale=(.55,.62,1.2) if rage else (pu,.62,pu);ir.scale=(1.0,.6,1.0) if rage else (1.25,.84,1.25)
