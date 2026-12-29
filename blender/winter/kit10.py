@@ -9,7 +9,7 @@ def pulse(t,a,b):return math.sin(pi*seg(t,a,b))
 def snowmat(c='#e6eefc',sp=1,em=0,key=''):
     k=('SNOW',c,sp,em,key)
     if k in MATS:return MATS[k]
-    m=pbr('snow'+c+key,c,.75,Specular_IOR_Level=.35,Subsurface_Weight=.18,Subsurface_Scale=.10,Sheen_Weight=.25,Emission_Color=c,Emission_Strength=em);m=m.copy() if key else m;N=m.node_tree.nodes;L=m.node_tree.links;I=N['Principled BSDF'].inputs;g=N.new('ShaderNodeNewGeometry');b0=None
+    m=pbr('snow'+c+key,c,.75,Specular_IOR_Level=.35,Sheen_Weight=.0,Emission_Color=c,Emission_Strength=em);m=m.copy() if key else m;N=m.node_tree.nodes;L=m.node_tree.links;I=N['Principled BSDF'].inputs;g=N.new('ShaderNodeNewGeometry');b0=None
     for sc_,d_,dt in((.9,.35,4),(7,.05,4),(70,.008,1)):
         n=N.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=sc_;n.inputs['Detail'].default_value=dt;L.new(g.outputs['Position'],n.inputs['Vector']);b=N.new('ShaderNodeBump');b.inputs['Strength'].default_value=.6;b.inputs['Distance'].default_value=d_;L.new(n.outputs['Fac'],b.inputs['Height'])
         if b0:L.new(b0.outputs[0],b.inputs['Normal'])
@@ -22,7 +22,7 @@ def icemat(c1='#7fb8e0',c2='#dff2ff',sc_=1.0,em=.05,r=.16,ck=.5,key=''):
     """blue ice: cloudy inside, glossy outside, thin bright cracks"""
     k=('ICE',c1,c2,sc_,em,r,ck,key)
     if k in MATS:return MATS[k]
-    m=bpy.data.materials.new('ice');m.use_nodes=True;N=m.node_tree.nodes;L=m.node_tree.links;I=N['Principled BSDF'].inputs;tc=N.new('ShaderNodeTexCoord');mp=N.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(sc_,)*3;L.new(tc.outputs['Object'],mp.inputs[0]);n=N.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=2.2;n.inputs['Detail'].default_value=7;n.inputs['Roughness'].default_value=.62;n.inputs['Distortion'].default_value=.8;L.new(mp.outputs[0],n.inputs['Vector']);cr=N.new('ShaderNodeValToRGB');L.new(n.outputs['Fac'],cr.inputs[0]);e=cr.color_ramp.elements;e[0].position=.32;e[0].color=(*lin(c1),1);e[1].position=.68;e[1].color=(*lin(c2),1);L.new(cr.outputs[0],I['Base Color']);I['Roughness'].default_value=r;I['IOR'].default_value=1.31;I['Specular IOR Level'].default_value=.8;I['Coat Weight'].default_value=.7;I['Coat Roughness'].default_value=.06;I['Subsurface Weight'].default_value=.35;I['Subsurface Radius'].default_value=(.3,.7,1);I['Subsurface Scale'].default_value=.25
+    m=bpy.data.materials.new('ice');m.use_nodes=True;N=m.node_tree.nodes;L=m.node_tree.links;I=N['Principled BSDF'].inputs;tc=N.new('ShaderNodeTexCoord');mp=N.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(sc_,)*3;L.new(tc.outputs['Object'],mp.inputs[0]);n=N.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=2.2;n.inputs['Detail'].default_value=7;n.inputs['Roughness'].default_value=.62;n.inputs['Distortion'].default_value=.8;L.new(mp.outputs[0],n.inputs['Vector']);cr=N.new('ShaderNodeValToRGB');L.new(n.outputs['Fac'],cr.inputs[0]);e=cr.color_ramp.elements;e[0].position=.32;e[0].color=(*lin(c1),1);e[1].position=.68;e[1].color=(*lin(c2),1);L.new(cr.outputs[0],I['Base Color']);I['Roughness'].default_value=r;I['IOR'].default_value=1.31;I['Specular IOR Level'].default_value=.8;I['Coat Weight'].default_value=.7;I['Coat Roughness'].default_value=.06;I['Subsurface Weight'].default_value=.0;I['Subsurface Radius'].default_value=(.3,.7,1);I['Subsurface Scale'].default_value=.25
     v=N.new('ShaderNodeTexVoronoi');v.feature='DISTANCE_TO_EDGE';v.inputs['Scale'].default_value=1.7;L.new(mp.outputs[0],v.inputs['Vector']);q=N.new('ShaderNodeMapRange');q.inputs['From Min'].default_value=.0;q.inputs['From Max'].default_value=.05;q.inputs['To Min'].default_value=em+ck;q.inputs['To Max'].default_value=em;L.new(v.outputs['Distance'],q.inputs[0]);L.new(q.outputs[0],I['Emission Strength']);I['Emission Color'].default_value=(*lin('#8ad8ff'),1);b=N.new('ShaderNodeBump');b.inputs['Strength'].default_value=.5;b.inputs['Distance'].default_value=.12/sc_;L.new(n.outputs['Fac'],b.inputs['Height']);L.new(b.outputs[0],I['Normal']);m.cycles.emission_sampling='NONE';MATS[k]=m;return m
 def snowtop(m0,c='#e6eefc',lo=.35,hi=.62):
     """a material that carries snow wherever it looks up"""
@@ -236,22 +236,23 @@ class Winter:
     groom=HD.groom;blow=HD.blow
     def mood(s,rage,pu=1.0,gw=1.0):
         """1 = burning ice-blue eyes; 0 = big soft eyes"""
-        for q,E,w,gl,ir,p,hl,up,dn,br in s.eye:gl.hide_render=not rage;ir.hide_render=bool(rage);w.hide_render=bool(rage);hl.hide_render=bool(rage);p.scale=(.55,.62,1.2) if rage else (pu,.62,pu);ir.scale=(1.0,.6,1.0) if rage else (1.25,.60,1.25)
+        for q,E,w,gl,ir,p,hl,up,dn,br in s.eye:gl.hide_render=not rage;ir.hide_render=bool(rage);w.hide_render=bool(rage);hl.hide_render=bool(rage);p.scale=(.55,.62,1.2) if rage else (pu,.62,pu);ir.scale=(1.0,.6,1.0) if rage else (1.25,.84,1.25)
         s.rage=rage
     def __call__(s,pos=(0,-14,0),yaw=pi,t=0,lean=.1,hx=0,hy=0,hr=0,jaw=0,lid=.15,ba=.35,bh=0,look=(0,0),L=None,R_=None,wind=(0,0,0),sway=1.0,nx=0,wob=0,slid=.0,fz=0):
         """L, R_: (wrist position in the world, finger direction, palm direction, curl)"""
         br_=.012*math.sin(t*1.7)*sway;s.root.location=pos;s.root.rotation_euler=(0,0,yaw);s.b.rotation_euler=(lean+br_,.010*math.sin(t*1.1)*sway,0);s.nk.rotation_euler=(-lean*.75+hx+nx-br_,hr,hy);s.jaw.rotation_euler=(jaw*.60,0,0);k=.012+.135*jaw;s.maw.scale=(.21+.04*jaw,.11,k);s.maw.location=(0,-.405,-.245-.095*jaw)
         for q,E,w,gl,ir,p,hl,up,dn,b in s.eye:
-            gx,gz=[a*(.5 if s.rage else 1) for a in (look[0]*.030,look[1]*.028)];p.location=(gx*1.25,-.075+.012*(abs(look[0])+abs(look[1])),gz*1.25);ir.location=(gx,-.052+.008*abs(look[0]),gz);hl.location=(gx-.020,-.108,gz+.028);up.rotation_euler=(-1.15*(1-lid)+.50*lid,0,0);dn.rotation_euler=(1.35*(1-slid)-.35*slid,0,0);b.rotation_euler=(0,-q*ba*.75,0);b.location=(q*(.215-.02*ba),-.455,.285+.075*bh-.03*max(0,ba))
+            gx,gz=[a*(.5 if s.rage else 1) for a in (look[0]*.030,look[1]*.028)];p.location=(gx*1.25,-.086+.012*(abs(look[0])+abs(look[1])),gz*1.25);ir.location=(gx,-.052+.008*abs(look[0]),gz);hl.location=(gx-.020,-.112,gz+.028);up.rotation_euler=(-1.15*(1-lid)+.50*lid,0,0);dn.rotation_euler=(1.35*(1-slid)-.35*slid,0,0);b.rotation_euler=(0,-q*ba*.75,0);b.location=(q*(.215-.02*ba),-.455,.285+.075*bh-.03*max(0,ba))
         s.blow(t,np.array(wind)*.16+np.array((.012*math.sin(t*1.3),.0,0)),3.0);bpy.context.view_layer.update();BM=s.b.matrix_world
-        for i,T_ in enumerate((L,R_)):
+        sw_=math.cos(yaw)<0;TT=[L,R_][::-1] if sw_ else [L,R_]
+        for i,T_ in enumerate(TT):
             if not s.arm[i]:continue
             q,o,nz,g_,h,st,uu,aa,ll,ph=s.arm[i]
             if T_ is None:T_=(BM@V((q*6.2,-3.0,2.2)),(0,0,-1),(-q,0,0),.35)
             W_,f,pl,cu=T_;W_=V(W_);S_=BM@V((q*4.3,-.5,11.4));fd=V(f).normalized();d=W_-S_;L_=d.length;l1=l2=max(6.4,L_/2*1.02);a=L_/2;hh_=math.sqrt(max(0,l1*l1-a*a));pole=(BM.to_3x3()@V((q*1.0,.55,-.55)));dn_=d.normalized();pole=(pole-dn_*pole.dot(dn_)).normalized();E_=S_+dn_*a+pole*hh_;wr=W_-fd*1.0;P_=bez([S_,S_+(E_-S_)*1.18,E_+(E_-(S_+wr)/2)*.33,W_-fd*3.2],30);P_=np.concatenate([P_,bez([P_[-1],W_-fd*2.0,W_+fd*.35],11)[1:]]);A,B_=frames(P_,(0,-1,.01));u=np.linspace(0,1,40);r_=np.interp(u,[0,.25,.52,.8,1],[2.1,1.55,1.30,1.02,.86]);c=np.linspace(0,2*np.pi,22,endpoint=False);rr=r_[:,None]*nz;setv(o,(P_[:,None]+A[:,None]*(rr*np.cos(c))[...,None]+B_[:,None]*(rr*np.sin(c))[...,None]).reshape(-1,3));g_.location=W_;g_.rotation_euler=hrot(f,pl,q);fcurl(h,cu)
             ii=uu*39;j=ii.astype(int);w_=(ii-j)[:,None];C_=P_[j]*(1-w_)+P_[np.minimum(j+1,39)]*w_;ra=np.interp(uu,u,r_)*.96;sd=A[j]*np.cos(aa)[:,None]+B_[j]*np.sin(aa)[:,None];rt=C_+sd*ra[:,None];ln=(ll*np.interp(uu,[0,.3,.86],[2.6,2.4,1.3]))[:,None];sw=np.stack([.10*np.sin(t*1.9+ph)+wind[0]*.9,.10*np.cos(t*1.6+ph)+wind[1]*.9,0*ph],1);K=[rt-sd*.08]
             for v in(.25,.5,.78,1.0):K.append(rt+sd*.42*math.sin(v*2.2)*ln*.35+np.array((0,0,-1.0))*ln*v**1.25*.92+sw*ln*v*v)
-            setc(st,np.stack(K,1));s.arm[i][3]['P']=0;setattr(s,'AP%d'%i,P_)
+            setc(st,np.stack(K,1));s.arm[i][3]['P']=0;setattr(s,'AP%d'%((1-i) if sw_ else i),P_)
         s.t_=t;return s
     def P(s,x,on='H'):bpy.context.view_layer.update();return dict(H=s.H,b=s.b,nk=s.nk,jaw=s.jaw)[on].matrix_world@V(x)
     def hideall(s,h=1):
@@ -266,7 +267,7 @@ def coil(cen,t0,t1,r0,r1,z0,z1,n=120,e=1.0,ph=0,lump=.0,sq=.95):
 class Worn:
     """the scarf as Winter wears it: three turns round the neck, a knot in front, two tails. In the space of his chest"""
     def __init__(s,W,k=1.0,w=1.35,turns=3.1,tail=6.0,r=3.75):
-        s.W=W;s.g=empty(W.b,(0,-2.35,12.2));cen=(0,0,0);a0=-.25;C=coil(cen,a0,a0+turns,r+.40,r+.05,-2.55,-.10,150,lump=.10,sq=1.02);s.a=Scarf(150,w,.42,2*pi*r*turns,f=7);s.a.o.parent=s.g;[setattr(o,'parent',s.g) for o in s.a.fr];nn=np.zeros_like(C);nn[:,2]=1;nn[:,0]=.10*np.cos(np.arange(150)*.3);s.a(C,nn);[setattr(o,'hide_render',True) for o in s.a.fr];kn=empty(s.g,(0,-r-.90,-1.75));o=ball(1.0,(0,0,0),knit10('#c81e2c','#f2b23a',7),kn,seg=40,scale=(1.05,.70,.92));me=o.data;uv=me.uv_layers.new(name='UVMap');vi=np.empty(len(me.loops),np.int32);me.loops.foreach_get('vertex_index',vi);uv.data.foreach_set('uv',np.stack([(vi%40)*.19,(vi//40)*.16],1).astype(np.float32).ravel());s.kn=kn;s.t=[Scarf(60,w*1.05,.30,tail*(1 if i else .8),f=7) for i in(0,1)];s.tail=tail;s.r=r
+        s.W=W;s.g=empty(W.b,(0,-2.35,12.2));cen=(0,0,0);a0=-.25;C=coil(cen,a0,a0+turns,r+.40,r+.05,-2.55,-.10,150,lump=.10,sq=1.02);s.a=Scarf(150,w,.42,2*pi*r*turns,f=7);s.a.o.parent=s.g;[setattr(o,'parent',s.g) for o in s.a.fr];C[:,2]+=1.0*(1+np.clip(C[:,1]/r,-1,1));nn=np.zeros_like(C);nn[:,2]=1;nn[:,0]=.10*np.cos(np.arange(150)*.3);s.a(C,nn);[setattr(o,'hide_render',True) for o in s.a.fr];kn=empty(s.g,(0,-r-.90,-1.75));o=ball(1.0,(0,0,0),knit10('#c81e2c','#f2b23a',7),kn,seg=40,scale=(1.05,.70,.92));me=o.data;uv=me.uv_layers.new(name='UVMap');vi=np.empty(len(me.loops),np.int32);me.loops.foreach_get('vertex_index',vi);uv.data.foreach_set('uv',np.stack([(vi%40)*.19,(vi//40)*.16],1).astype(np.float32).ravel());s.kn=kn;s.t=[Scarf(60,w*1.05,.30,tail*(1 if i else .8),f=7) for i in(0,1)];s.tail=tail;s.r=r
         for q in s.t:q.o.parent=s.g;[setattr(o,'parent',s.g) for o in q.fr];q.fr[0].hide_render=True
     def __call__(s,t=0,wind=(0,0),k=1.0,sq=1.0):
         s.kn.scale=(sq,sq,2-sq)
@@ -330,7 +331,8 @@ class Mug:
         for q in range(3):text('✦' if 0 else '•',.09,(0,0,0),pbr('mugd','#c8202c',.4),s.g).location=(0,0,-9)
         for a in np.linspace(0,2*pi,9)[:-1]:ball(.013,(math.cos(a)*.079,math.sin(a)*.079,.085),pbr('mugd','#c8202c',.4),s.g,seg=10)
         m=mat('#ffffff',1,em=.10,alpha=.035);s.st=[nov(ball(1,(0,0,0),m,s.g,seg=12)) for _ in range(6)]
-    def __call__(s,pos,t=0,rot=(0,0,0),jig=0,steam=1):
+    def __call__(s,pos,t=0,rot=(0,0,0),jig=0,steam=0):
+        steam=0
         s.g.location=pos;s.g.rotation_euler=rot
         for i,o in enumerate(s.ms):o.location.z=.152+abs(jig)*.05*abs(math.sin(t*30+i*2))
         for i,o in enumerate(s.st):u=(t*.45+i/6)%1;o.location=(.03*math.sin(u*7+i),.02*math.cos(u*6+i),.19+u*.34);k=.014+.034*u;o.scale=(k,k,k*1.8);o.hide_render=not steam or u>.92

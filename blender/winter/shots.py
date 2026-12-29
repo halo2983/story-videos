@@ -2,7 +2,7 @@ from kit10 import *
 SHOTS.clear()
 def milk(y=-1.6,z=2.2,x=-1.4,e=26,c='#ffd8b0',look=(0,0,1.1)):return keyl(x,y,z,e,c,1.1,look)
 def voice(who):
-    sp=speak(type('q',(),{})(),who).vis;return lambda t:sp(t)[0]
+    sp=speak(type('q',(),{})(),who).vis;return lambda t:sum(sp(t+k)[0]*w_ for k,w_ in((-.06,.2),(-.03,.25),(0,.3),(.03,.25)))*1.1
 def area(p,e,c,s,look):return light('AREA',p,e,c,s,look=look)
 def tri(t,T,d=.11):
     """1 at every hit in T, quick before, slower after"""
@@ -15,17 +15,17 @@ def lids(t,L):return max([pulse(t,a,a+.18) for a in L]+[0])
 def _():
     S=yard('night',au=.8,moon=0,town=0,nb=1);c=camera(20.5,0);W=Winter(arms=(1,1));SN=Snow(1700,((-6,6),(-10,6),(0,13)),3);KN=[1.42,1.68,1.94];area((-7,-8,9),1500,'#8ac8ff',4,(0,4,12));fall=[Splash(70,10+i,(.05,.20),'#ffffff') for i in range(2)]
     def ex(t,u):
-        S.t(t);k=tri(t,KN);q=ss(t/1.15);W((-3.0,13.6,0),0,t,lean=.30+.05*q,hx=.10,hr=.06*math.sin(t*1.2),look=(-.05,-1),lid=.05,ba=.55,L=((-6.6,2.5,4.0+.1*math.sin(t*2)),(0,-.5,-.85),(.6,0,-.7),.25),R_=(L3((3.4,-4.2,9.0),(-.62,-3.35+.62*k,4.35-.12*k),q),(-.12,.62,-.77),(0,-.77,-.62),(1.0,.22)))
+        S.t(t);k=tri(t,KN);q=ss(t/1.15);W((-3.0,13.6,0),0,t,lean=.30+.05*q,hx=.10,hr=.06*math.sin(t*1.2),look=(-.05,-1),lid=.05,ba=.55,L=((-6.6,2.5,4.0+.1*math.sin(t*2)),(0,-.5,-.85),(.6,0,-.7),.25),R_=(L3((3.4,-4.2,9.0),(-.62,-3.85+1.12*k,4.45-.22*k),q),(-.12,.62,-.77),(0,-.77,-.62),(1.0,.22)))
         SN(t);[f(t-a-.02,(x,-.3,3.4),.8,.8,9,.6,(0,-1,0)) for f,a,x in zip(fall,(KN[0],KN[2]),(-1.4,1.3))]
         for l,_e in zip([o for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='POINT'][:2],(1,1)):l.data.energy=26*(1-.6*k)
         FX['pts']={'k':(.3,-.5,1.3)};FX['kn']=KN
-    return show(c,[],lambda t,u:(L3((-1.5,-12.6,1.0),(-.9,-10.9,1.15),ss(u))+hh(t)+sum((shake(t,a,.05,8) for a in KN),V((0,0,0))),L3((.2,0,7.4),(.1,0,6.7),ss(u)),-.02),ex)
+    return show(c,[],lambda t,u:(L3((-1.5,-12.6,1.0),(-.9,-10.9,1.15),ss(u))+hh(t)+sum((shake(t,a,.05,8) for a in KN),V((0,0,0))),L3((-.3,0,7.4),(-.55,0,6.7),ss(u)),-.02),ex)
 @shot(1)
 def _():
-    S=yard('night',house=0,town=0,au=1.1,moon=0);c=camera(38,0);W=Winter();SN=Snow(1500,((-6,6),(-14,8),(-1,12)),5);r=random.Random(5);H=[]
+    S=yard('night',house=0,town=0,au=1.1,moon=0);c=camera(45,0);W=Winter();SN=Snow(1500,((-6,6),(-14,8),(-1,12)),5);r=random.Random(5);H=[]
     for i,(x,y,k) in enumerate(((-9,20,1),(8.5,22,3),(-1.5,25,2),(-14,29,4),(15,29,5),(6,34,0),(-6.5,35,3),(1.5,41,1))):o=dup(cottage(k),(x,y,float(townhf(x,y))-.1),-x*.02);H.append(o);z=float(townhf(x-2,y-3));nov(ball(.16,(x-2.6,y-3,z+2.4),glow('#ffc060',9),None,seg=10))
     KN=[.55,.85,1.15]
-    def ex(t,u):k=tri(t,KN);S.t(t+3);W((2.2-.5*(1-ss(t/.5)),51,15.4),.0,t+2,lean=.42,hx=.05,look=(-.1,-1),lid=0,ba=.5,R_=((3.0,38.4+.9*k,18.4-.3*k),(-.1,.5,-.86),(0,-.86,-.5),(1,.2)),L=((-4.5,44,17.5),(0,-.4,-.9),(1,0,0),.4));SN(t)
+    def ex(t,u):k=tri(t,KN);S.t(t+3);W((2.2-.5*(1-ss(t/.5)),51,15.4),.0,t+2,lean=.42,hx=.05,look=(-.1,-1),lid=0,ba=.5,R_=((3.0,38.0+1.6*k,18.4-.4*k),(-.1,.5,-.86),(0,-.86,-.5),(1,.2)),L=((-4.5,44,17.5),(0,-.4,-.9),(1,0,0),.4));SN(t)
     return show(c,[],lambda t,u:(V((-1.5+.8*u,-10,.6+1.6*u))+hh(t),(.7,40,19.0),0),ex)
 @shot(2)
 def _():
@@ -62,8 +62,8 @@ def _():
 def rexpose(a,z=0,**k):return a.K(-1,'rest','yell',Rp=1.55,Ro=.10,Re=.15,Rf=.05,Lp=.55,Lo=.9,Le=.9,Lf=.1,Ll=.55,Lk=.35,Rl=-.35,Rk=.25,lean=-.12,hp=-.08,z=z,**k)
 @shot(5)
 def _():
-    S=yard('night',house=0,town=0,au=.9,moon=0);c=camera(27,2.4);p=rex8();iceblock(p,2.55,1.75,1.75);A=rexpose(Act(p,y=.25,yaw=.15),.12).go();dup(cottage(5),(-1.4,6.5,0),.12);dup(cottage(2),(7.5,9,.1),-.3);light('POINT',(-1.2,5.3,1.8),60,'#ffb45a',.4);SN=Snow(1100,((-3,3),(-3.4,7),(0,5)),5);area((-2.8,-2.6,3.4),110,'#d8ecff',1.6,(0,0,1.2));light('POINT',(1.6,1.5,1.6),60,'#5ab8ff',.3);lampsnow(2.7,2.2,0,80,-.4);pass
-    return show(c,[A],lambda t,u:(L3((-1.7,-4.6,.75),(-.6,-4.9,.95),ss(u))+hh(t),(.12,0,1.38),.03*(1-u),4.6),lambda t,u:(S.t(t),SN(t)))
+    S=yard('night',house=0,town=0,au=.9,moon=0);c=camera(31,2.4);p=rex8();iceblock(p,2.55,1.75,1.75);A=rexpose(Act(p,y=.25,yaw=.15),.12).go();dup(cottage(5),(-1.4,6.5,0),.12);dup(cottage(2),(7.5,9,.1),-.3);light('POINT',(-1.2,5.3,1.8),60,'#ffb45a',.4);SN=Snow(1100,((-3,3),(-3.4,7),(0,5)),5);area((-2.8,-2.6,3.4),110,'#d8ecff',1.6,(0,0,1.2));light('POINT',(1.6,1.5,1.6),60,'#5ab8ff',.3);lampsnow(2.7,2.2,0,80,-.4);pass
+    return show(c,[A],lambda t,u:(L3((-1.7,-4.6,.75),(-.6,-4.9,.95),ss(u))+hh(t),(.10,0,1.30),.03*(1-u),4.6),lambda t,u:(S.t(t),SN(t)))
 @shot(6)
 def _():
     S=yard('night',house=0,town=0,au=.9,moon=0);c=camera(37,1.8);sg=sign8('BACK ON\nTHURSDAY',None,1.25,.62,1,.19);sg.location=(.42,-1.55,.66);sg.rotation_euler=(-.08,.07,-.10);cyl(.035,.035,.7,(.42,-1.50,0),woodmat(),None,seg=10);p=rex8();iceblock(p,2.55,1.75,1.75);A=rexpose(Act(p,y=.25,yaw=0),.12).K(.20,gx=-1).K(.62,gx=1,gy=-.3).K(.98,gx=.1,gy=-1).go();dup(cottage(5),(-1.4,6.5,0),.12);light('POINT',(-1.2,5.3,1.8),60,'#ffb45a',.4);SN=Snow(700,((-2,2),(-2.4,5),(0,4)),8);area((-2.2,-2.4,3.0),80,'#d8ecff',1.3,(0,0,1.5));light('POINT',(1.5,1.0,1.8),40,'#5ab8ff',.3);d=dog8(.55,1);d((.12,.20,2.72),.5,0,wag=0,sit=.9)
@@ -142,13 +142,13 @@ def _():
     return show(c,[A],lambda t,u:(V((1.25,-1.3-.3*u,.72))+hh(t)+V((.03*math.sin(t*47),0,.03*math.sin(t*53)))*v(t)*1.4,L3((.2,-10,5.7),(.2,-10,6.6),ss(t/.6)),-.03),ex)
 @shot(16)
 def _():
-    S=porch('storm',w=0,moon=0,au=0);c=camera(22,0);S.F=Frozen(t0=.42);S.F.ic.scale=(1,1,.01);A=Act(S.p,x=0,y=-1.0,yaw=0).K(-1,'rest','dead4',**MUGP,hp=-.1).go();G1=Gust(1500,5,1.5);SN=Snow(2200,((-6,6),(-11,1),(0,8)),4,1.2);pl=[o for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='POINT'][:4];e0=[o.data.energy for o in pl];off=cottage(0,0,1,1).data;kb=area((-6,-10,9),900,'#7accff',4,(0,0,2));mm=S.F.ic
+    S=porch('storm',w=0,moon=0,au=0);c=camera(22,0);S.F=Frozen(t0=.42);S.F2=Spikes([(-2.35,-5.3,0,1.0,.1,-.25,.45),(-1.75,-6.3,0,.62,.1,-.3,.36),(-2.9,-4.2,0,1.5,0,-.2,.62),(1.15,-5.7,0,.70,.1,.3,.42),(1.75,-4.7,0,1.15,0,.25,.55),(2.4,-3.7,0,1.6,0,.2,.68),(-.95,-6.9,0,.40,.2,-.2,.30),(.55,-6.7,0,.42,.2,.2,.33)],7);S.F.ic.scale=(1,1,.01);A=Act(S.p,x=0,y=-1.0,yaw=0).K(-1,'rest','dead4',**MUGP,hp=-.1).go();G1=Gust(1500,5,1.5);SN=Snow(2200,((-6,6),(-11,1),(0,8)),4,1.2);pl=[o for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='POINT'][:4];e0=[o.data.energy for o in pl];off=cottage(0,0,1,1).data;kb=area((-6,-10,9),900,'#7accff',4,(0,0,2));mm=S.F.ic
     def ex(t,u):
-        k=ss(t/.3);S.t(t);S.F(t);G1(t,(1.5,-18,13),(-.09,1,-.70),on=.0,off=1.75,L_=21,sp=30,w0=.6,w1=5.5);SN(t,vel=(-2,17*(1-.8*ss((t-1.7)/.4)),-5));mm.scale=(1,1,max(.01,ss((t-1.15)/.5)));mm.location.z=5.6*(1-mm.scale.z)*.62
+        k=ss(t/.3);S.t(t);S.F(t);S.F2(t);G1(t,(1.5,-18,13),(-.09,1,-.70),on=.0,off=1.75,L_=21,sp=30,w0=.6,w1=5.5);SN(t,vel=(-2,17*(1-.8*ss((t-1.7)/.4)),-5));mm.scale=(1,1,max(.01,ss((t-1.15)/.5)));mm.location.z=5.6*(1-mm.scale.z)*.62
         if t>1.42:S.h.data=off
         for o,e in zip(pl,e0):o.data.energy=e*(0 if t>1.42 else 1-.5*(math.sin(t*41)>.2)*k)
         hold_(S,t);S.p.blow(t,(-.03,.30*k*(1-ss((t-1.7)/.4)),.05),3.5);S.D.l.data.energy=60*(1-.5*ss((t-1.3)/.3))
-    return show(c,[A],lambda t,u:(V((-1.9+.5*u,-8.8+.9*u,.95))+hh(t)+V((.03*math.sin(t*43),0,.03*math.sin(t*51)))*(1-ss((t-1.7)/.3)),(.1,0,2.55),.03),ex)
+    return show(c,[A],lambda t,u:(V((-1.9+.5*u,-8.8+.9*u,.95))+hh(t)+V((.03*math.sin(t*43),0,.03*math.sin(t*51)))*(1-ss((t-1.7)/.3)),(.05,0,2.25),.03),ex)
 @shot(17)
 def _():
     S=porch(w=0,fz=1,moon=1,nb=0);c=camera(34,1.8);SN=Snow(700,((-2.6,2.6),(-4.2,0),(0,3.6)),9);A=Act(S.p,x=.0,y=-.9,yaw=-.05).K(-1,'rest','dead4',**MUGP,hp=.02).K(.45,'rest','dead4',Rp=1.30,Re=1.72,Ro=-.22,Rf=.6,hp=-.05).K(.72,'rest','peace',Rp=1.36,Re=1.80,Ro=-.26,Rf=.6,hp=-.12).K(1.30,'rest','dead4',**MUGP,hp=.0).go();milk(-3.2,2.4,-1.6,34,'#b8dcff',look=(0,-.8,1.2));light('POINT',(.9,-.5,1.7),14,'#ffb060',.2)
@@ -197,34 +197,34 @@ def _():
     return show(c,[A],lambda t,u:(V((1.45,-1.2,.60))+hh(t),L3((.2,-10,7.2),(.25,-10,5.2),ss((t-.6)/.45)),.05*ss(t/.4)),ex)
 @shot(23)
 def _():
-    S=porch('night',fz=1,moon=1,nb=1,keep=lambda x,y:x>-1.0 or y>-2.4);c=camera(25,0);tq=.30;SC=Scarf(120,1.25,.13,14,f=4,st=2.4);SN=Snow(1700,((-6,6),(-8,3),(0,7)),4,1.1);sp=[Splash(230,31+i,(.07,.30),'#ffffff') for i in range(2)];sn=Splash(120,37,(.05,.16),'#bfe8ff');A=Act(S.p,x=.0,y=-2.4,yaw=-.35).K(-1,'rest','dead4',**SCH,Rp=2.75,Re=.35,Ro=.06,Rf=.6,hp=-.10).K(tq+.75,'rest','flat',**SCH,Rp=2.75,Re=.35,Ro=.06,Rf=.6,hp=-.34).go(lambda t,q:dict(hz=-.07*math.exp(-abs(t-tq-.03)*10)));area((-6,-6,6),900,'#a8dcff',3,(0,-2,2.5));light('POINT',(.9,-.9,1.9),30,'#ffb060',.3);l=light('POINT',(0,-3.2,2.2),0,'#c8f0ff',.4)
+    S=porch('night',fz=1,moon=1,nb=1,keep=lambda x,y:x<1.0 or y>-2.2);c=camera(25,0);tq=.30;SC=Scarf(120,1.25,.13,14,f=4,st=2.4);SN=Snow(1700,((-6,6),(-8,3),(0,7)),4,1.1);sp=[Splash(230,31+i,(.07,.30),'#ffffff') for i in range(2)];sn=Splash(120,37,(.05,.16),'#bfe8ff');A=Act(S.p,x=.0,y=-2.4,yaw=.30).K(-1,'rest','dead4',**SCH,Rp=2.55,Re=.30,Ro=.50,Rf=.6,hp=-.10).K(tq+.75,'rest','flat',**SCH,Rp=2.55,Re=.30,Ro=.50,Rf=.6,hp=-.10,hy=.15).go(lambda t,q:dict(hz=-.07*math.exp(-abs(t-tq-.03)*10)));area((6,-7,4.5),620,'#b8e0ff',3,(0,-2,1.8));light('POINT',(.9,-.9,1.9),30,'#ffb060',.3);l=light('POINT',(0,-3.2,2.2),0,'#c8f0ff',.4)
     def ex(t,u):
         e=t-tq;S.t(t);bpy.context.view_layer.update();h=S.p.hands[1].g.matrix_world@V((0,-.02,-.10));z=h.z+.02;k=(1-seg(t,0,tq))**1.2;S.M((h.x,h.y,h.z-.02),t,jig=math.exp(-max(0,e)*3)*(e>0),steam=e>.3);wz=z+.17+2.50+7.5*k+.10*spr(e,5,6)*(e>0);S.W((0,-17.0,0),pi,t,lean=.42,jaw=.2,ba=.8,look=(0,-1),R_=((h.x+.10,h.y-.45*k-.05,wz),(.0,.10,-1),(0,-1,-.1),1.0),L=((-7,-11,7),(0,.4,-.8),(.6,.2,-.6),.4));trail(SC,S,A)
         SN(t,vel=(0,0,-.5),push=((0,-2.4,1.4),1+9*max(0,e),.8*math.exp(-max(0,e)*1.2)) if e>0 else None);sp[0](e,(0,-2.4,.05),7.5,4.6,10,1.0);sp[1](e-.05,(0,-2.4,.05),10,2.6,9,1.6);sn(e,(0,-2.4,2.3),4,3,7,.3);S.p.blow(t,(.0,.0,-.10*math.exp(-abs(e)*5)),2);l.data.energy=500*math.exp(-max(0,e)*7)*(e>0)
         FX['pts']={'hit':(h.x,h.y,h.z+.25),'gr':(0,-2.4,.05)};FX['th']=tq
-    return show(c,[A],lambda t,u:(L3((-4.6,-6.4,.85),(-2.5,-5.3,1.35),ss((t-tq-.1)/1.3))+hh(t)+shake(t,tq,.14,3.5),L3((.1,-2.2,2.3),(.10,-2.3,2.05),ss((t-tq-.1)/1.3)),-.03),ex)
+    return show(c,[A],lambda t,u:(L3((4.6,-6.6,.85),(2.3,-5.6,1.45),ss((t-tq-.1)/1.3))+hh(t)+shake(t,tq,.14,3.5),L3((.1,-2.2,2.3),(.12,-2.3,1.98),ss((t-tq-.1)/1.3)),.03),ex)
 @shot(24)
 def _():
-    S=porch('night',fz=1,moon=0,nb=0,au=.9);c=camera(30,2.2);speak(S.p,'M');TH=w('still')+.12;SC=Scarf(120,1.25,.13,14,f=4,st=2.4);SN=Snow(2300,((-4,4),(-9,0),(0,6)),9,1.0);l=light('POINT',(0,-3.4,1.4),0,'#c8ecff',.4);l2=light('POINT',(0,-1.2,1.0),0,'#9ae4ff',.4);milk(-5.2,2.3,-1.4,18,'#b8dcff',look=(0,-2.4,1.2));light('POINT',(1.0,-1.4,1.8),18,'#ffb060',.2);sp=Splash(170,4,(.02,.06),'#ffffff')
-    HU=dict(Rp=2.75,Re=.35,Ro=.10,Rf=.6)
+    S=porch('night',fz=1,moon=0,nb=0,au=.9);c=camera(30,2.2);speak(S.p,'M');TH=w('still')+.12;SC=Scarf(120,1.25,.13,14,f=4,st=2.4);SN=Snow(2300,((-4,4),(-9,0),(0,6)),9,1.0);l=light('POINT',(0,-3.4,1.4),0,'#c8ecff',.4);l2=light('POINT',(0,-1.2,1.0),0,'#9ae4ff',.4);milk(-5.2,2.3,-1.4,34,'#c8dcff',look=(0,-2.4,1.2));light('POINT',(1.0,-1.4,1.8),18,'#ffb060',.2);sp=Splash(170,4,(.02,.06),'#ffffff')
+    HU=dict(Rp=2.55,Re=.30,Ro=.50,Rf=.6)
     A=Act(S.p,x=0,y=-2.4,yaw=0).K(-1,'rest','dead4',**SCH,**HU,hp=-.05,eyes='shut',talk=1).K(.62,eyes='tired',hp=-.02,talk=1,**SCH,**HU).K(TH-.02,'rest','angry',**{**SCH,'Lp':.75,'Lo':.45},**HU,hp=-.05,lean=-.03,Ls=.10).go(lambda t,q:dict(z=.10*ss((t-TH)/.8)))
     def ex(t,u):
         e=t-TH;on=e>=0;p=S.p;a=ss((t-TH+1.0)/.9)*.30;p.pw=1 if on else a;S.t(t);h=p.hands[1].g.matrix_world@V((0,-.02,-.10));S.M((h.x,h.y,h.z-.02),t);S.W((0,-17,0),pi,t,lean=.42,look=(0,-1),R_=((h.x+.1,h.y-.05-1.5*ss(e/1.0),h.z+2.72+.03*math.sin(t*31)*(not on)+3.0*ss(e/.7)),(0,.10,-1),(0,-1,-.1),1.0-.6*ss(e/.4)),L=((-7,-11,7),(0,.4,-.8),(.6,.2,-.6),.4));trail(SC,S,A)
-        p.blow(t,(.02*math.sin(t*7),.02,(.10+.03*math.sin(t*11))*(1 if on else .15*a)),3 if on else 1);l.data.energy=(70+190*math.exp(-e*7)) if on else 10*a;l2.data.energy=(170+420*math.exp(-e*4)) if on else 0;SN(t,d=(0,0,-.5*min(t,TH)+(2.6*max(0,e)**1.2)),vel=(0,0,2.0) if on else (0,0,-.5),push=((0,-2.4,1.1),.6+4.2*(1-math.exp(-max(0,e)*3)),.75) if on else None);sp(e,(0,-2.4,.1),3.0,5.0,3.0,.5)
+        p.blow(t,(.02*math.sin(t*7),.02,(.10+.03*math.sin(t*11))*(1 if on else .15*a)),3 if on else 1);l.data.energy=(44+190*math.exp(-e*7)) if on else 10*a;l2.data.energy=(110+420*math.exp(-e*4)) if on else 0;SN(t,d=(0,0,-.5*min(t,TH)+(2.6*max(0,e)**1.2)),vel=(0,0,2.0) if on else (0,0,-.5),push=((0,-2.4,1.1),.6+4.2*(1-math.exp(-max(0,e)*3)),.75) if on else None);sp(e,(0,-2.4,.1),3.0,5.0,3.0,.5)
         FX['aura']=[(p,1.0 if on else a*.5)];FX['pts']={'hit':(0,-2.4,.9)};FX['th']=TH
     def cm(t,u):
         if t<TH:q=t/TH;return(V((-.05,-5.15+.35*q,1.20))+hh(t,.5),(0,-2.4,1.36),0,2.6-.35*q)
-        e=t-TH;k=back(e/.55,.8);return(V((-.45*k,-4.8-1.9*k-.12*e,1.20-.62*k))+shake(t,TH,.12,3)+hh(t),(0,-2.4,1.36+.20*k),.03*k,2.3+2.0*k)
+        e=t-TH;k=back(e/.55,.8);return(V((-.45*k,-4.8-1.9*k+.55*ss((e-.5)/1.4),1.20-.62*k))+shake(t,TH,.12,3)+hh(t),(0,-2.4,1.36+.20*k),.03*k,2.3+2.0*k)
     return show(c,[A],cm,ex)
 def armtop(W,u,off=.0,i=1):
     """a place on top of his arm: u = 0 shoulder .. 1 wrist"""
     P_=getattr(W,'AP%d'%i);x=min(38.99,max(0,u*39));j=int(x);p=V(P_[j])*(1-(x-j))+V(P_[j+1])*(x-j);T_=(V(P_[min(39,j+2)])-V(P_[max(0,j-2)])).normalized();up=V((0,0,1));up=(up-T_*up.dot(T_)).normalized();return p+up*(float(np.interp(u,[0,.25,.52,.8,1],[2.1,1.55,1.30,1.02,.86]))+off),T_,up
 RUNP=dict(Rp=-.7,Re=.5,Ro=.4,Rf=1,Lp=-.9,Le=.3,Lo=.35,Lf=.9)
 def dashset(lean=.16):
-    S=porch('night',fz=1,moon=0,nb=0,au=1.1,mug=0,open_=1,lamps=0);S.SC=Scarf(300,1.15,.13,34,f=4,st=2.4);S.arm=lambda t:dict(lean=lean+.03*math.sin(t*5),jaw=.5,look=(.35,-.7),lid=0,ba=-.2,bh=.4,L=((-7.5,-12,9),(-.3,.4,.6),(.6,.5,0),.3));return S
+    S=porch('night',fz=1,moon=0,nb=0,au=1.1,mug=0,open_=1,lamps=0,keep=lambda x,y:x<0);S.SC=Scarf(300,1.15,.13,34,f=4,st=2.4);S.arm=lambda t:dict(lean=lean+.03*math.sin(t*5),jaw=.5,look=(.35,-.7),lid=0,ba=-.2,bh=.4,L=((-7.5,-12,9),(-.3,.4,.6),(.6,.5,0),.3));return S
 @shot(25)
 def _():
-    S=dashset();c=camera(24,0);SN=Snow(1700,((-12,6),(-18,0),(0,16)),4,1.6);area((-14,-2,14),5200,'#a8dcff',5,(0,-10,8));l=light('POINT',(0,0,0),120,'#c8ecff',.4);tj=.22;PA=[];sp=Splash(150,8,(.06,.22),'#ffffff')
+    S=dashset();c=camera(24,0);SN=Snow(1700,((-12,6),(-18,0),(0,16)),4,1.6);area((14,-1,14),4200,'#a8dcff',5,(0,-10,8));l=light('POINT',(0,0,0),120,'#c8ecff',.4);tj=.22;PA=[];sp=Splash(150,8,(.06,.22),'#ffffff')
     def R(t):return((.6+2.2*ss(t/1.4),-4.4-1.0*ss(t/1.4),4.6+3.4*ss(t/1.4)),(.1,.45,-.88),(0,-.88,-.45),.7)
     def at(t):
         S.W((0,-17,0),pi,t,R_=R(t),**S.arm(t))
@@ -233,16 +233,16 @@ def _():
         q=seg(t,tj,tj+.32);a,T_,up=armtop(S.W,.96-.62*max(0,seg(t,tj+.22,1.45)));return (a if q>=1 else L3(g,a,q)+V((0,0,3.2*4*q*(1-q)*.5))),q,1
     A=Act(S.p,yaw=pi).K(-1,'rest','angry',**RUNP,lean=.25,Ll=.9,Lk=1.5,Rl=.4,Rk=1.4,hz=-.16).K(tj,'rest','angry',**RUNP,lean=.45,Ll=0,Rl=0,Lk=.4,Rk=.4).go(lambda t,z:(lambda P,q,on:dict(x=P.x,y=P.y,z=P.z,yaw=pi-.15,run=1.15*(q>=1),ph=t*4.2))(*at(t)))
     def ex(t,u):
-        S.t(t);S.p.pw=1;p=S.p;P0=[tuple(at(max(0,t-.05-.045*i))[0]+V((0,0,.55+.35*math.sin(i*.8-t*14)))) for i in range(int(t/.045)+1)][::-1];at(t);q=[(.05,.9,.5),(.05,-.3,.4),(.2,-1.5,.4)]+P0;S.SC(sampled(q,300),(.25,.1,1),w=np.interp(np.linspace(0,1,300),[0,.86,.97,1],[1.15,1.15,.5,.25]));l.location=p.root.location+V((-1.6,1.0,1.8));p.blow(t,(0,.16,-.03),3);sp(t-tj,(0,-2.4,0),4,4,9,.5);SN(t,vel=(0,2,-.6));FX['aura']=[(p,1.0)];FX['pts']={'m':tuple(p.root.location+V((0,0,.7)))};FX['speed']=1
+        S.t(t);S.p.pw=1;p=S.p;P0=[tuple(at(max(0,t-.05-.045*i))[0]+V((0,0,.55+.35*math.sin(i*.8-t*14)))) for i in range(int(t/.045)+1)][::-1];at(t);q=[(.05,.9,.5),(.05,-.3,.4),(.2,-1.5,.4)]+P0;S.SC(sampled(q,300),(.25,.1,1),w=np.interp(np.linspace(0,1,300),[0,.86,.97,1],[1.15,1.15,.5,.25]));l.location=p.root.location+V((1.6,1.0,1.8));p.blow(t,(0,.16,-.03),3);sp(t-tj,(0,-2.4,0),4,4,9,.5);SN(t,vel=(0,2,-.6));FX['aura']=[(p,1.0)];FX['pts']={'m':tuple(p.root.location+V((0,0,.7)))};FX['speed']=1
     def cm(t,u):
         P=V((0,0,0))
         for k in(-.10,-.05,0,.05,.10):P=P+at(max(0,t+k))[0]/5
-        at(t);k=ss(t/1.2);return(P+L3((-6.8,1.2,1.0),(-7.6,3.6,1.2),k)+hh(t,2)+shake(t,tj,.08,5),P+L3((.4,-1.0,1.6),(1.0,-3.4,2.6),k),.06)
+        at(t);k=ss(t/1.2);return(P+L3((7.2,1.0,1.6),(8.8,3.6,2.4),k)+hh(t,2)+shake(t,tj,.08,5),P+L3((-.2,-1.0,1.6),(-1.2,-3.2,2.7),k),-.06)
     return show(c,[A],cm,ex)
 @shot(26)
 def _():
     S=dashset(.12);c=camera(23,0);SN=Snow(1500,((-9,9),(-15,0),(2,16)),4,1.4);l=light('POINT',(0,0,0),130,'#c8ecff',.4);area((9,2,14),2600,'#a8dcff',4,(3,-7,9))
-    RR=((4.2,-4.8,6.2),(.05,.55,-.8),(0,-.8,-.55),.7);uu=lambda t:.78-.32*t/1.3
+    RR=((4.2,-4.8,6.2),(.05,.55,-.8),(0,-.8,-.55),.7);uu=lambda t:.71-.24*t/1.15
     def at(t):S.W((0,-17,0),pi,t*.6,R_=RR,**S.arm(t));return armtop(S.W,uu(t))
     A=Act(S.p,yaw=pi).K(-1,'rest','angry',**RUNP,lean=.42).go(lambda t,z:(lambda P,T_,up:dict(x=P.x,y=P.y,z=P.z,yaw=yaw_(P,P-T_),run=1.2,ph=t*4.4))(*at(t)))
     def ex(t,u):
@@ -274,12 +274,12 @@ def _():
     return show(c,[A],cm,ex)
 @shot(29)
 def _():
-    S=yard('night',au=1.3,moon=0,house=0,lamps=0);c=camera(24,0);W=Winter();Z=Worn(W);p=milo8();th=.62;SC=Scarf(90,1.30,.28,9,f=6,st=2.8);SN=Snow(2600,((-10,10),(-18,2),(4,20)),4,1.6);sp=[Splash(240,40+i,(.10,.42),'#ffffff') for i in range(2)];area((-9,0,17),3000,'#a8dcff',5,(0,-12,12));area((9,-2,9),1500,'#ffb878',4,(0,-12,12));l=light('POINT',(0,-7,13),0,'#e0f8ff',1);Z.t[1].hide(1)
-    A=Act(p,yaw=pi).K(-1,'rest','strain',Lp=1.45,Rp=1.45,Lo=-.10,Ro=-.10,Le=.5,Re=.5,Lf=1,Rf=1,lean=-.25,Ll=.7,Lk=1.1,Rl=.3,Rk=.8).K(th-.02,'rest','yell',Lp=1.0,Rp=1.0,Le=1.5,Re=1.5,Lf=1,Rf=1,lean=-.55,Ll=.9,Rl=.6,Lk=.4,Rk=.5).K(th+.7,'rest','flat',Lp=1.0,Rp=1.0,Le=.9,Re=.9,Lf=1,Rf=1,lean=-.05).go(lambda t,q:dict(x=-.35,y=-7.2+2.2*seg(t,0,th)+1.5*ss((t-th)/.18)-.4*ss((t-th-.2)/.7),z=11.3+1.0*math.sin(min(1,t/th)*1.6)-1.1*ss((t-th)/1.1)))
+    S=yard('night',au=1.3,moon=0,house=0,lamps=0);c=camera(24,0);W=Winter();Z=Worn(W);p=milo8();th=.62;SC=Scarf(90,1.30,.28,9,f=6,st=2.8);SN=Snow(2600,((-10,10),(-18,2),(4,20)),4,1.6);sp=[Splash(70,40+i,(.08,.34),'#ffffff') for i in range(2)];area((-9,0,17),3000,'#a8dcff',5,(0,-12,12));area((9,-2,9),1500,'#ffb878',4,(0,-12,12));l=light('POINT',(0,-7,13),0,'#e0f8ff',1);Z.t[1].hide(1)
+    A=Act(p,yaw=pi).K(-1,'rest','strain',Lp=1.10,Rp=1.10,Lo=-.10,Ro=-.10,Le=.5,Re=.5,Lf=1,Rf=1,lean=-.25,Ll=.7,Lk=1.1,Rl=.3,Rk=.8).K(th-.02,'rest','yell',Lp=1.0,Rp=1.0,Le=1.5,Re=1.5,Lf=1,Rf=1,lean=-.55,Ll=.9,Rl=.6,Lk=.4,Rk=.5).K(th+.7,'rest','flat',Lp=1.0,Rp=1.0,Le=.9,Re=.9,Lf=1,Rf=1,lean=-.05).go(lambda t,q:dict(x=-.35,y=-7.2+2.2*seg(t,0,th)+1.5*ss((t-th)/.18)-.4*ss((t-th-.2)/.7),z=11.3+1.0*math.sin(min(1,t/th)*1.6)-1.1*ss((t-th)/1.1)))
     def ex(t,u):
         e=t-th;S.t(t,.9+1.0*ss(e/.7));k=ss(e/.09);W((0,-17.2+.55*k*math.exp(-max(0,e)*3),0),pi,t,lean=.05+.10*k*math.exp(-max(0,e)*2.5),jaw=.35+.5*k*math.exp(-max(0,e)*3),hx=-.05,look=(0,-.6),lid=0,ba=-.6,bh=.8+.4*k,wind=(0,-.2*k*math.exp(-max(0,e)*3),0),L=((-6.6,-10,10.6),(-.4,.5,.7),(.5,.7,0),.05),R_=((6.6,-10,10.6),(.4,.5,.7),(-.5,.7,0),.05));W.mood(0,.5);Z.g.scale=(1.20-.20*k+.05*spr(e,4,6),)*2+(1+.12*k*math.exp(-max(0,e)*5),);Z(t,sq=1+.35*math.exp(-max(0,e)*7)*(e>0));Z.t[1].hide(1);bpy.context.view_layer.update()
         a=Z.kn.matrix_world@V((0,-.6,0));h=(p.hands[0].g.matrix_world@V((0,0,-.06))+p.hands[1].g.matrix_world@V((0,0,-.06)))/2;sg_=(1.1*(1-seg(t,0,th))+.0)+1.6*ss((e-.25)/.7);u_=np.linspace(0,1,90)[:,None];P_=np.array(a)[None]*(1-u_)+np.array(h)[None]*u_;P_[:,2]-=(sg_*4*u_*(1-u_))[:,0];P_[:,0]+=(.10*np.sin(u_*12+t*30)*np.sin(pi*u_))[:,0];P_=np.concatenate([P_[:80],P_[80:]]);SC(P_,(1,0,.0),w=np.interp(np.linspace(0,1,90),[0,.60,.93,1],[1.2,1.0,.26,.22]))
-        p.pw=1;p.blow(t,(0,-.10*k,.05),2.5);SN(t,vel=(0,3*k*math.exp(-max(0,e)*2),-.6),push=((0,-9.5,11.5),1+15*max(0,e),.8*math.exp(-max(0,e))) if e>0 else None);[s_(e-.02*i,(0,-9.5-3*i,11.0),9-2*i,5,9,3.6,(0,3,0)) for i,s_ in enumerate(sp)];l.data.energy=9000*math.exp(-max(0,e)*6)*(e>0);FX['aura']=[(p,1.0)];FX['pts']={'hit':tuple(a)};FX['th']=th
+        p.pw=1;p.blow(t,(0,-.10*k,.05),2.5);SN(t,vel=(0,3*k*math.exp(-max(0,e)*2),-.6),push=((0,-9.5,11.5),1+15*max(0,e),.8*math.exp(-max(0,e))) if e>0 else None);[s_(e-.02*i,(0,-11-3*i,11.0),15-2*i,4,10,4.2,(0,0,0)) for i,s_ in enumerate(sp)];l.data.energy=9000*math.exp(-max(0,e)*6)*(e>0);FX['aura']=[(p,1.0)];FX['pts']={'hit':tuple(a)};FX['th']=th
     return show(c,[A],lambda t,u:(L3((-4.6,-1.4,11.0),(-3.6,2.2,11.4),back(seg(t,th,th+.5),.8))+L3((0,0,0),(.6,0,0),u)+hh(t,2)+shake(t,th,.22,3),L3((-.2,-8,12.6),(0,-10,12.9),ss((t-th)/.5)),-.05+.05*u),ex)
 def soft(house=0,au=1.5,**k):
     S=yard('night',au=au,moon=0,house=house,lamps=house,**k);S.W=Winter();S.Z=Worn(S.W);S.SN=Snow(1100,((-7,7),(-14,3),(4,20)),4,1.5);area((-8,0,15),1900,'#c0e0ff',4,(0,-10,13));area((7,1,9),1100,'#ffb878',3,(0,-10,12));return S
@@ -313,7 +313,7 @@ def _():
     return show(c,[A],lambda t,u:(V((-1.5+.5*u,-16.3+.7*u,1.7))+hh(t),(.75,-6,3.0),0),ex)
 @shot(35)
 def _():
-    S=meadow(house=0);c=camera(26,0);W=Winter();Z=Worn(W);p=milo8();g=granny();G=Grass(46000,-13,13,-22,1.2,h=(.12,.34),c=('#4a8a2a','#b8d84a'),hf=lambda x,y:townhf(x,y)+.0,near=1.4,wind=.8,r=.006);r=random.Random(4);FP=[]
+    S=meadow(house=0);grade(hd=230,hs=40,hmax=.40,haze=(.90,.95,1.0),bloom=.08,ev=.16,sat=1.14);c=camera(25,0);W=Winter();Z=Worn(W);BN=Scarf(90,1.45,.32,17,f=7,st=2.6);p=milo8();g=granny();G=Grass(46000,-13,13,-22,1.2,h=(.12,.34),c=('#4a8a2a','#b8d84a'),hf=lambda x,y:townhf(x,y)+.0,near=1.4,wind=.8,r=.006);r=random.Random(4);FP=[]
     fx=lambda i:2.6+1.6*math.sin(i*.35)+(1.5 if i%2 else -1.5)
     for i in range(7):
         y=-6-4.6*i;x=fx(i)
@@ -321,12 +321,12 @@ def _():
     flowers(FP,2,1.5);flowers([(x:=r.uniform(-9,9),y:=r.uniform(-18,-2),float(townhf(x,y))) for _ in range(120)],3,1.1)
     A=Act(p,x=-1.25,y=-1.5,yaw=.22).K(-1,'rest','flat',Rp=.1).K(.5,'wave','flat').go(lambda t,q:dict(yaw=.12+0*t,Ro=q['Ro']+.25*math.sin(t*12)*ss((t-.5)/.3)));B=Act(g,x=-2.25,y=-1.4,yaw=.2).K(-1,'hold','smile').go()
     def ex(t,u):
-        y=-25-5.0*t;st=t*1.35;W((3.4+.6*math.sin(st*pi),y,float(townhf(3,y))-1.0+.5*abs(math.sin(st*pi))),.10*math.sin(st*pi),t,lean=.05,hr=.05*math.sin(st*pi),L=((-3.6+3.4,y-4*math.sin(st*pi),float(townhf(3,y))+3.2),(0,-.2,-1),(1,0,0),.3),R_=((3.4+7,y+4*math.sin(st*pi),float(townhf(3,y))+3.2),(0,-.2,-1),(-1,0,0),.3),wind=(.25,.0,0));Z(t,wind=(1.35+.1*math.sin(t*3),.25));G(t);p.blow(t,(.05,0,.01),1.5)
-    return show(c,[A,B],lambda t,u:(V((-1.9+.3*u,3.4-.4*u,2.1+.3*u))+hh(t),L3((1.2,-30,8.2),(1.6,-34,7.6),ss(u)),0),ex)
+        d=4.6*t;yw=.95;x,y=-3.0+.81*d,-27-.58*d;st=t*1.35;z0=float(townhf(x,y))-1.2+.55*abs(math.sin(st*pi));wv=ss((t-.75)/.35);sd=V((math.cos(yw),math.sin(yw),0));fw=V((math.sin(yw),-math.cos(yw),0));bp=V((x,y,z0));hd_=bp+sd*(6.4+.9*math.sin(t*11)*wv)+V((0,.6,17.2));lo=bp+sd*6.6+fw*3.2*math.sin(st*pi)+V((0,0,4.4));W((x,y,z0),yw+.05*math.sin(st*pi),t,lean=.06,hy=.25+1.15*wv,hr=.05*math.sin(st*pi),look=(.6*wv,0),lid=.2,ba=-.6,bh=.4,L=(bp-sd*6.6-fw*3.2*math.sin(st*pi)+V((0,0,4.4)),(0,0,-1),tuple(sd),.3),R_=(L3(lo,hd_,wv),tuple(L3((0,0,-1),(0,-.1,1),wv)+V((.05,0,0))),tuple(L3(-sd,(-.1,1,0),wv)),.3-.25*wv),wind=(.15,.1,0));W.mood(0,1.45);u_=np.linspace(0,1,90);M_=np.array(W.b.matrix_world);bn=np.stack([1.2+3.2*np.sin(np.minimum(1,u_*3.2)*pi/2)+.5*np.sin(u_*7-t*5)*u_,-5.2+5.2*np.minimum(1,u_*3.2)**1.3+13*np.clip(u_-.30,0,1),12.3-.2*u_-.9*np.sin(u_*8-t*6.5)*u_],1);BN(bn@M_[:3,:3].T+M_[:3,3],np.array((0,0,1.0))+np.stack([.35*np.sin(u_*6-t*5),0*u_,0*u_],1));Z(t,wind=(1.15+.1*math.sin(t*3),.55));G(t);p.blow(t,(.05,0,.01),1.5)
+    return show(c,[A,B],lambda t,u:(V((-1.9+.3*u,3.4-.4*u,2.1+.3*u))+hh(t),L3((-4.6,-30,8.4),(-1.6,-34,8.0),ss(u)),0),ex)
 @shot(36)
 def _():
-    S=meadow(house=0);dup(cottage(5,0,0),(-2.2,7.5,0),.12);dup(cottage(2,0,0),(7.8,9,.1),-.3);[dup(blossom(i),(x,y,0),i,1.5) for i,(x,y) in enumerate(((3.4,6.5),(-6.5,8),(12,12)))];c=camera(28,2.4);p=rex8();m=milo8();G=Grass(60000,-7,7,-3.6,9,h=(.10,.28),c=('#4a8a2a','#b8d84a'),near=1.3,wind=.7,r=.005,skip=lambda x,y:(x*x+(y-.1)**2)<.95);pd=meshobj([(math.cos(a)*(1.05+.12*math.sin(a*3)),math.sin(a)*(.85+.1*math.cos(a*4))+.05,.03) for a in np.linspace(0,2*pi,60)[:-1]],[tuple(range(59))],pbr('pud','#6a9ac8',.02,Coat_Weight=1,Specular_IOR_Level=1),None);r=random.Random(4);flowers([(x:=r.uniform(-4,4),y:=r.uniform(-2.6,6),0) for _ in range(150) if 1],3,1.1);flowers([(r.uniform(-1.6,1.6),-3.0+r.uniform(-.25,.25),0) for _ in range(16)],6,1.6);dr=Splash(40,3,(.02,.05));tf=1.22
-    sg=sign8('BACK ON\nTHURSDAY',None,1.25,.62,1,.19);sg.location=(1.00,-.75,.62);sg.rotation_euler=(-.08,.07,-.18);cyl(.035,.035,.7,(1.00,-.70,0),woodmat(),None,seg=10)
+    S=meadow(house=0);dup(cottage(5,0,0),(-2.2,7.5,0),.12);dup(cottage(2,0,0),(7.8,9,.1),-.3);[dup(blossom(i),(x,y,0),i,1.5) for i,(x,y) in enumerate(((3.4,6.5),(-6.5,8),(12,12)))];c=camera(24.5,2.4);p=rex8();m=milo8();G=Grass(60000,-7,7,-3.6,9,h=(.10,.28),c=('#4a8a2a','#b8d84a'),near=1.3,wind=.7,r=.005,skip=lambda x,y:(x*x+(y-.1)**2)<.95);pd=meshobj([(math.cos(a)*(1.05+.12*math.sin(a*3)),math.sin(a)*(.85+.1*math.cos(a*4))+.05,.03) for a in np.linspace(0,2*pi,60)[:-1]],[tuple(range(59))],pbr('pud','#6a9ac8',.02,Coat_Weight=1,Specular_IOR_Level=1),None);r=random.Random(4);flowers([(x:=r.uniform(-4,4),y:=r.uniform(-2.6,6),0) for _ in range(150) if 1],3,1.1);flowers([(r.uniform(-1.6,1.6),-3.0+r.uniform(-.25,.25),0) for _ in range(16)],6,1.6);dr=Splash(40,3,(.02,.05));tf=1.22
+    sg=sign8('BACK ON\nTHURSDAY',None,1.25,.62,1,.19);sg.location=(.90,-.75,.62);sg.rotation_euler=(-.08,.07,-.18);cyl(.035,.035,.7,(.90,-.70,0),woodmat(),None,seg=10)
     A=rexpose(Act(p,x=-.05,yaw=.15),0).K(.55,eyes='shut').K(.72,eyes='dot',mo=.2,gx=-.6).K(1.02,gx=.8).go(lambda t,q:dict(pitch=-1.45*seg(t,tf,tf+.42)**2+.05*spr(t-tf-.42,4,7),z=.02));B=Act(m,x=-1.05,y=.35,yaw=.12).K(-1,'rest','flat',talk=1,hy=.45).K(.45,hy=.0,talk=1).K(tf+.30,hy=.65,hp=.10).go();speak(m,'M')
     def ex(t,u):G(t);m.blow(t,(.03,0,.01),1.3);dr((t*1.6)%.7,(0,0,1.2),.6,.4,8,.3)
     return show(c,[A,B],lambda t,u:(V((-.7+.2*u,-4.9+.2*u,.78))+hh(t,.7),(-.10,0,1.05),0,4.7),ex)
