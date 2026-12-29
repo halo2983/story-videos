@@ -112,7 +112,7 @@ def arc(l,p0,p1,e,bow,w,col=(255,240,200)):
 def fx(im,n):
     """everything that is light and not an object"""
     t=n/24;s=next(i for i in range(len(F)-1) if t<F[i+1]-1e-6);tl=t-F[s];pj=f'{D}/{n:05d}.json';d=json.load(open(pj)) if os.path.exists(pj) else {};P_={k:np.array((v[0]*hw,v[1]*hh)) for k,v in d.get('pts',{}).items()};Z_={k:v[2] for k,v in d.get('pts',{}).items()};l=np.zeros((hh,hw,3),np.uint8);r=np.random.default_rng(n);k=K*.5
-    if os.path.exists(pj[:-5]+'.png') and d.get('au',0)>.02:im=aura(im,cv2.imread(pj[:-5]+'.png',0),min(1,d['au']),n,t)
+    if os.path.exists(pj[:-5]+'.png') and d.get('au',0)>.02:im=aura(im,cv2.imread(pj[:-5]+'.png',0),min(1,d['au'])*(.55 if s==20 else 1),n,t)
     th=d.get('th');e=tl-th if th is not None else -1;col=lambda c,a:tuple(int(max(0,x*a)) for x in c)
     def rays(c,m,q0,L0,c_=(170,140,90),sd=n):                  # speed lines that run out from a point
         g=np.random.default_rng(sd)
