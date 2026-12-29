@@ -9,13 +9,13 @@ def groups():
     G=[];cur=[]
     for x in (json.load(open('caps.json'))['words'] if os.path.exists('caps.json') else T['words']):
         s=x[5] if len(x)>5 else next(i for i in range(len(F)-1) if x[1]<F[i+1]-.001)
-        if cur and (cur[0]['s']!=s or len(cur)>=3 or cur[-1]['end'] or len(' '.join(c['t'] for c in cur)+x[0])>17 or cur[0]['who']!=x[4]):G.append(cur);cur=[]
-        cur.append(dict(t=x[0].upper().strip('.'),a=x[1],b=x[2],key=x[3],who=x[4],s=s,end=x[0][-1] in '.,?!'))
+        if cur and (cur[0]['s']!=s or len(cur)>=3 or cur[-1]['end'] or len(' '.join(c['t'] for c in cur)+x[0])>17 or cur[0]['who']!=('it' if s==33 else x[4])):G.append(cur);cur=[]
+        cur.append(dict(t=x[0].upper().strip('.'),a=x[1],b=x[2],key=x[3],who='it' if x[5]==33 else x[4],s=s,end=x[0][-1] in '.,?!'))
     G.append(cur);return [dict(s=g[0]['s'],who=g[0]['who'],w=[(c['t'],c['a'],c['b'],c['key']) for c in g]) for g in G]
 GR=groups();C={}
 FS='/home/claude/kit/Cinzel.ttf'
 def fserif(z):f=ImageFont.truetype(FS,int(z));f.set_variation_by_axes([900]);return f
-METAL={'gold':((255,250,214),(255,205,92),(176,96,22),(255,226,140)),'ice':((255,255,255),(170,226,255),(52,120,214),(214,246,255)),'ember':((255,240,200),(255,140,52),(170,34,10),(255,190,110)),'rose':((255,250,250),(255,176,190),(190,40,80),(255,214,222)),'steel':((255,255,255),(214,222,238),(120,132,164),(240,246,255))}
+METAL={'blood':((255,238,232),(255,92,78),(140,8,18),(255,160,146)),'ash':((255,255,255),(206,212,222),(92,100,118),(232,238,246)),'gold':((255,250,214),(255,205,92),(176,96,22),(255,226,140)),'ice':((255,255,255),(170,226,255),(52,120,214),(214,246,255)),'ember':((255,240,200),(255,140,52),(170,34,10),(255,190,110)),'rose':((255,250,250),(255,176,190),(190,40,80),(255,214,222)),'steel':((255,255,255),(214,222,238),(120,132,164),(240,246,255))}
 def metal(mask,kind,y0,y1):
     """a brushed metal fill: light top, dark waist, bright foot"""
     a,b,c,d=[np.array(x,np.float32) for x in METAL[kind]];h,w=mask.shape;u=np.clip((np.arange(h)-y0)/max(1,y1-y0),0,1)[:,None]
@@ -38,28 +38,29 @@ def draw(lines,kinds,zs,h):
     g=cv2.GaussianBlur(M,(0,0),2.2*K).astype(np.float32)/255;ex=(np.roll(g,-2,0)-np.roll(g,2,0))+(np.roll(g,-2,1)-np.roll(g,2,1))*.6
     for a,k_,y0,y1 in lay:q=(a.astype(np.float32)/255)[...,None];f_=np.clip(metal(a,k_,y0,y1)+(ex*150)[...,None],0,255);col=col*(1-q)+f_*q
     return cv2.cvtColor(np.dstack([col*1.0,al*255]).clip(0,255).astype(np.uint8),cv2.COLOR_RGBA2BGRA)
-METAL['abyss']=((236,255,250),(120,240,214),(12,104,130),(196,255,240));KD={'M':'steel','kid':'ice','deep':'abyss','old':'ember'}
+METAL['abyss']=((236,255,250),(120,240,214),(12,104,130),(196,255,240));KD={'M':'ash','deep':'ember','it':'blood'}
 def card(g):
     q=id(g)
     if q not in C:
-        who=g['who'];ws=g['w'];b=[x for x in ws if x[3]];a=[x for x in ws if not x[3]];base=KD[who];hot='gold' if who=='M' else base
+        who=g['who'];ws=g['w'];b=[x for x in ws if x[3]];a=[x for x in ws if not x[3]];base=KD[who];hot='blood' if who=='M' else base
         if b and a and ws[-1][3]:C[q]=draw([[x[0] for x in a],[x[0] for x in b]],[[base]*len(a),[hot]*len(b)],[74,128],300)
         else:C[q]=draw([[x[0] for x in ws]],[[hot if x[3] else base for x in ws]],[122 if b else 88],300)
     return C[q]
-TITLE=draw([['NOBODY','FISHES'],['AFTER'],['SUNSET']],[['steel','steel'],['steel'],['gold']],[92,64,150],420)
+TITLE=draw([['EVERYTHING'],['STOPS']],[['ash'],['blood']],[104,190],420)
 def over(im,m,y):
     y=int(y);a0=max(0,-y);m=m[a0:];y=max(0,y);m=m[:H-y];al=cv2.cvtColor(m[:,:,3],cv2.COLOR_GRAY2BGR);r=im[y:y+m.shape[0]];im[y:y+m.shape[0]]=cv2.add(cv2.multiply(r,255-al,scale=1/255),cv2.multiply(m[:,:,:3],al,scale=1/255))
 x=np.arange(256)/255;c=np.clip(x*1.02,0,1);c=c+.05*(c-.5)*4*c*(1-c);LU=np.uint8(255*np.stack([np.clip(c*.985+.012*(1-x),0,1),np.clip(c,0,1),np.clip(c*1.02,0,1)],1)).reshape(1,256,3);SA=np.uint8(np.clip(np.arange(256)*1.03,0,255))
 yy,xx=np.mgrid[0:H,0:W];VG=cv2.cvtColor(np.uint8(255*np.clip(1.04-.12*(((xx/W-.5)*1.5)**2+((yy/H-.47)*1.25)**2),0,1)),cv2.COLOR_GRAY2BGR)
 def grade(im):
     im=cv2.resize(im,(W,H),interpolation=cv2.INTER_CUBIC);b=cv2.GaussianBlur(im,(0,0),1.9*K+.01);return cv2.addWeighted(im,1.55,b,-.55,0)
-CY={0:.86,1:.88,2:.88,3:.80,4:.90,5:.90,6:.90,7:.90,8:.88,9:.90,10:.88,11:.90,12:.88,13:.16,14:.88,17:.90,18:.88,22:.90,23:.92,24:.88,25:.92,26:.92,28:.90,29:.90,30:.90}
+CY={0:.88,1:.90,2:.90,3:.90,4:.90,5:.90,6:.90,7:.90,8:.88,9:.92,10:.16,11:.90,13:.88,14:.92,15:.92,17:.86,18:.90,22:.90,24:.91,25:.91,27:.11,28:.84,29:.90,30:.14,32:.20,33:.88}
 def cap(im,t):
     if t<F[1]-.02:over(im,TITLE,int(H*.05))
     g=next((g for g in reversed(GR) if g['w'][0][1]<=t+.01),None)
     if not g or t>g['w'][-1][2]+.40 or t>=F[g['s']+1]:return
     m=card(g);q=min(1,(t-g['w'][0][1])/.09);s=1.14-.14*(1-(1-q)**3)
     if q<1:m=cv2.warpAffine(m,cv2.getRotationMatrix2D((W/2,m.shape[0]/2),0,s),(W,m.shape[0]))
+    if g['who']=='it':r=np.random.default_rng(int(min(t,F[33]+4.62)*12));m=np.roll(m,(int(r.integers(-4,5)*K),int(r.integers(-6,7)*K)),(0,1))
     over(im,m,int(H*CY.get(g['s'],.82))-m.shape[0]//2)
 _w=lambda k,p,e=1,c=0:[x for x in T['words'] if F[k]-.02<=x[1]<F[k+1] and x[0].lower().startswith(p)][c][e]
 hw,hh=W//2,H//2                                              # glow layers are drawn at half size
@@ -116,11 +117,11 @@ def fx(im,n):
     def rays(c,m,q0,L0,c_=(170,140,90),sd=n):                  # speed lines that run out from a point
         g=np.random.default_rng(sd)
         for _ in range(m):a=g.uniform(0,6.283);dv=np.array((np.cos(a),np.sin(a)*1.5));r0=g.uniform(q0,1.1)*hw;p=c+dv*r0;p2=c+dv*(r0+g.uniform(.2,.7)*hw*L0);cv2.line(l,tuple(np.int32(p)),tuple(np.int32(p2)),c_,max(1,int(g.uniform(1,3.2)*k)),cv2.LINE_AA)
-    if s==14 and e>=0:                                         # the aura opens
+    if s==18 and e>=0:                                         # the aura opens
         c=P_['hit']
         for j,dl in enumerate((0,.07,.16,.55,1.05)):
             q=e-dl
-            if 0<q<.7:ring(l,c+np.array((0,150*k)),1500*q*k,(22-4*j)*k*(1-q/.7),col(((255,240,190),(255,150,160),(255,214,96),(255,200,120),(255,190,120))[j],1-q/.7),.24)
+            if 0<q<.7:ring(l,c+np.array((0,190*k)),1500*q*k,(22-4*j)*k*(1-q/.7),col(((255,240,190),(255,150,160),(255,214,96),(255,200,120),(255,190,120))[j],1-q/.7),.24)
         if e<.30:burst(l,c,r,20,240*k,900*k,col((255,240,200),1-e/.30),4)
         a=1 if e<.2 else max(0,1-(e-.2)/.9);w_=(26*np.exp(-e*7)+8)*k*a
         if a>0:cv2.fillConvexPoly(l,np.int32([(c[0]-w_*.3,-5),(c[0]+w_*.3,-5),(c[0]+w_,c[1]+160*k),(c[0]-w_,c[1]+160*k)]),col((255,236,200),a),cv2.LINE_AA)
@@ -128,51 +129,41 @@ def fx(im,n):
             if r.random()<.75:x=r.uniform(-1,1);bolt(l,(c[0]+x*430*k,-10),(c[0]+x*300*k,c[1]+240*k),r,(255,236,200) if r.random()<.6 else (255,190,220),max(1,int(3.2*k)),.16)
         q=np.random.default_rng(3)
         for _ in range(60):x=c[0]+q.normal()*330*k;y=(c[1]+420*k-(q.random()*1100+e*q.uniform(260,760))*k)%(hh*1.0);L_=q.uniform(8,34)*k;cv2.line(l,(int(x),int(y)),(int(x),int(y+L_)),(255,225,150),max(1,int(2.4*k)),cv2.LINE_AA)
-    if s==15 and 'tip' in P_:
-        if .62<tl<.84:c=P_['tip'];arc(l,c+np.array((-260,240))*k,c+np.array((60,-160))*k,tl-.62,.16,26*k,(255,236,196))
-        if 0<=e<.4:burst(l,P_['tip'],r,14,20*k,420*k,col((255,240,205),1-e/.4),6);rays(P_['tip'],int(24*(1-e/.4)),.5,.9)
-        elif e>=.4:rays(P_['tip'],8,.75,.6,(110,90,60))
-    if s==16:
-        q=tl-d.get('tt',9)
-        if 0<=q<.5:c=P_['hole'];cv2.circle(l,tuple(np.int32(c)),int(70*k),col((200,150,90),1-q/.5),-1,cv2.LINE_AA);l[:]=cv2.GaussianBlur(l,(0,0),40*k+1);rays(c,int(20*(1-q/.5)),.55,1)
-        if 0<=e<.9:
-            c=P_['hit']
-            for j,dl in enumerate((0,.10,.22)):
+    if s==0 and .1<tl<1.62:rays(np.array((hw*.5,hh*.5)),int(4+12*tl/1.62),.75,.6,(120,104,80))
+    if s==12:rays(np.array((hw*.5,hh*.52)),12,.72,.7,(110,90,64))
+    if s==14:
+        if e<0 and tl>.12:rays(P_['hit'] if 'hit' in P_ else np.array((hw*.62,hh*.55)),16,.6,.8,(140,120,90))
+        elif 0<=e<.8:
+            c=np.array((hw*.66,hh*.60))
+            for j,dl in enumerate((0,.08,.17)):
                 q=e-dl
-                if .04<q<.7:ring(l,c,1700*q*k,(13-3*j)*k*(1-q/.7),col((235,200,150),1-q/.7),.14)
-        im=mist(im,P_['hit'],e,700*k,1.5,.55)
-    if s==19:rays(np.array((hw*.42,hh*.46)),22,.62,.9,(150,125,85))
+                if .02<q<.6:ring(l,c,1500*q*k,(20-5*j)*k*(1-q/.6),col((255,226,190),1-q/.6),.55)
+            if e<.3:burst(l,c,r,14,60*k,620*k,col((255,240,215),1-e/.3),5)
+    if s==16 and 0<=tl-.44<.5:im=mist(im,np.array((hw*.55,hh*.62)),tl-.44,620*k,.9,.5)
+    if s==19 and 0<=e<.6:
+        c=P_['hit'];burst(l,c,r,18,50*k,640*k,col((255,226,180),1-e/.6),6)
+        for dl in(0,.10):
+            q=e-dl
+            if 0<q<.5:ring(l,c,1500*q*k,16*k*(1-q/.5),col((255,214,160),1-q/.5),.35)
     if s==20:
-        rays(np.array((hw*.55,hh*.48)),int(20*max(0,1-tl/.9)),.6,.8)
-        if 0<=e<.55:
-            c=P_['hit'];burst(l,c,r,16,60*k,520*k,col((255,240,205),1-e/.55),9)
-            for dl in(0,.09):
-                q=e-dl
-                if 0<q<.5:ring(l,c,1700*q*k,18*k*(1-q/.5),col((255,224,160),1-q/.5),.20)
-        im=mist(im,P_['hit'],e,420*k,.8,.4)
-    if s==21:
-        q=tl-d.get('t0',9)
-        if 0<=q<.45:c=P_['m'];burst(l,c,r,18,40*k,620*k,col((255,240,205),1-q/.45),3);ring(l,c,1300*q*k,18*k*(1-q/.45),col((255,214,130),1-q/.45),.9)
-        if 0<=e<.9:
+        if e<0:rays(np.array((hw*.5,hh*.62)),16,.55,.9,(150,125,85))
+        elif e<.7:
             c=P_['hit']
-            if e<.3:burst(l,c,r,24,90*k,1100*k,col((255,244,215),1-e/.3),8)
-            for j,dl in enumerate((0,.08,.18,.30)):
+            for j,dl in enumerate((0,.07,.16)):
                 q=e-dl
-                if 0<q<.6:ring(l,c,2300*q*k,(26-5*j)*k*(1-q/.6),col(((255,240,200),(255,190,160),(255,214,110),(240,200,160))[j],1-q/.6),.15)
-        im=mist(im,P_['hit'],e,900*k,1.6,.6)
-    if s==27:
-        if e<0:rays(np.array((hw*.5,hh*.62)),int(6+20*tl/max(th or 1,.1)),.55,.9)
-        elif e<.4:
-            c=P_['m'];burst(l,c,r,22,60*k,900*k,col((255,240,205),1-e/.4),4);ring(l,c+np.array((0,90*k)),1900*e*k,24*k*(1-e/.4),col((255,220,150),1-e/.4),.22)
-        q=tl-d.get('ts',9)
-        if 0<=q<.75:                                           # ping: a far star
-            c=P_['star'];a=(1 if q<.12 else 1-(q-.12)/.63);z=(210*min(1,q/.10)+60)*k*(.35+.65*a)
-            for ang,m in((0,1),(np.pi/2,1),(np.pi/4,.42),(-np.pi/4,.42)):
-                dv=np.array((np.cos(ang+q*.5),np.sin(ang+q*.5)));nn=np.array((-dv[1],dv[0]))*5*k*a+1e-3;cv2.fillConvexPoly(l,np.int32([c+dv*z*m,c+nn,c-dv*z*m,c-nn]),col((255,250,232),a),cv2.LINE_AA)
-            cv2.circle(l,tuple(np.int32(c)),int(12*k*a)+1,col((255,255,245),a),-1,cv2.LINE_AA)
+                if 0<q<.55:ring(l,c,2100*q*k,(16-4*j)*k*(1-q/.55),col((255,236,190),1-q/.55),.95)
+    if s==21:rays(np.array((hw*.5,hh*.42)),14,.70,.7,(130,108,72))
+    if s==22:
+        if e<0 and tl>1.3:rays(P_['hit'],int(26*(tl-1.3)/.36),.45,.9)
+        if 0<=e<.95:
+            c=P_['hit']
+            if e<.32:burst(l,c,r,26,40*k,1100*k,col((255,244,215),1-e/.32),8)
+            for j,dl in enumerate((0,.07,.16,.28)):
+                q=e-dl
+                if 0<q<.62:ring(l,c,2300*q*k,(26-5*j)*k*(1-q/.62),col(((255,240,200),(255,190,160),(255,214,110),(240,200,160))[j],1-q/.62),.92)
     if l.any():
         mp_=pj[:-5]+'.png'
-        if s in(14,16,20,21,27) and e>.12 and os.path.exists(mp_):   # light passes behind him, not over his face
+        if s in(18,20,22) and e>.12 and os.path.exists(mp_):   # light passes behind him, not over his face
             q=cv2.GaussianBlur(cv2.resize(cv2.imread(mp_,0),(hw,hh)),(0,0),1.2);l=cv2.multiply(l,cv2.cvtColor(255-q,cv2.COLOR_GRAY2BGR),scale=1/255)
         im=add(im,glowup(l))
     return im,s,tl,e,d
@@ -181,10 +172,25 @@ def mist(im,c,e,R_,life,g=.5):
     if not 0<=e<life:return im
     q=e/life;rr=R_*(.35+1.1*q**.5);cy=c[1]-R_*.35*q**.5;m=np.exp(-(((gx-c[0])/rr)**2+((gy-cy)/(rr*.55))**2));o=int(q*hh*.35);nm=NZ[o:o+hh];m=m*np.clip(nm*2.2-.55,0,1)*g*(1-q)**1.2*min(1,q*12)
     M=cv2.resize(m.astype(np.float32),(W,H))[...,None];return (im*(1-M)+np.float32((250,232,214))*M).clip(0,255).astype(np.uint8)
-TH=_w(14,'water',2)+.42
-HIT=dict(cake=_w(4,'cake',2)+.22,off=_w(5,'off',2)+.20,dog=_w(6,'dog',2)+.12,cast=F[15]+.62,taut=F[15]+1.22,tear=F[16]+.85,fall=F[16]+2.05,dig=F[20]+.95,lift=F[21]+.55,slam=F[21]+2.02,throw=F[27]+1.62)
-SH=[(TH,46,.28),(HIT['taut'],26,.14),(HIT['tear'],24,.18),(HIT['fall'],54,.28),(HIT['dig'],34,.18),(HIT['lift'],20,.14),(HIT['slam'],62,.32),(HIT['throw'],44,.20)]
-PK=[(HIT['fall'],(.55,.55),0),(TH,(.5,.55),1),(HIT['dig'],(.6,.55),0),(HIT['slam'],(.35,.55),1),(HIT['throw'],(.5,.6),1)]
+TH=_w(18,'polite',2)+.12
+HIT=dict(halt=F[0]+1.62,rain=_w(3,'rain')+.12,s1=F[7]+.34,s2=F[7]+.98,s3=F[7]+1.60,stop=F[14]+.70,stomp=F[16]+.44,crash=F[19]+.42,frz=F[20]+.40,tap=F[22]+1.66,go=F[30]+.62)
+SH=[(HIT['halt'],16,.12),(HIT['s1'],7,.12),(HIT['s2'],10,.12),(HIT['s3'],14,.14),(HIT['stop'],56,.26),(HIT['stomp'],26,.14),(TH,46,.28),(HIT['crash'],34,.18),(HIT['frz'],20,.14),(HIT['tap'],62,.32),(HIT['go'],16,.14)]
+PK=[(HIT['halt'],(.5,.4),0),(HIT['stop'],(.66,.6),0),(TH,(.5,.55),1),(HIT['crash'],(.5,.5),0),(HIT['frz'],(.5,.45),0),(HIT['tap'],(.5,.5),1)]
+GN=np.random.default_rng(9).normal(0,1,(H//2+64,W//2+64)).astype(np.float32)
+def eerie(im,t,s):
+    """from the moment the lights go: darker edges, grain, a picture that is not quite steady"""
+    if s<25:return im
+    n=int(t*24);a={25:.35,26:.7}.get(s,1.0)
+    if s==33 and t>F[33]+4.62:n=int((F[33]+4.62)*24)
+    r=np.random.default_rng(n);y,x=r.integers(0,60,2);g=cv2.resize(GN[y:y+H//2,x:x+W//2],(W,H),interpolation=cv2.INTER_LINEAR);f=im.astype(np.float32);v=1-.42*a*np.clip(((xx/W-.5)*1.7)**2+((yy/H-.5)*1.35)**2-.10,0,1);fl=1-.05*a*r.random();f=f*(v*fl)[...,None]+g[...,None]*5.5*a
+    if s==33 and r.random()<.16 and t<F[33]+4.4:q=int(r.uniform(.1,.85)*H);h=int(r.uniform(.01,.05)*H);f[q:q+h]=np.roll(f[q:q+h],int(r.uniform(-.05,.05)*W),1)
+    return f.clip(0,255).astype(np.uint8)
+def chill(im,t):
+    """when the sign stops the world: a quick breath of cold light"""
+    for t0 in(HIT['rain'],HIT['frz'],HIT['stop']+.05,F[27]+.80,F[33]+2.70):
+        e=t-t0
+        if 0<=e<.35:q=(1-e/.35)**2;im=cv2.addWeighted(im,1,np.full_like(im,(70,52,34)),q*.9,0)
+    return im
 def shk(im,t):
     """hits: one white frame, one ink frame, then zoom blur and shake"""
     for j,(t0,c,ink) in enumerate(PK):
@@ -199,9 +205,14 @@ def shk(im,t):
         if 0<=e<d*4:
             k=a*np.exp(-e/d)*K;im=cv2.warpAffine(im,np.float32([[1+k/420,0,k*np.sin(e*61)-k*W/840],[0,1+k/420,k*np.cos(e*53)-k*H/840]]),(W,H),borderMode=cv2.BORDER_REFLECT)
             if k>8*K:q=int(k*.22);b,g,r=cv2.split(im);im=cv2.merge([np.roll(b,q,1),g,np.roll(r,-q,1)])
-    q=(F[-1]-.02-t)/.30
-    if q<1:im=cv2.convertScaleAbs(im,alpha=max(0,q)*.85+.15)
     return im
+def fin(im,n):
+    t=n/24;s=next((i for i in range(len(F)-1) if t<F[i+1]-1e-6),len(F)-2);im=eerie(chill(shk(im,t),t),t,s);tl=t-F[s]
+    if s==31:
+        if tl>=2.36:return np.zeros_like(im)
+        if json.load(open(f'{D}/{n:05d}.json')).get('blk') if os.path.exists(f'{D}/{n:05d}.json') else 0:im=cv2.convertScaleAbs(im,alpha=.30)
+    if s==33 and tl>5.12:return np.zeros_like(im)
+    cap(im,t);return im
 import look
 def frame(n,last=None):
     p=f'{D}/{n:05d}.exr'
@@ -219,5 +230,5 @@ if __name__=='__main__':
     for n in range(a0,a1):
         im=frame(n)
         if im is not None:last=im
-        im=shk(last.copy(),n/24);cap(im,n/24);ff.stdin.write(cv2.cvtColor(im,cv2.COLOR_BGR2RGB).tobytes())
+        im=fin(last.copy(),n);ff.stdin.write(cv2.cvtColor(im,cv2.COLOR_BGR2RGB).tobytes())
     ff.stdin.close();ff.wait();print(a1-a0,'frames')

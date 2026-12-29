@@ -281,19 +281,20 @@ class It:
     """tall, thin, wrong. No face. The rain does not touch it"""
     def __init__(s,k=1.0):
         s.g=empty();s.g.scale=(k,)*3;m=s.m=pbr('it','#030305',.42,Specular_IOR_Level=.30);s.sp=[]
-        z,a,b=smoothz([(2.3,.16,.12),(2.6,.20,.13),(3.4,.13,.10),(4.3,.24,.13),(4.55,.20,.11),(4.68,.07,.07)],30);uvloft(rings(z,a,b,30,2.1),m,s.g);s.nk=empty(s.g,(0,0,4.62));uvloft(rings(*smoothz([(-.05,.055,.055),(.38,.045,.045),(.42,.04,.04)],8),18,2),m,s.nk);s.hd=empty(s.nk,(0,-.02,.52));ball(.17,(0,0,.10),m,s.hd,seg=28,scale=(.86,.95,1.42));s.a=[]
+        z,a,b=smoothz([(2.3,.16,.12),(2.6,.20,.13),(3.4,.13,.10),(4.3,.24,.13),(4.55,.20,.11),(4.68,.07,.07)],30);uvloft(rings(z,a,b,30,2.1),m,s.g);s.nk=empty(s.g,(0,0,4.62));uvloft(rings(*smoothz([(-.05,.055,.055),(.38,.045,.045),(.42,.04,.04)],8),18,2),m,s.nk);s.hd=empty(s.nk,(0,-.02,.52));ir=pbr('itl','#08080b',.30,Metallic=.6);s.hd.scale=(1.35,)*3;tube(crom([(0,.02,-.14),(0,.03,.10),(0,.01,.30),(0,-.12,.43),(0,-.30,.40),(0,-.36,.30)],26),np.linspace(.040,.026,26),12,ir,s.hd);cyl(.055,.045,.07,(0,-.36,.235),ir,s.hd,seg=20,bev=.01);cyl(.215,.060,.17,(0,-.36,.075),ir,s.hd,seg=36,bev=.01);torus(.212,.014,(0,-.36,.080),ir,s.hd,n=40,k=8);ball(.085,(0,-.36,.075),pbr('itb','#0c0e14',.08,Coat_Weight=1),s.hd,seg=22,scale=(1,1,.9));s.bulb=nov(ball(.092,(0,-.36,.070),glow('#dfe9ff',16,'itb'),s.hd,seg=22,scale=(1,1,.9)));s.bl=light('SPOT',(0,-.36,.02),0,'#cfdcff',.08,spot=2.2);s.bl.parent=s.hd;s.bl.rotation_euler=(0,0,0);s.bulb.hide_render=True;s.a=[]
         for q in(-1,1):
             u=empty(s.g,(q*.24,0,4.42));uvloft(rings(*smoothz([(.05,.05,.05),(0,.075,.07),(-.9,.042,.042),(-1.55,.036,.036)],20),18,2),m,u);f=empty(u,(0,0,-1.55));uvloft(rings(*smoothz([(.04,.036,.036),(0,.042,.042),(-.9,.032,.032),(-1.60,.026,.026)],20),18,2),m,f);h=empty(f,(0,0,-1.60));F_=[]
             ball(.055,(0,0,-.04),m,h,seg=16,scale=(.6,1.1,1.6))
             for j in range(4):
                 f1=empty(h,(0,-.045+.030*j,-.10));tube([(0,0,.02),(0,0,-.20),(0,0,-.25)],np.array([.013,.011,.010]),8,m,f1);f2=empty(f1,(0,0,-.25));tube([(0,0,.01),(0,0,-.18),(0,0,-.33)],np.array([.011,.009,.002]),8,m,f2);F_.append((f1,f2,j))
             s.a.append((q,u,f,h,F_));l=empty(s.g,(q*.10,0,2.40));uvloft(rings(*smoothz([(.08,.05,.05),(0,.075,.07),(-1.15,.045,.045),(-1.20,.043,.043)],16),18,2),m,l);uvloft(rings(*smoothz([(-1.12,.040,.040),(-1.25,.046,.046),(-2.1,.032,.032),(-2.40,.040,.040)],16),18,2),m,l)
-    def __call__(s,pos=(0,0,0),yaw=0,t=0,tilt=0,arms=((0,0,0),(0,0,0)),curl=.12,lean=0,nod=0):
+    def __call__(s,pos=(0,0,0),yaw=0,t=0,tilt=0,arms=((0,0,0),(0,0,0)),curl=.12,lean=0,nod=0,lit=0):
         """arms per side: (raise forward, out, bend)"""
-        s.g.location=pos;s.g.rotation_euler=(lean,0,yaw);s.nk.rotation_euler=(nod,tilt,0);s.hd.rotation_euler=(nod*.5,tilt*.6,0)
+        s.g.location=pos;s.g.rotation_euler=(lean,0,yaw);s.nk.rotation_euler=(nod,tilt,0);s.hd.rotation_euler=(nod*.5,tilt*.6,0);s.bulb.hide_render=lit<.05;s.bl.data.energy=420*lit
         for (q,u,f,h,F_),(r,o,b) in zip(s.a,arms):
             u.rotation_euler=(-r,-q*o,0);f.rotation_euler=(-b,0,0);h.rotation_euler=(.1,0,0)
             for f1,f2,j in F_:f1.rotation_euler=(-curl*(1+.1*math.sin(t*1.3+j)),-q*.0,0);f2.rotation_euler=(-curl*1.6,0,0)
         return s
     def hide(s,h):
-        for o in s.g.children_recursive:o.hide_render=h
+        for o in s.g.children_recursive:
+            if o is not s.bulb or h:o.hide_render=h
