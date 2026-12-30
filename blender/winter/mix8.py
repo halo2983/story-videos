@@ -19,7 +19,7 @@ r=np.random.default_rng(1);k_=np.arange(int(2.4*sr))/sr;ir=np.stack([hp(r.normal
 # ---------------- voices
 V=np.zeros((M,2));W1=np.zeros((M,2));W2=np.zeros((M,2))
 for f,a,b,s,k,p in L:
-    x=fades(S[f][int(a*sr):int(b*sr)],.006,.03).mean(1);x=rb(x,k,p);x=np.stack([x,x],1);w=f=='w1';soft=w and a>9;x=hp(x,38 if w else 80);hm=f=='g1' and 3.5<a<4.4;x=x*db((-22 if hm else -15.2 if w and not soft else -17.5 if w else -17)-lufs(x));i=int(s*sr);D=V if not w else(W2 if soft else W1);D[i:i+len(x)]+=x
+    x=fades(S[f][int(a*sr):int(b*sr)],.006,.03).mean(1);x=rb(x,k,p);x=np.stack([x,x],1);w=f=='w1';soft=w and a>9;x=hp(x,38 if w else 80);hm=f=='g1' and 3.5<a<4.4;x=x*db((-22 if hm else -16.2 if w and not soft else -17.5 if w else -17)-lufs(x));i=int(s*sr);D=V if not w else(W2 if soft else W1);D[i:i+len(x)]+=x
 def comp(x,th,ra):e=np.sqrt(np.maximum(lp((x**2).mean(1),25),1e-10));g=np.where(e>db(th),(e/db(th))**(1/ra-1),1);return x*g[:,None]
 V=comp(V+.20*bp(V,2800,6500)+.10*bp(V,150,300),-22,2.5)*db(3.5)
 def under(X):
@@ -75,7 +75,7 @@ A=S['mus_a']*db(-19.0-lufs(S['mus_a'][11*sr:40*sr]));A2=S['mus_a']*db(-24-lufs(S
 def lay(X,o,a,b,g=1,fi=.004,fo=.03,f=None):
     x=X[int(o*sr):int((o+b-a)*sr)];x=f(x) if f else x;x=fades(x,fi,fo)*g;i=int(a*sr);MU[i:i+len(x)]+=x
 A0=11.29;K1=F_[9]+2.0
-lay(A,A0,0,K1,1,.004,.02);lay(A2,.0,F_[10],F_[11]+1.0,1.15,.15,.02);lay(A,A0+22.6,F_[12],F_[15],.75,.4,.05,lambda x:lp(x,900));lay(A,A0+22.6+F_[15]-F_[12],F_[15],F_[16]+1.42,1.1,.02,.03)
+lay(A,A0,0,K1,1,.004,.02);lay(A2,.0,F_[10],F_[11]+1.0,1.4,.15,.02);lay(A,A0+22.6,F_[12],F_[15],.75,.4,.05,lambda x:lp(x,900));lay(A,A0+22.6+F_[15]-F_[12],F_[15],F_[16]+1.42,1.1,.02,.03)
 o=A0;lay(A,o,F_[20]+.17,F_[22],.95,.004,.03);lay(A,o+F_[22]-F_[20]-.17,F_[22],H,1.15,.01,.004)
 lay(B,0,TH,Y-.02,.95,.002,.012)
 lay(C,13-(F_[35]-F_[31])+ (22-13) if 0 else max(0,22-(F_[35]-(Y+1.0))),Y+1.0,F_[37]+.18,1.0,1.4,.02);lay(A2,0,F_[37]+.95,F_[37]+3.74,1.25,.05,.008)

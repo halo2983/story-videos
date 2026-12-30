@@ -41,6 +41,7 @@ Sofo has the paid ElevenLabs plan (Creator, 131,000 credits a month; one episode
 - Check when a character walks out of a glowing doorway: hide him until he is in front of the light. Hair near a mouth: trim(). No subsurface on snow and ice: half the time, same look.
 - mix8.py needs the times (F, L, TH) pasted from timing.json and lines.json. plan8.py makes them.
 - Drawing: 576 wide, 4 samples, 1,793 pictures took 5 hours 50 (13:30 to 19:17 with redraws). First pictures of every shot at 12:25, so a whole episode fits in one day.
+- 29 December, evening: Buffer refused automatic YouTube posts on the Free plan (only "Notify Me" or a paid plan). Stop there and tell Sofo; he decides which way to use.
 - The finished file cannot be downloaded to this computer from ElevenLabs. The link of the node "Finished video" works for Windsor and Buffer.
 
 ## NEWEST BASE SINCE 29 DECEMBER 2026: blender/sign (episode 7, eerie). Same HD look, wins over blender/hd for new places
