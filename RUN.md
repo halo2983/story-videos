@@ -34,6 +34,15 @@ Sofo has the paid ElevenLabs plan (Creator, 131,000 credits a month; one episode
 - Check with creative_transcribe_audio on the finished mix: every line must be understood. Start each cut .2 seconds before the word (measure the sound, not only the word times).
 - `tools/publish.sh` and `publish_many.sh` REPLACE everything on the upload branch: older links stop working.
 
+## NEWEST BASE SINCE 29 DECEMBER 2026, EVENING: blender/winter (episode 8, funny, epic, warm end). Same HD look, wins over blender/sign for snow, rooms and giants
+- All files are in blender/winter; work folder /home/claude/r8 (paths inside the scripts). setup.sh first, then copy blender/winter/* there.
+- kit10.py: yard(mood night / storm) (Milo's cottage over a snowy valley, aurora), cottage(), pinesnow(), meadow() (the same hill in spring), room10() and den() (warm room with fire), granny(), rex8(), Mug, Snow, Gust, Splash (snow clumps), Spikes, Frozen, Scarf (long knitted ribbon along any path), pile(), Winter (giant: face, brows, beard, arms that reach any point, hand poses), Worn (scarf on him), coil(). Do not use Winter, the scarf or the knocking again unless Sofo asks for a part 2.
+- Winter's left and right targets are world points; the code swaps them when he looks away from the front, so always give the point on the side where the hand should be.
+- Check when a character walks out of a glowing doorway: hide him until he is in front of the light. Hair near a mouth: trim(). No subsurface on snow and ice: half the time, same look.
+- mix8.py needs the times (F, L, TH) pasted from timing.json and lines.json. plan8.py makes them.
+- Drawing: 576 wide, 4 samples, 1,793 pictures took 5 hours 50 (13:30 to 19:17 with redraws). First pictures of every shot at 12:25, so a whole episode fits in one day.
+- The finished file cannot be downloaded to this computer from ElevenLabs. The link of the node "Finished video" works for Windsor and Buffer.
+
 ## NEWEST BASE SINCE 29 DECEMBER 2026: blender/sign (episode 7, eerie). Same HD look, wins over blender/hd for new places
 - Needs the files of blender/hd too (kit8.py, hd.py, env8.py, look.py ...); all are copied in blender/sign. Work folder /home/claude/r7 (paths inside the scripts).
 - kit9.py: street9(mood night / morning / fog; S.dark(y) switches off every light further than y), Road (wet mirrors, rings), Rain (falls or hangs still as glass drops, push = blown away), Paddle, car9/carmesh, duck9/Family, Beast (fur, bow, sit, gallop, mood(1) burning eyes, mood(0) brown eyes), It (street lamp head). Do not use the sign, the beast or It again unless Sofo asks for a part 2.

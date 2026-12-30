@@ -171,13 +171,17 @@ def _():
     return show(c,[],lambda t,u:(V((-.9,2.9-.3*u,10.6))+hh(t),(0,-9,12.6),0),ex)
 @shot(20)
 def _():
-    S=porch(w=0,fz=1,mug=1,moon=1,nb=0);c=camera(24,0);speak(S.p,'M');SN=Snow(900,((-4,4),(-9,0),(0,5)),9);SC=Scarf(180,1.25,.13,26,f=4,st=2.4);to=.22;A=Act(S.p,yaw=0).K(-1,'rest','angry',Lp=1.5,Le=1.9,Lo=.1,Lf=.9,lean=.28,talk=1,**MUGP).K(1.05,'rest','dead4',Lp=1.5,Le=1.9,Lo=.1,Lf=.9,lean=.02,talk=1,hp=-.22,**MUGP).go(lambda t,q:dict(y=.35-4.6*ss((t-to)/.95),x=.05,run=.9*seg(t,to,to+.1)*(1-ss((t-1.0)/.2)),ph=t*3.1));milk(-7.0,3.0,-2.4,90,'#b8dcff',look=(0,-3,1.2));light('POINT',(.9,-.9,1.9),30,'#ffb060',.3)
+    S=porch(w=0,fz=1,mug=1,moon=1,nb=0);c=camera(24,0);speak(S.p,'M');SN=Snow(900,((-4,4),(-9,0),(0,5)),9);SC=Scarf(180,1.25,.13,26,f=4,st=2.4);to=.22;HID=[];A=Act(S.p,yaw=0).K(-1,'rest','angry',Lp=1.5,Le=1.9,Lo=.1,Lf=.9,lean=.28,talk=1,**MUGP).K(1.05,'rest','dead4',Lp=1.5,Le=1.9,Lo=.1,Lf=.9,lean=.02,talk=1,hp=-.22,**MUGP).go(lambda t,q:dict(y=.35-4.6*ss((t-to)/.95),x=.05,run=.9*seg(t,to,to+.1)*(1-ss((t-1.0)/.2)),ph=t*3.1));milk(-7.0,3.0,-2.4,90,'#b8dcff',look=(0,-3,1.2));light('POINT',(.9,-.9,1.9),30,'#ffb060',.3)
     def ex(t,u):
         S.t(t);SN(t,vel=(0,0,-.5));S.D(back(seg(t,to-.16,to+.10),1.4));hold_(S,t);p=S.p;h=p.hands[0].g.matrix_world@V((0,0,-.06));b=p.root.location;q=[(.05,.9,.55),(.05,.2,.35)]
         if b.y<-1.2:q+=[(.10+.25*math.sin(t*3),(b.y+.4)*.35,.10),(.05,(b.y+.6)*.72,.16+.10*math.sin(t*20))]
         q+=[(b.x-.15,b.y+.62,.75),(b.x-.30,b.y+.30,1.28),(h.x-.02,h.y-.02,h.z+.05),(h.x+.0,h.y-.10,h.z-.22)];P_=sampled(crom(q,200),180);w=np.interp(np.linspace(0,1,180),[0,.62,.86,.95,1],[1.15,1.15,.34,.20,.24]);SC(P_,(1,.0,.12),w=w);p.blow(t,(0,.08*(1-ss((t-.9)/.3)),.02),2)
-        for o in list(p.root.children_recursive):
-            if t<.16 and o.type in('MESH','CURVES'):o.hide_render=o.hide_render
+        if b.y>-.45:                                       # still behind the glowing doorway
+            for o in list(p.root.children_recursive)+list(S.M.g.children_recursive)+[SC.o]+SC.fr:
+                if not o.hide_render:HID.append(o);o.hide_render=True
+        else:
+            for o in HID:o.hide_render=False
+            HID.clear()
     return show(c,[A],lambda t,u:(L3((-1.6,-8.6,.75),(-.9,-8.0,.85),ss(u))+hh(t)+shake(t,to-.05,.05,6),(.02,-1.8,1.45),-.02),ex)
 @shot(21)
 def _():
@@ -248,7 +252,7 @@ def _():
     def ex(t,u):
         S.t(t);p=S.p;p.pw=1;P,T_,up=at(t);H_=[];
         for i in range(26):a,b,cc=armtop(S.W,min(1,uu(t)+.022*i+.02));k=i/25;sd=b.cross(cc);H_.append(tuple(a+cc*(.85+.45*math.sin(i*.55-t*15)*min(1,i/4))+sd*(.45*math.sin(i*.4-t*11)*k)))
-        H_=[tuple(V(H_[-1])+V((0,2.2,-3))),*[H_[-1-j] for j in range(26)]];S.SC(sampled(crom(H_,300),300),(0,.3,1));l.location=P+up*2.2+V((1.2,.4,0));p.blow(t,(0,.18,-.02),3.5);SN(t,vel=(0,7,-2));FX['aura']=[(p,1.0)];FX['pts']={'m':tuple(P+up*.7)};FX['speed']=1
+        H_=[tuple(V(H_[-1])+V((0,2.2,-3))),*[H_[-1-j] for j in range(23)]];S.SC(sampled(crom(H_,300),300),(0,.3,1),w=np.interp(np.linspace(0,1,300),[0,.8,.97,1],[1.15,1.1,.42,.30]));l.location=P+up*2.2+V((1.2,.4,0));p.blow(t,(0,.18,-.02),3.5);SN(t,vel=(0,7,-2));FX['aura']=[(p,1.0)];FX['pts']={'m':tuple(P+up*.7)};FX['speed']=1
     def cm(t,u):P,T_,up=at(t);sd=T_.cross(up);return(P-T_*(3.1-.5*u)+up*(1.5+.35*u)+sd*(1.05-.5*u)+hh(t,2)+V((0,0,.05*math.sin(t*37))),P+up*.95,.12*math.sin(t*5))
     return show(c,[A],cm,ex)
 @shot(27)
@@ -319,10 +323,10 @@ def _():
         y=-6-4.6*i;x=fx(i)
         for _ in range(46):a=r.uniform(0,6.28);d=r.random()**.5;xx,yy=x+math.cos(a)*d*1.25,y+math.sin(a)*d*2.0;FP.append((xx,yy,float(townhf(xx,yy))+.02))
     flowers(FP,2,1.5);flowers([(x:=r.uniform(-9,9),y:=r.uniform(-18,-2),float(townhf(x,y))) for _ in range(120)],3,1.1)
-    A=Act(p,x=-1.25,y=-1.5,yaw=.22).K(-1,'rest','flat',Rp=.1).K(.5,'wave','flat').go(lambda t,q:dict(yaw=.12+0*t,Ro=q['Ro']+.25*math.sin(t*12)*ss((t-.5)/.3)));B=Act(g,x=-2.25,y=-1.4,yaw=.2).K(-1,'hold','smile').go()
+    A=Act(p,x=-1.25,y=-1.5,yaw=.22).K(-1,'rest','flat',Rp=.1).K(.5,'rest','flat',Rp=2.25,Ro=1.35,Re=.15,Rf=.0).go(lambda t,q:dict(yaw=.12+0*t,Ro=q['Ro']+.25*math.sin(t*12)*ss((t-.5)/.3)));B=Act(g,x=-2.25,y=-1.4,yaw=.2).K(-1,'hold','smile').go()
     def ex(t,u):
-        d=4.6*t;yw=.95;x,y=-3.0+.81*d,-27-.58*d;st=t*1.35;z0=float(townhf(x,y))-1.2+.55*abs(math.sin(st*pi));wv=ss((t-.75)/.35);sd=V((math.cos(yw),math.sin(yw),0));fw=V((math.sin(yw),-math.cos(yw),0));bp=V((x,y,z0));hd_=bp+sd*(6.4+.9*math.sin(t*11)*wv)+V((0,.6,17.2));lo=bp+sd*6.6+fw*3.2*math.sin(st*pi)+V((0,0,4.4));W((x,y,z0),yw+.05*math.sin(st*pi),t,lean=.06,hy=.25+1.15*wv,hr=.05*math.sin(st*pi),look=(.6*wv,0),lid=.2,ba=-.6,bh=.4,L=(bp-sd*6.6-fw*3.2*math.sin(st*pi)+V((0,0,4.4)),(0,0,-1),tuple(sd),.3),R_=(L3(lo,hd_,wv),tuple(L3((0,0,-1),(0,-.1,1),wv)+V((.05,0,0))),tuple(L3(-sd,(-.1,1,0),wv)),.3-.25*wv),wind=(.15,.1,0));W.mood(0,1.45);u_=np.linspace(0,1,90);M_=np.array(W.b.matrix_world);bn=np.stack([1.2+3.2*np.sin(np.minimum(1,u_*3.2)*pi/2)+.5*np.sin(u_*7-t*5)*u_,-5.2+5.2*np.minimum(1,u_*3.2)**1.3+13*np.clip(u_-.30,0,1),12.3-.2*u_-.9*np.sin(u_*8-t*6.5)*u_],1);BN(bn@M_[:3,:3].T+M_[:3,3],np.array((0,0,1.0))+np.stack([.35*np.sin(u_*6-t*5),0*u_,0*u_],1));Z(t,wind=(1.15+.1*math.sin(t*3),.55));G(t);p.blow(t,(.05,0,.01),1.5)
-    return show(c,[A,B],lambda t,u:(V((-1.9+.3*u,3.4-.4*u,2.1+.3*u))+hh(t),L3((-4.6,-30,8.4),(-1.6,-34,8.0),ss(u)),0),ex)
+        d=3.3*t;yw=2.15;x,y=-3.6+.84*d,-31+.45*d;st=t*1.35;z0=float(townhf(x,y))-1.2+.55*abs(math.sin(st*pi));wv=ss((t-.75)/.35);sd=V((math.cos(yw),math.sin(yw),0));fw=V((math.sin(yw),-math.cos(yw),0));bp=V((x,y,z0));hd_=bp+sd*(6.4+.9*math.sin(t*11)*wv)+V((0,.6,17.2));lo=bp+sd*6.6+fw*3.2*math.sin(st*pi)+V((0,0,4.4));W((x,y,z0),yw+.05*math.sin(st*pi),t,lean=.06,hy=.10+.35*wv,hr=.05*math.sin(st*pi)+.08*wv,look=(.5*wv,-.3),lid=.2,ba=-.6,bh=.4,R_=(bp-sd*6.6-fw*3.2*math.sin(st*pi)+V((0,0,4.4)),(0,0,-1),tuple(sd),.3),L=(L3(lo,hd_,wv),tuple(L3((0,0,-1),(0,-.1,1),wv)+V((.05,0,0))),tuple(L3(-sd,(-.1,1,0),wv)),.3-.25*wv),wind=(.15,.1,0));W.mood(0,1.45);u_=np.linspace(0,1,90);M_=np.array(W.b.matrix_world);bn=np.stack([1.2+3.2*np.sin(np.minimum(1,u_*3.2)*pi/2)+.5*np.sin(u_*7-t*5)*u_,-5.2+5.2*np.minimum(1,u_*3.2)**1.3+13*np.clip(u_-.30,0,1),12.3-.2*u_-.9*np.sin(u_*8-t*6.5)*u_],1);BN(bn@M_[:3,:3].T+M_[:3,3],np.array((0,0,1.0))+np.stack([.35*np.sin(u_*6-t*5),0*u_,0*u_],1));Z(t,wind=(1.15+.1*math.sin(t*3),.55));G(t);p.blow(t,(.05,0,.01),1.5)
+    return show(c,[A,B],lambda t,u:(V((-1.9+.3*u,3.4-.4*u,2.1+.3*u))+hh(t),L3((-2.6,-30,8.6),(1.2,-30,8.6),ss(u)),0),ex)
 @shot(36)
 def _():
     S=meadow(house=0);dup(cottage(5,0,0),(-2.2,7.5,0),.12);dup(cottage(2,0,0),(7.8,9,.1),-.3);[dup(blossom(i),(x,y,0),i,1.5) for i,(x,y) in enumerate(((3.4,6.5),(-6.5,8),(12,12)))];c=camera(24.5,2.4);p=rex8();m=milo8();G=Grass(60000,-7,7,-3.6,9,h=(.10,.28),c=('#4a8a2a','#b8d84a'),near=1.3,wind=.7,r=.005,skip=lambda x,y:(x*x+(y-.1)**2)<.95);pd=meshobj([(math.cos(a)*(1.05+.12*math.sin(a*3)),math.sin(a)*(.85+.1*math.cos(a*4))+.05,.03) for a in np.linspace(0,2*pi,60)[:-1]],[tuple(range(59))],pbr('pud','#6a9ac8',.02,Coat_Weight=1,Specular_IOR_Level=1),None);r=random.Random(4);flowers([(x:=r.uniform(-4,4),y:=r.uniform(-2.6,6),0) for _ in range(150) if 1],3,1.1);flowers([(r.uniform(-1.6,1.6),-3.0+r.uniform(-.25,.25),0) for _ in range(16)],6,1.6);dr=Splash(40,3,(.02,.05));tf=1.22

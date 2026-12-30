@@ -53,9 +53,9 @@ x=np.arange(256)/255;c=np.clip(x*1.02,0,1);c=c+.05*(c-.5)*4*c*(1-c);LU=np.uint8(
 yy,xx=np.mgrid[0:H,0:W];VG=cv2.cvtColor(np.uint8(255*np.clip(1.04-.12*(((xx/W-.5)*1.5)**2+((yy/H-.47)*1.25)**2),0,1)),cv2.COLOR_GRAY2BGR)
 def grade(im):
     im=cv2.resize(im,(W,H),interpolation=cv2.INTER_CUBIC);b=cv2.GaussianBlur(im,(0,0),1.9*K+.01);return cv2.addWeighted(im,1.55,b,-.55,0)
-CY={0:.88,4:.12,6:.10,8:.90,10:.88,36:.13,35:.13}
+CY={0:.88,34:.93,4:.12,6:.10,8:.90,10:.88,36:.13,35:.13}
 def cap(im,t):
-    if t<F[1]-.02:over(im,TITLE,int(H*.05))
+    if t<F[1]-.001:over(im,TITLE,int(H*.05))
     g=next((g for g in reversed(GR) if g['w'][0][1]<=t+.01),None)
     if not g or t>g['w'][-1][2]+.40 or t>=F[g['s']+1]:return
     m=card(g);q=min(1,(t-g['w'][0][1])/.09);s=1.14-.14*(1-(1-q)**3)
@@ -143,14 +143,13 @@ def fx(im,n):
         rays(P_['m'],9,.8,.6,(90,78,56));im=mist(im,P_['m']+np.array((0,120*k)),(tl-.55)%.5,420*k,.5,.38)
     if s==16 and tl<1.75:
         im=mist(im,np.array((hw*(.35+.3*math.sin(tl*9)),hh*.55)),(tl*1.0)%.6,760*k,.6,.42)
-    if s==22 and d.get('sp',0)>.08:rays(P_['f'],int(30*d['sp']),.45,.9,(150,130,96))
+    if s==22 and d.get('sp',0)>.25:rays(P_['f'],int(30*d['sp']),.45,.9,(150,130,96))
     if s==23:
         if e<0:rays(P_['hit'],18,.5,.8,(140,120,90))
         elif e<.9:
             c=P_['hit'];rings(c,(0,.07,.16),1700,22,.6,.95,((255,240,210),(255,204,150),(255,226,180)));rings(P_['gr'],(.02,.14),2300,13,.6,.20,((255,244,224),(255,214,160),(255,232,200)))
             if e<.3:burst(l,c,r,20,50*k,760*k,col((255,240,215),1-e/.3),5)
             im=mist(im,P_['gr'],e,760*k,.8,.30)
-    if s in(25,26,28):rays(P_.get('m',np.array((hw*.5,hh*.5))),13,.62,.7,(130,108,72))
     if s==25 and 0<=tl-.22<.5:im=mist(im,np.array((hw*.42,hh*.72)),tl-.22,420*k,.5,.4)
     if s==29:
         if e<0:rays(P_['hit'],int(6+18*tl/max(.1,th)),.5,.8)
