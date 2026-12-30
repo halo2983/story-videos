@@ -158,7 +158,7 @@ def _():
     S=top('storm',hut=0);c=camera(25,2.2);p=milo8();H=Horn(p,em=.3);TH=w('in',2)+.12;LO=Loose(330,((-7,7),(-6,9),(0,10)),4,.42);l=light('POINT',(0,-1.0,1.5),0,'#c8ecff',.4);l2=light('POINT',(0,1.2,1.0),0,'#9ae4ff',.4);sp=Splash(170,4,(.02,.06),'#ffffff');keyl(-2.8,-3.4,2.4,60,'#ffc890',1.2,(0,0,1.2));area((3,2,3),110,'#8ab0ff',1.2,(0,0,1.2))
     A=Act(p).K(-1,'fists','dead4',Rf=.9,Lf=.9).K(.55,'fists','peace',Rf=.9,Lf=.9,hp=-.05).K(TH-.25,'fists','peace',Rf=1,Lf=1,hp=-.18,lean=-.10).K(TH-.02,'fists','angry',Rf=1,Lf=1,hp=.04,lean=.06,Ls=.10).go(lambda t,q:dict(z=.10*ss((t-TH)/.8),sq=1+.05*ss((t-.5)/(TH-.6))*(t<TH)))
     def ex(t,u):
-        e=t-TH;on=e>=0;a=ss((t-TH+1.0)/.9)*.30;p.pw=1 if on else a;q=ss((t-.35)/(TH-.45));H(0 if not on else 0,0,t);p.blow(t,(.02*math.sin(t*7),(-.16*q if not on else .02),(.10+.03*math.sin(t*11)) if on else .02),3 if on else 1.5)
+        e=t-TH;on=e>=0;a=ss((t-TH+1.0)/.9)*.30;p.pw=1 if on else a;q=ss((t-.35)/(TH-.45));hornhand(H,p,t,0,(.25,-1,.10));p.blow(t,(.02*math.sin(t*7),(-.16*q if not on else .02),(.10+.03*math.sin(t*11)) if on else .02),3 if on else 1.5)
         if not on:LO(t,vel=(.6,.3,-.3),to=((0,-1.05,1.02),seg(t,.25,TH-.02)))
         else:LO.tt=t;LO.burst(e+.02,(0,1.2,1.6),19,4,1.0,(0,5,3),1.6,flip=1)
         l.data.energy=(40+190*math.exp(-e*7)) if on else 14*a;l2.data.energy=(110+420*math.exp(-e*4)) if on else 0;sp(e,(0,0,.1),3.0,5.0,3.0,.5);FX['aura']=[(p,1.0 if on else a*.5)];FX['pts']={'hit':(0,0,.9),'m':(0,-.45,1.15)};FX['th']=TH;FX['suck']=q if not on else 0
@@ -240,7 +240,7 @@ def _():
     return show(c,[A],lambda t,u:(L3((2.4,-5.0,1.4),(1.4,-6.2,1.15),ss(u))+hh(t),L3((-.20,-13,1.15),(-.28,-13.4,1.10),ss(u)),0),ex)
 @shot(27)
 def _():
-    party(banner='HAPPY 10');grade(hd=0,bloom=.20,ev=1.12,sat=1.02,warm=1.5);c=camera(34,1.8);table9(0,-.62,1.9,.80,.60,cl='#f4ece0');g=empty(None,(-.56,-.62,.66));cake8(g,.25);cd=candles(g,'10',.40,.75);p=speak(milo8(),'M');o=oldman8();h=hatcone(p.hc,p.H/2+.145,'#e8303a','#ffffff',1.0,0,.12);h2=hatcone(o.hc,o.H/2+.30,'#3a8ae8','#ffd84a',.9,0,-.15);tq=1.35
+    party(banner='HAPPY 10');grade(hd=0,bloom=.20,ev=1.12,sat=1.02,warm=1.5);c=camera(34,1.8);table9(0,-.62,1.9,.80,.60,cl='#f4ece0');g=empty(None,(-.56,-.62,.66));cake8(g,.25);cd=candles(g,'10',.40,.75);p=speak(milo8(),'M');o=oldman8();h=hatcone(p.hc,p.H/2+.145,'#e8303a','#ffffff',1.0,0,.12);h2=hatcone(o.hc,o.H/2+.222,'#3a8ae8','#ffd84a',.9,0,-.15);tq=1.35
     A=Act(p,y=.05).K(-1,'up','grin',talk=1,hp=-.10).K(.9,'up','grin',talk=1,hp=-.14,hr=.06).K(1.55,'cheeks','joy',hp=-.03).go(lambda t,q:dict(hz=.05*abs(math.sin(t*7))*(t<1.4)));B=Act(o,x=.52,y=.70,z=.06,yaw=.14).K(-1,'hold','joy').K(tq-.1,'hold','smile',hy=.0).K(tq+.25,'rest','tiredsmile',hp=.14,hy=-.30,gx=-.7).go();keyl(1.9,-2.4,2.3,60,'#ffe0b8',1.0,(.5,.7,1.5));CF=Loose(40,((-2,2),(.2,1.4),(0,3.4)),7,.07,.3,pbr('conf','#ffd23a',.5,Emission_Color='#ffd23a',Emission_Strength=.4))
     return show(c,[A,B],lambda t,u:(L3((-.10,-3.5,1.35),(.18,-3.1,1.50),ss((t-1.2)/.9))+hh(t,.6),L3((.10,0,1.28),(.34,.3,1.45),ss((t-1.2)/.9)),0,L3((3.5,0,0),(3.75,0,0),ss((t-1.25)/.5)).x),lambda t,u:(cd(t),CF(t,vel=(.1,0,-.8)),p.blow(t)))
 @shot(28)

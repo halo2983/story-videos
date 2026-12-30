@@ -34,7 +34,15 @@ Sofo has the paid ElevenLabs plan (Creator, 131,000 credits a month; one episode
 - Check with creative_transcribe_audio on the finished mix: every line must be understood. Start each cut .2 seconds before the word (measure the sound, not only the word times).
 - `tools/publish.sh` and `publish_many.sh` REPLACE everything on the upload branch: older links stop working.
 
-## NEWEST BASE SINCE 29 DECEMBER 2026, EVENING: blender/winter (episode 8, funny, epic, warm end). Same HD look, wins over blender/sign for snow, rooms and giants
+## NEWEST BASE SINCE 30 DECEMBER 2026: blender/year (episode 9, New Year's Eve, epic then warm). Same HD look, wins over blender/winter for giants, towers and night towns
+- All files are in blender/year; work folder /home/claude/r9 (paths inside the scripts). setup.sh first, then copy blender/winter/* and then blender/year/* there.
+- kit11.py: Year (clock giant), ClockHand (17 m sword), Loose (flying calendar pages), Horn (party horn that rolls out), topfloor()/top() (round tower roof), lowtown9(), bigtower(), plaza9(), Firework, Rocket, Baby (alarm clock), table9(), wall9(), hatcone(), candles(). Do not use the Old Year, the clock hands or the horn again unless Sofo asks for a part 2.
+- Check before the full drawing: a rolled horn in front of a mouth looks like a tongue (hold it lower); a hat on another hat must touch it; no giant roar under a spoken line.
+- Background drawing jobs stop at 2 hours. Draw in the foreground: `LIST="7 8 9" bash chunk.sh 575`, again and again; finished pictures are kept.
+- Drawing: 576 wide, 4 samples, 1,997 pictures took 4 hours. Final look in two parts at the same time: 4 minutes.
+- tools/publish_many.sh needs full paths. Raw GitHub links are deleted by the next publish.
+
+## BASE SINCE 29 DECEMBER 2026, EVENING: blender/winter (episode 8, funny, epic, warm end). Same HD look, wins over blender/sign for snow, rooms and giants
 - All files are in blender/winter; work folder /home/claude/r8 (paths inside the scripts). setup.sh first, then copy blender/winter/* there.
 - kit10.py: yard(mood night / storm) (Milo's cottage over a snowy valley, aurora), cottage(), pinesnow(), meadow() (the same hill in spring), room10() and den() (warm room with fire), granny(), rex8(), Mug, Snow, Gust, Splash (snow clumps), Spikes, Frozen, Scarf (long knitted ribbon along any path), pile(), Winter (giant: face, brows, beard, arms that reach any point, hand poses), Worn (scarf on him), coil(). Do not use Winter, the scarf or the knocking again unless Sofo asks for a part 2.
 - Winter's left and right targets are world points; the code swaps them when he looks away from the front, so always give the point on the side where the hand should be.

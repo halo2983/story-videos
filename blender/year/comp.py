@@ -38,7 +38,7 @@ def draw(lines,kinds,zs,h):
     g=cv2.GaussianBlur(M,(0,0),2.2*K).astype(np.float32)/255;ex=(np.roll(g,-2,0)-np.roll(g,2,0))+(np.roll(g,-2,1)-np.roll(g,2,1))*.6
     for a,k_,y0,y1 in lay:q=(a.astype(np.float32)/255)[...,None];f_=np.clip(metal(a,k_,y0,y1)+(ex*150)[...,None],0,255);col=col*(1-q)+f_*q
     return cv2.cvtColor(np.dstack([col*1.0,al*255]).clip(0,255).astype(np.uint8),cv2.COLOR_RGBA2BGRA)
-METAL['abyss']=((236,255,250),(120,240,214),(12,104,130),(196,255,240));KD={'M':'ash','W':'ice','G':'gold'}
+METAL['abyss']=((236,255,250),(120,240,214),(12,104,130),(196,255,240));KD={'M':'ash','Y':'ember','G':'gold'}
 def card(g):
     q=id(g)
     if q not in C:
@@ -46,21 +46,21 @@ def card(g):
         if b and a and ws[-1][3]:C[q]=draw([[x[0] for x in a],[x[0] for x in b]],[[base]*len(a),[hot]*len(b)],[74,128],300)
         else:C[q]=draw([[x[0] for x in ws]],[[hot if x[3] else base for x in ws]],[122 if b else 88],300)
     return C[q]
-TITLE=draw([['WINTER'],['KNOCKS']],[['ice'],['blood']],[190,150],440)
+TITLE=draw([['BEAT','THE'],['OLD','YEAR']],[['ash','ash'],['gold','blood']],[150,190],440)
 def over(im,m,y):
     y=int(y);a0=max(0,-y);m=m[a0:];y=max(0,y);m=m[:H-y];al=cv2.cvtColor(m[:,:,3],cv2.COLOR_GRAY2BGR);r=im[y:y+m.shape[0]];im[y:y+m.shape[0]]=cv2.add(cv2.multiply(r,255-al,scale=1/255),cv2.multiply(m[:,:,:3],al,scale=1/255))
 x=np.arange(256)/255;c=np.clip(x*1.02,0,1);c=c+.05*(c-.5)*4*c*(1-c);LU=np.uint8(255*np.stack([np.clip(c*.985+.012*(1-x),0,1),np.clip(c,0,1),np.clip(c*1.02,0,1)],1)).reshape(1,256,3);SA=np.uint8(np.clip(np.arange(256)*1.03,0,255))
 yy,xx=np.mgrid[0:H,0:W];VG=cv2.cvtColor(np.uint8(255*np.clip(1.04-.12*(((xx/W-.5)*1.5)**2+((yy/H-.47)*1.25)**2),0,1)),cv2.COLOR_GRAY2BGR)
 def grade(im):
     im=cv2.resize(im,(W,H),interpolation=cv2.INTER_CUBIC);b=cv2.GaussianBlur(im,(0,0),1.9*K+.01);return cv2.addWeighted(im,1.55,b,-.55,0)
-CY={0:.88,34:.93,4:.12,6:.10,8:.90,10:.88,36:.13,35:.13}
+CY={0:.86,1:.88,4:.90,5:.88,6:.90,7:.88,8:.90,11:.90,19:.13,15:.90,25:.13,26:.89,27:.90,31:.90,32:.90,33:.90,36:.88,37:.10,38:.88,39:.88,28:.88,35:.88}
 def cap(im,t):
-    if t<F[1]-.001:over(im,TITLE,int(H*.05))
+    if t<F[1]-.001:over(im,TITLE,int(H*.02))
     g=next((g for g in reversed(GR) if g['w'][0][1]<=t+.01),None)
     if not g or t>g['w'][-1][2]+.40 or t>=F[g['s']+1]:return
     m=card(g);q=min(1,(t-g['w'][0][1])/.09);s=1.14-.14*(1-(1-q)**3)
     if q<1:m=cv2.warpAffine(m,cv2.getRotationMatrix2D((W/2,m.shape[0]/2),0,s),(W,m.shape[0]))
-    if g['who']=='W' and g['s'] in(12,13,15):r=np.random.default_rng(int(t*24));k_=3 if g['s']!=15 else 9;m=np.roll(m,(int(r.integers(-k_,k_+1)*K),int(r.integers(-k_,k_+1)*K)),(0,1))
+    if g['who']=='Y' and g['s'] in(14,16):r=np.random.default_rng(int(t*24));k_=3 if g['s']!=16 else 9;m=np.roll(m,(int(r.integers(-k_,k_+1)*K),int(r.integers(-k_,k_+1)*K)),(0,1))
     over(im,m,int(H*CY.get(g['s'],.82))-m.shape[0]//2)
 _w=lambda k,p,e=1,c=0:[x for x in T['words'] if F[k]-.02<=x[1]<F[k+1] and x[0].lower().startswith(p)][c][e]
 hw,hh=W//2,H//2                                              # glow layers are drawn at half size
@@ -109,15 +109,16 @@ def arc(l,p0,p1,e,bow,w,col=(255,240,200)):
     a=1 if e<.10 else max(0,1-(e-.10)/.38);g0=max(0,(e-.12)/.5);g1=min(1,e/.09)
     if a<=0:return
     p0,p1=np.array(p0,float),np.array(p1,float);d=p1-p0;nn=np.array((-d[1],d[0]))*bow;u=np.linspace(g0,g1,40)[:,None];mid=p0+d*u+nn*4*u*(1-u);th=np.sin(np.pi*np.linspace(0,1,40))[:,None]*w*a;n2=nn/(np.linalg.norm(nn)+1e-6);cv2.fillPoly(l,[np.int32(np.vstack([mid+n2*th,(mid-n2*th*.35)[::-1]]))],tuple(int(x*a) for x in col),cv2.LINE_AA)
+def pulse_(t,a,b):return math.sin(math.pi*min(1,max(0,(t-a)/(b-a))))
 def fx(im,n):
     """everything that is light and not an object"""
     t=n/24;s=next(i for i in range(len(F)-1) if t<F[i+1]-1e-6);tl=t-F[s];pj=f'{D}/{n:05d}.json';d=json.load(open(pj)) if os.path.exists(pj) else {};P_={k:np.array((v[0]*hw,v[1]*hh)) for k,v in d.get('pts',{}).items()};Z_={k:v[2] for k,v in d.get('pts',{}).items()};l=np.zeros((hh,hw,3),np.uint8);r=np.random.default_rng(n);k=K*.5
-    if os.path.exists(pj[:-5]+'.png') and d.get('au',0)>.02:im=aura(im,cv2.imread(pj[:-5]+'.png',0),min(1,d['au'])*(.8 if s in(25,26,28) else 1),n,t)
+    if os.path.exists(pj[:-5]+'.png') and d.get('au',0)>.02:im=aura(im,cv2.imread(pj[:-5]+'.png',0),min(1,d['au'])*(.8 if s in(21,22,23) else 1),n,t)
     th=d.get('th');e=tl-th if th is not None else -1;col=lambda c,a:tuple(int(max(0,x*a)) for x in c)
     def rays(c,m,q0,L0,c_=(170,140,90),sd=n):                  # speed lines that run out from a point
         g=np.random.default_rng(sd)
         for _ in range(m):a=g.uniform(0,6.283);dv=np.array((np.cos(a),np.sin(a)*1.5));r0=g.uniform(q0,1.1)*hw;p=c+dv*r0;p2=c+dv*(r0+g.uniform(.2,.7)*hw*L0);cv2.line(l,tuple(np.int32(p)),tuple(np.int32(p2)),c_,max(1,int(g.uniform(1,3.2)*k)),cv2.LINE_AA)
-    if s==24 and e>=0:                                         # the aura opens
+    if s==20 and e>=0:                                         # the aura opens
         c=P_['hit']
         for j,dl in enumerate((0,.07,.16,.55,1.05)):
             q=e-dl
@@ -134,32 +135,53 @@ def fx(im,n):
             q=e-dl
             if .01<q<life:ring(l,c,v*q**.85*k,(w0-4*j_)*k*(1-q/life),col(cols[j_%len(cols)],1-q/life),sq)
     kn=d.get('kn')
-    if kn and s!=37:
+    if kn:
         for a_ in kn:
             q=tl-a_
-            if 0<q<.34:ring(l,P_['k'],900*q*k,9*k*(1-q/.34),col((255,214,150),.75*(1-q/.34)),.9)
-    if s==11 and d.get('op') is not None and 0<=tl-d['op']<.8:im=mist(im,P_['k'],tl-d['op'],620*k,.8,.55)
-    if s==15 and .55<tl<2.0:
-        rays(P_['m'],9,.8,.6,(90,78,56));im=mist(im,P_['m']+np.array((0,120*k)),(tl-.55)%.5,420*k,.5,.38)
-    if s==16 and tl<1.75:
-        im=mist(im,np.array((hw*(.35+.3*math.sin(tl*9)),hh*.55)),(tl*1.0)%.6,760*k,.6,.42)
-    if s==22 and d.get('sp',0)>.25:rays(P_['f'],int(30*d['sp']),.45,.9,(150,130,96))
-    if s==23:
-        if e<0:rays(P_['hit'],18,.5,.8,(140,120,90))
+            if 0<q<.6:ring(l,P_['k'],1100*q**.8*k,12*k*(1-q/.6),col((120,190,255),.8*(1-q/.6)),.95)
+    if s==2:
+        if 0<=e<.22:c=P_['hit'];burst(l,c,r,14,30*k,520*k,col((200,236,255),1-e/.22),4);rings(c,(0,.05),1300,14,.3,.9,((220,240,255),(120,190,255)))
+        if tl>1.0 and 'star' in P_:
+            q=pulse_(tl,1.0,1.28);c=P_['star']
+            for dx,dy,L_ in((1,0,1),(0,1,1),(.6,.6,.45),(.6,-.6,.45)):v=np.array((dx,dy))*150*k*q*L_;cv2.line(l,tuple(np.int32(c-v)),tuple(np.int32(c+v)),(255,250,236),max(1,int(4*k)),cv2.LINE_AA)
+    if s==16 and d.get('v',0)>.25:rays(P_['m'],int(16*d['v']),.55,.7,(60,92,130))
+    if s==17:
+        Q=[]
+        for j in range(4):
+            pq=f'{D}/{n-j:05d}.json'
+            if tl-j/24>=0 and os.path.exists(pq):
+                w_=json.load(open(pq)).get('pts',{})
+                if 't' in w_ and w_['t'][2]>.5 and w_['b'][2]>.5:Q.append((np.array((w_['b'][0]*hw,w_['b'][1]*hh)),np.array((w_['t'][0]*hw,w_['t'][1]*hh))))
+        if len(Q)>1 and np.linalg.norm(Q[0][1]-Q[-1][1])>40*k and .1<tl<.72:
+            for j in range(len(Q)-1):cv2.fillPoly(l,[np.int32([Q[j][1],Q[j+1][1],Q[j+1][1]*.72+Q[j+1][0]*.28,Q[j][1]*.72+Q[j][0]*.28])],col((255,226,176),.42*(1-j/3)),cv2.LINE_AA)
+    if s==18:
+        if e<0:rays(P_['hit'],14,.5,.8,(120,110,80))
         elif e<.9:
-            c=P_['hit'];rings(c,(0,.07,.16),1700,22,.6,.95,((255,240,210),(255,204,150),(255,226,180)));rings(P_['gr'],(.02,.14),2300,13,.6,.20,((255,244,224),(255,214,160),(255,232,200)))
-            if e<.3:burst(l,c,r,20,50*k,760*k,col((255,240,215),1-e/.3),5)
-            im=mist(im,P_['gr'],e,760*k,.8,.30)
-    if s==25 and 0<=tl-.22<.5:im=mist(im,np.array((hw*.42,hh*.72)),tl-.22,420*k,.5,.4)
+            c=P_['hit'];rings(c,(0,.07,.16),1700,22,.6,.95,((220,244,255),(120,196,255),(200,230,255)));rings(P_['gr'],(.02,.14),2300,13,.6,.26,((230,244,255),(150,206,255),(210,232,255)))
+            if e<.3:burst(l,c,r,20,40*k,720*k,col((214,240,255),1-e/.3),5)
+    if s==20 and d.get('suck',0)>.05:
+        g=np.random.default_rng(n//1);c=P_['m'];q=d['suck']
+        for _ in range(int(26*q)):a=g.uniform(0,6.283);dv=np.array((np.cos(a),np.sin(a)*1.4));r0=g.uniform(.25,1.0)*hw;p=c+dv*r0;p2=c+dv*(r0*g.uniform(.55,.8));cv2.line(l,tuple(np.int32(p)),tuple(np.int32(p2)),col((240,222,190),.35+.5*q),max(1,int(g.uniform(1,2.6)*k)),cv2.LINE_AA)
+    if s==21:rays(P_['m'],14,.6,.8,(110,96,60))
+    if s==22 and 0<=e<.6:
+        c=P_['hit'];rings(c,(0,.06),1500,16,.45,.95,((210,240,255),(120,190,255)))
+        if e<.3:burst(l,c,r,22,30*k,640*k,col((200,236,255),1-e/.3),8)
+    if s==24:
+        if e<0:rays(P_['hit'],int(4+18*tl/max(.1,th)),.5,.8)
+        elif e<1.1:
+            c=P_['hit'];rings(c,(0,.07,.16,.28),2700,34,.80,.94,((224,246,255),(120,196,255),(255,214,110),(190,220,255)))
+            if e<.32:burst(l,c,r,28,50*k,1100*k,col((220,244,255),1-e/.32),8)
     if s==29:
-        if e<0:rays(P_['hit'],int(6+18*tl/max(.1,th)),.5,.8)
-        elif e<1.0:
-            c=P_['hit'];rings(c,(0,.07,.16,.28),2500,30,.72,.92,((255,244,214),(150,170,255),(255,214,110),(200,190,255)))
-            if e<.32:burst(l,c,r,26,50*k,1100*k,col((255,244,220),1-e/.32),8)
-            im=mist(im,c,e,900*k,1.0,.5)
+        g=np.random.default_rng(n//2)
+        for _ in range(9):x=g.uniform(0,hw);y=g.uniform(0,hh);c0=np.array((hw/2,hh*.5));v=(np.array((x,y))-c0);v=v/(np.linalg.norm(v)+1)*g.uniform(60,190)*k;cv2.line(l,(int(x),int(y)),(int(x+v[0]),int(y+v[1])),(92,78,64),max(1,int(2*k)),cv2.LINE_AA)
+    if s==33 and 0<=e<.8:rings(P_['hit'],(0,.08,.18),1500,18,.7,.95,((150,224,255),(170,170,255),(255,220,150)))
+    if s in(37,39) and d.get('ring') is not None and 0<=tl-d['ring']<.4 and s==37:
+        q=(tl-d['ring'])/.4
+        for sx in(-1,1):
+            for j in(0,1):cv2.ellipse(l,(int(hw*(.5+sx*(.17+.03*j+.03*q))*8),int(hh*.63*8)),(int((26+18*j)*k*8),int((40+26*j)*k*8)),0,-60 if sx>0 else 120,60 if sx>0 else 240,col((190,236,255),1-q),max(1,int(5*k)),cv2.LINE_AA,3)
     if l.any():
         mp_=pj[:-5]+'.png'
-        if s in(24,29) and e>.12 and os.path.exists(mp_):   # light passes behind him, not over his face
+        if s in(20,24) and e>.12 and os.path.exists(mp_):   # light passes behind him, not over his face
             q=cv2.GaussianBlur(cv2.resize(cv2.imread(mp_,0),(hw,hh)),(0,0),1.2);l=cv2.multiply(l,cv2.cvtColor(255-q,cv2.COLOR_GRAY2BGR),scale=1/255)
         im=add(im,glowup(l))
     return im,s,tl,e,d
@@ -168,16 +190,13 @@ def mist(im,c,e,R_,life,g=.5):
     if not 0<=e<life:return im
     q=e/life;rr=R_*(.35+1.1*q**.5);cy=c[1]-R_*.35*q**.5;m=np.exp(-(((gx-c[0])/rr)**2+((gy-cy)/(rr*.55))**2));o=int(q*hh*.35);nm=NZ[o:o+hh];m=m*np.clip(nm*2.2-.55,0,1)*g*(1-q)**1.2*min(1,q*12)
     M=cv2.resize(m.astype(np.float32),(W,H))[...,None];return (im*(1-M)+np.float32((250,232,214))*M).clip(0,255).astype(np.uint8)
-TH=_w(24,'still',2)+.12
-HIT=dict(k1=F[0]+1.42,k2=F[0]+1.68,k3=F[0]+1.94,h1=F[2]+.42,h2=F[2]+1.10,n1=F[9]+2.02,n2=F[9]+2.30,n3=F[9]+2.58,door=F[11]+1.02,roar=F[15]+.55,slam=F[18]+1.10,open2=F[20]+.18,fist=F[23]+.30,jump=F[25]+.22,yank=F[29]+.62,q1=F[37]+.22,q2=F[37]+.48,q3=F[37]+.74)
-SH=[(HIT['k1'],14,.10),(HIT['k2'],14,.10),(HIT['k3'],18,.12),(HIT['h1'],8,.10),(HIT['h2'],8,.10),(HIT['n1'],16,.10),(HIT['n2'],18,.10),(HIT['n3'],24,.12),(HIT['door'],20,.16),(HIT['roar'],26,.40),(HIT['slam'],10,.08),(HIT['fist'],56,.26),(TH,46,.28),(HIT['jump'],18,.12),(HIT['yank'],62,.32),(HIT['q1'],6,.08),(HIT['q2'],6,.08),(HIT['q3'],8,.10)]
-PK=[(HIT['fist'],(.5,.45),0),(TH,(.5,.55),1),(HIT['jump'],(.4,.6),0),(HIT['yank'],(.5,.55),1)]
+TH=_w(20,'in',2)+.12
+HIT=dict(flick=F[2]+.42,stamp=F[6]+.74,fall=F[9]+.58,bell=F[13]+.42,g1=F[13]+.95,g2=F[13]+1.22,roar=F[16]+.10,slice=F[17]+.34,block=F[18]+.40,jump=F[21]+.10,clash=F[22]+.74,tie=F[23]+1.02,blow=F[24]+.86,door=F[30]+.12,toot=F[33]+1.18,stamp2=_w(36,'failed')+.05)
+SH=[(HIT['flick'],20,.12),(HIT['stamp'],10,.08),(HIT['fall'],22,.12),(HIT['bell'],12,.14),(HIT['g1'],14,.12),(HIT['g2'],20,.14),(HIT['roar'],16,.5),(HIT['slice'],34,.18),(HIT['block'],56,.26),(TH,46,.28),(HIT['jump'],14,.12),(HIT['clash'],40,.18),(HIT['tie'],22,.12),(HIT['blow'],66,.34),(HIT['door'],10,.08),(HIT['toot'],10,.10),(HIT['stamp2'],8,.08)]
+PK=[(HIT['block'],(.62,.5),0),(TH,(.5,.55),1),(HIT['clash'],(.5,.5),0),(HIT['blow'],(.45,.5),1)]
 GN=np.random.default_rng(9).normal(0,1,(H//2+64,W//2+64)).astype(np.float32)
 def chill(im,t):
     """when the sign stops the world: a quick breath of cold light"""
-    for t0 in(F[16]+1.42,HIT['door']):
-        e=t-t0
-        if 0<=e<.35:q=(1-e/.35)**2;im=cv2.addWeighted(im,1,np.full_like(im,(70,52,34)),q*.9,0)
     return im
 def shk(im,t):
     """hits: one white frame, one ink frame, then zoom blur and shake"""
@@ -196,8 +215,12 @@ def shk(im,t):
     return im
 def fin(im,n):
     t=n/24;s=next((i for i in range(len(F)-1) if t<F[i+1]-1e-6),len(F)-2);im=chill(shk(im,t),t);tl=t-F[s]
-    if s==16 and tl<1.7:q=.10+.10*tl;im=cv2.addWeighted(im,1-q*.5,np.full_like(im,(250,226,200)),q*.5,0)
-    if s==37 and tl>3.74:return np.zeros_like(im)
+    o=0
+    if s==34 and tl>2.25:o=min(1,(tl-2.25)/.40)**1.3
+    if s==35 and tl<.25:o=(1-tl/.25)*.85
+    if s==27 and tl<.22:o=(1-tl/.22)*.7
+    if s==26 and tl>2.33:o=min(1,(tl-2.33)/.2)*.7
+    if o>0:im=cv2.addWeighted(im,1-o,np.full_like(im,(206,240,255)),o,0)
     cap(im,t);return im
 import look
 def frame(n,last=None):

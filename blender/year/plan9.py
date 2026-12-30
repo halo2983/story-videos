@@ -1,7 +1,12 @@
 """Episode 9: where every line, shot and word lies. Times inside the ElevenLabs recordings come from their word lists (rec.json)."""
 import json,numpy as np,soundfile as sf
-R=json.load(open('rec.json'));REC=dict(m1=('M',R['m1']),m2=('M',R['m2']),g1=('G',R['g1']),y1=('Y',R['y1']))
-KEY='year beat one nobody ever same ten failed question strongest tower loses back horn gone late every had out in behind birthday forever nine purpose wait told done neither blew good eleven again small everybody together nobody alone'.split()
+R=json.load(open('rec.json'));
+for w in R['g1']:
+    if w[0]=='Wait!':w[1]=4.74
+for w in R['m2']:
+    if w[0]=='Behind':w[1]=8.74;w[2]=9.02
+REC=dict(m1=('M',R['m1']),m2=('M',R['m2']),g1=('G',R['g1']),y1=('Y',R['y1']))
+KEY='year beat one nobody ever same ten failed question strongest tower loses back horn gone late every had out behind birthday forever nine purpose wait told done neither blew good eleven again small everybody together nobody alone'.split()
 P=[(2.55,[('m1',.02,2.68,.05,1.08)]),     #0 the giant over the town
 (1.60,[('m1',2.80,4.44,.03,1.08)]),       #1 tiny Milo in front of the face
 (1.30,[('m1',4.72,6.02,.04,1.10)]),       #2 one flick, a hero flies away
@@ -27,12 +32,12 @@ P=[(2.55,[('m1',.02,2.68,.05,1.08)]),     #0 the giant over the town
 (1.50,[]),                                #22 between the hands
 (1.45,[]),                                #23 the paper roll goes round him
 (2.40,[]),                                #24 the great blow
-(2.50,[('y1',7.45,8.06,.25,1.0),('y1',9.15,10.20,1.20,1.0)]),  #25 he never told you
-(2.55,[('m2',8.95,11.66,.05,1.08)]),      #26 the little doors
+(2.50,[('y1',7.45,8.06,.25,1.0),('y1',9.09,10.20,1.14,1.0)]),  #25 he never told you
+(2.55,[('m2',8.67,11.66,-.037,1.18)]),      #26 the little doors
 (2.10,[('m2',12.20,13.98,.08,1.04)]),     #27 I wish it was today forever
 (2.80,[('m2',14.64,17.70,.05,1.12)]),     #28 he steps back
 (1.55,[('m2',18.06,18.98,.45,1.0)]),      #29 on purpose
-(1.05,[('g1',4.90,5.30,.35,1.0)]),        #30 wait
+(1.05,[('g1',4.62,5.40,.227,1.0)]),        #30 wait
 (2.60,[('g1',6.36,8.70,.10,1.0)]),        #31 not done with this one
 (1.30,[('m2',20.0,20.94,.15,1.0)]),       #32 me neither
 (2.10,[('m2',21.22,22.98,.03,1.06)]),     #33 we blew it together
@@ -47,7 +52,7 @@ for i,(d,ls) in enumerate(P):
     t0=f[-1]/30
     for rec,a,b,s,k in ls:
         who,ws=REC[rec];L.append((rec,a,b,round(t0+s,3),k,1.0));q=[w for w in ws if w[1]>=a-.02 and w[2]<=b+.12]
-        for x,p,r in q:words.append([x,round(t0+s+(p-a)/k,3),round(t0+s+(r-a)/k,3),x.lower().strip('.,!?') in KEY,who,i])
+        for x,p,r in q:words.append([x,round(t0+s+(p-a)/k,3),round(t0+s+(r-a)/k,3),x.lower().strip('.,!?') in KEY or (i==20 and x=='in.'),who,i])
         e=s+(b-a)/k;print(i,f'{t0:.2f}+{d:.2f}',f'{s:.2f}-{e:.2f}','LATE' if e>d-.0 else '',' '.join(w[0] for w in q))
     f.append(f[-1]+round(d*30))
 json.dump(dict(frames=f,words=words),open('timing.json','w'));json.dump(dict(words=words),open('caps.json','w'));json.dump(L,open('lines.json','w'))
