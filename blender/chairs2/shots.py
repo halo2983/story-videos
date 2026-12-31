@@ -261,7 +261,7 @@ def _():
 @shot(38)
 def _():
     S=arena('storm',lm=1);c=camera(36,2.2);p=speak(mb(0),'M');MO=Moth(22);tm=w('moths');nkey(.8,0,1.0,-3);l=light('POINT',(1.1,-1.3,1.7),24,'#c8ecff',.4);D_=Dust(600,((-3,3),(-1.8,8),(0,4.5)),6,.8,6);mkey(.9,(0,24,14));A=Act(p,x=0,y=0,yaw=.05).K(-1,'rest','dead4',talk=1,gy=1,hp=-.20).K(.55,'rest','dead4',talk=1,hp=-.02).K(tm+.6,'rest','dead4',talk=1,hp=.02,hr=.10).K(1.95,'rest','flat',hp=-.02,hy=.35,gx=.9,bh=.3).go()
-    def ex(t,u):MO((1.0,26-9*ss(u),13-3.5*ss(u)),t,flapw(.40,.10,1.1),rev=.5,moon=3.0,hp=.35);p.pw=1;p.blow(t,(.02*math.sin(t*7),.02,.10+.03*math.sin(t*11)),3);D_(t,vel=(.3,-2,.5));FX['aura']=[(p,.72)];FX['pts']={'m':(0,-.2,1.1)}
+    def ex(t,u):MO((1.0,27-8*ss(u),17.5-4*ss(u)),t,flapw(.40,.10,1.1),rev=.5,moon=3.0,hp=.35);p.pw=1;p.blow(t,(.02*math.sin(t*7),.02,.10+.03*math.sin(t*11)),3);D_(t,vel=(.3,-2,.5));FX['aura']=[(p,.72)];FX['pts']={'m':(0,-.2,1.1)}
     return show(c,[A],lambda t,u:(L3((.12,-2.9,1.02),(.0,-2.55,1.02),ss(u))+hh(t,.7)+shk3(t,.004),(.0,0,1.20),.0,2.7),ex)
 TA_,TB_=V((-7.6,-6,13.0)),V((7.9,34,13.6))                         # the last thread, high over the square
 def onthread(q,t,dip=0):P=TA_.lerp(TB_,q);P.z-=1.6*4*q*(1-q)+dip;return P
@@ -273,18 +273,18 @@ def _():
     S=arena('storm',lm=1);onewin();c=camera(24,0);p=mb(0);Y=Yarn(90,.05,4.0);nkey(.8,0,1.6,-5);l=light('POINT',(0,0,0),110,'#c8ecff',.4);MO=Moth(22);mkey(.8,(0,36,20));A0,B0=V((-1.6,-1.5,.9)),WN;tj=.52;D_=Dust(700,((-8,8),(-4,16),(0,9)),5,1.0,6)
     def at(t):
         if t<tj:q=t/tj;return V((-3.2+1.9*q,-3.4+2.2*q,1.25*4*q*(1-q)*.8+1.02*q*q))
-        q=.05+.55*(t-tj);P=A0.lerp(B0,q);return P-V((0,0,1.0*4*q*(1-q)))+V((0,0,.02))
+        q=.05+.36*(t-tj);P=A0.lerp(B0,q);return P-V((0,0,1.0*4*q*(1-q)))+V((0,0,.02))
     A=Act(p,yaw=pi-.55).K(-1,'fists','angry',lean=.30).K(tj-.02,'rest','angry',lean=.30,**{k:v for k,v in RN.items() if k!='run'}).go(lambda t,q:(lambda P:dict(x=P.x,y=P.y,z=P.z,run=1.1,ph=t*2.9))(at(t)))
     def ex(t,u):
-        q=np.linspace(0,1,90);P_=np.array([A0.lerp(B0,x) for x in q]);P_[:,2]-=1.0*4*q*(1-q);k=(.05+.55*(t-tj)) if t>tj else -1;P_[:,2]-=.22*np.exp(-((q-k)/.06)**2);Y(P_,.045);p.pw=1;P=at(t);l.location=P+V((-1.2,-1.2,1.6));p.blow(t,(0,-.12,.04),3);MO((-3,30,20-3*u),t,flapw(.5,.1,1.3),rev=.5,moon=3.0,hp=.5,yaw=-.1);D_(t,vel=(0,-3,.5));FX['aura']=[(p,1.0)];FX['pts']={'m':tuple(P+V((0,0,.7)))};FX['speed']=1
-    return show(c,[A],lambda t,u:(L3((-3.6,-6.8,1.6),(-2.2,-5.6,2.2),ss(u))+hh(t)+shk3(t,.015),L3((-1.6,0,1.9),(1.2,5,3.6),ss(u)),.05-.08*u),ex)
+        q=np.linspace(0,1,90);P_=np.array([A0.lerp(B0,x) for x in q]);P_[:,2]-=1.0*4*q*(1-q);k=(.05+.36*(t-tj)) if t>tj else -1;P_[:,2]-=.22*np.exp(-((q-k)/.06)**2);Y(P_,.045);p.pw=1;P=at(t);l.location=P+V((-1.2,-1.2,1.6));p.blow(t,(0,-.12,.04),3);MO((-9,42,24-3*u),t,flapw(.4,-.1,1.3),rev=.5,moon=3.0,hp=.5,yaw=-.1);D_(t,vel=(0,-3,.5));FX['aura']=[(p,1.0)];FX['pts']={'m':tuple(P+V((0,0,.7)))};FX['speed']=1
+    return show(c,[A],lambda t,u:(at(t)*.55+L3((-1.6,-5.6,1.2),(-1.9,-5.0,1.2),ss(u))+hh(t)+shk3(t,.015),at(t)+V((.3,1.2,.9)),.05-.08*u),ex)
 @shot(40)
 def _():
     S=arena('storm',lm=0);c=camera(22,0);p=mb(0);Y=Yarn(90,.075,4.0);MO=Moth(15);mkey(1.0,(0,18,16));l=light('POINT',(0,0,0),170,'#c8ecff',.4);D_=Dust(900,((-10,10),(-10,34),(4,22)),5,1.6,6);area((-9,0,20),4200,'#ffd0a0',5,(0,12,14))
-    q_=lambda t:.18+.235*t;A=Act(p,yaw=pi-.37).K(-1,'rest','angry',lean=.34,**{k:v for k,v in RN.items() if k!='run'}).go(lambda t,q:(lambda P:dict(x=P.x,y=P.y,z=P.z,run=1.3,ph=t*3.0))(onthread(q_(t),t,.45)))
+    q_=lambda t:.42+.215*t;A=Act(p,yaw=pi-.37).K(-1,'rest','angry',lean=.34,**{k:v for k,v in RN.items() if k!='run'}).go(lambda t,q:(lambda P:dict(x=P.x,y=P.y,z=P.z,run=1.3,ph=t*3.0))(onthread(q_(t),t,.45)))
     def ex(t,u):
-        k=q_(t);Y(thr_pts(t,k),.07);P=onthread(k,t,.45);p.pw=1;l.location=P+V((-1.6,-.6,1.5));p.blow(t,(0,-.15,.03),3.2);b=P+V((-3.6,-9.6+1.6*u,2.9+.5*math.sin(t*5)));MO(tuple(b),t,flapw(.62,.0,1.6),yaw=pi-.37,pitch=-.30,rev=.6,moon=3.0,hp=-.1);D_(t,vel=(-1.5,-5,.3));FX['aura']=[(p,1.0)];FX['pts']={'m':tuple(P+V((0,0,.7)))};FX['speed']=1
-    def cm(t,u):P=onthread(q_(t),t,.3);return(P+L3((-6.2,1.0,1.5),(-5.0,3.6,.7),ss(u))+hh(t,2)+shk3(t,.03),P+L3((-.4,-1.7,1.0),(-.3,-1.6,1.1),ss(u)),.05-.07*u)
+        k=q_(t);Y(thr_pts(t,k),.07);P=onthread(k,t,.45);p.pw=1;l.location=P+V((-1.6,-.6,1.5));p.blow(t,(0,-.15,.03),3.2);b=P+V((-3.0,-7.6+1.6*u,2.9+.5*math.sin(t*5)));MO(tuple(b),t,flapw(.62,.0,1.6),yaw=pi-.37,pitch=-.30,rev=.6,moon=3.0,hp=-.1);D_(t,vel=(-1.5,-5,.3));FX['aura']=[(p,1.0)];FX['pts']={'m':tuple(P+V((0,0,.7)))};FX['speed']=1
+    def cm(t,u):P=onthread(q_(t),t,.3);return(P+L3((-6.2,1.0,1.5),(-5.0,3.6,.7),ss(u))+hh(t,2)+shk3(t,.03),P+L3((-.4,-.95,1.0),(-.3,-.9,1.1),ss(u)),.05-.07*u)
     return show(c,[A],cm,ex)
 @shot(41)
 def _():
@@ -316,19 +316,19 @@ def _():
 @shot(43)
 def _():
     S=arena('storm',lm=0);c=camera(24,0);p=mb(0);MO=Moth(20);mkey(.8,(0,34,24));Y1=Yarn(80,.05,4.0);Y2=Yarn(80,.05,4.0);l=light('POINT',(0,0,0),120,'#c8ecff',.4);D_=Dust(900,((-10,10),(-4,30),(2,24)),5,1.6,6);O=V((.2,9,14.5));area((-6,2,18),2200,'#ffd0a0',3,O);SL=.55
-    def at(t):x=t*SL;return O+V((-1.6+2.0*x,0,.6+1.0*x-2.0*x*x))
-    A=Act(p).K(-1,'rest','shock',Rp=2.7,Re=.05,Ro=.05,Rf=.0,Lp=.6,Lo=.7,Le=.4,lean=.25,Ll=-.2,Rl=.3,Lk=.5,Rk=.9).K(.9,'rest','yell',Rp=2.85,Re=.0,Ro=.0,Rf=-.05,Lp=.4,Lo=.8,Le=.4,lean=.30,Ll=-.3,Rl=.2,Lk=.4,Rk=.8).go(lambda t,q:(lambda P:dict(x=P.x,y=P.y,z=P.z,yaw=pi/2,pitch=.0,roll=1.05+.10*t))(at(t)))
+    def at(t):x=t*SL;return O+V((1.6-2.0*x,0,.6+1.0*x-2.0*x*x))
+    A=Act(p).K(-1,'rest','shock',Rp=2.7,Re=.05,Ro=.05,Rf=.0,Lp=.6,Lo=.7,Le=.4,lean=.25,Ll=-.2,Rl=.3,Lk=.5,Rk=.9).K(.9,'rest','yell',Rp=2.85,Re=.0,Ro=.0,Rf=-.05,Lp=.4,Lo=.8,Le=.4,lean=.30,Ll=-.3,Rl=.2,Lk=.4,Rk=.8).go(lambda t,q:(lambda P:dict(x=P.x,y=P.y,z=P.z,yaw=-pi/2,pitch=.0,roll=-1.05-.10*t))(at(t)))
     def ex(t,u):
-        x=np.linspace(0,1,80)[:,None];bpy.context.view_layer.update();h=np.array(onhand(p,1,(0,0,-.14)));tip=h+np.array((.34+.85*t,-.05,.05+.20*t));P_=tip+np.concatenate([7.5*x,2.0*x,2.6*x+.55*np.sin(x*9-t*5)*(1-x)*x*2],1);Y1(P_,.03+.03*x[:,0]);a=np.array(O)+np.array((-2.6-1.6*t,-.5,-.5-1.1*t));Y2(a+np.concatenate([-7*x,-2*x,-1.8*x+.5*np.sin(x*8+t*6)*x],1),.03+.03*x[:,0]);p.pw=1;l.location=at(t)+V((-.4,-1.6,1.4));p.blow(t,(-.08,0,.12),2.5);MO((5+9*t,36,25+4*t),t,flapw(.5,.1,1.0),rev=.55,moon=3.0,yaw=.3,roll=-.3);D_(t*.5,vel=(-1,0,1.5));FX['aura']=[(p,.8*(1-.6*ss(u)))];FX['pts']={'m':tuple(at(t))}
-    return show(c,[A],lambda t,u:(L3(O+V((-.9,-4.6,.1)),O+V((.3,-3.9,.7)),ss(u))+hh(t,1.0),L3(O+V((-.7,0,.75)),O+V((.35,0,.8)),ss(u)),-.04+.05*u),ex)
+        x=np.linspace(0,1,80)[:,None];bpy.context.view_layer.update();h=np.array(onhand(p,1,(0,0,-.14)));tip=h+np.array((-.34-.85*t,-.05,.05+.20*t));P_=tip+np.concatenate([-7.5*x,2.0*x,2.6*x+.55*np.sin(x*9-t*5)*(1-x)*x*2],1);Y1(P_,.03+.03*x[:,0]);a=np.array(O)+np.array((2.6+1.6*t,-.5,-.5-1.1*t));Y2(a+np.concatenate([7*x,-2*x,-1.8*x+.5*np.sin(x*8+t*6)*x],1),.03+.03*x[:,0]);p.pw=1;l.location=at(t)+V((-.4,-1.6,1.4));p.blow(t,(.08,0,.12),2.5);MO((-5-9*t,36,25+4*t),t,flapw(.5,.1,1.0),rev=.55,moon=3.0,yaw=-.3,roll=.3);D_(t*.5,vel=(1,0,1.5));FX['aura']=[(p,.8*(1-.6*ss(u)))];FX['pts']={'m':tuple(at(t))}
+    return show(c,[A],lambda t,u:(at(t)*.8+O*.2+L3((.1,-4.2,.2),(-.5,-3.5,.7),ss(u))+hh(t,1.0),at(t)*.9+O*.1+L3((-.55,0,.55),(-.75,0,.60),ss(u)),-.04+.05*u),ex)
 @shot(44)
 def _():
     S=arena('storm',lm=0);c=camera(52,1.6);p=mb(0);O=V((0,9,14));Y1=Yarn(80,.0085,4.0);D_=Dust(300,((-3,3),(8,16),(11,17)),5,.6,6);area((-1.2,7.6,15.2),30,'#ffd8a0',.6,O);area((1.6,8.2,13.4),20,'#90b0ff',.6,O);g=np.random.default_rng(3);rr=g.normal(size=(40,2));FZ=curves(np.zeros((40,4,3)),np.array([.0016,.0014,.0012,.0008]),yarnG(2.4),None,'nomask_fz');l=light('POINT',(0,0,0),1.2,'#ffc040',.03)
-    A=Act(p,yaw=pi/2).K(-1,'rest','shock',Rp=1.55,Re=.02,Ro=.0,Rf=.08).K(1.1,'rest','shock',Rp=1.55,Re=.0,Ro=.0,Rf=-.02).K(1.7,'rest','shock',Rp=1.50,Re=.05,Ro=.0,Rf=.55).go(lambda t,q:dict(x=-.62-.02*t,y=9.0,z=13.12-.10*t*t*.5))
+    A=Act(p,yaw=-pi/2).K(-1,'rest','shock',Rp=1.55,Re=.02,Ro=.0,Rf=.08).K(1.1,'rest','shock',Rp=1.55,Re=.0,Ro=.0,Rf=-.02).K(1.7,'rest','shock',Rp=1.50,Re=.05,Ro=.0,Rf=.55).go(lambda t,q:dict(x=.62+.02*t,y=9.0,z=13.12-.10*t*t*.5))
     def ex(t,u):
-        bpy.context.view_layer.update();h=np.array(onhand(p,1,(0,0,-.165)));gap=.030+.030*math.sin(min(1,t/1.0)*pi)*-1+.30*max(0,t-.75)**1.5;gap=max(.014,gap);tip=h+np.array((gap,0,.01+.10*max(0,t-.75)));x=np.linspace(0,1,80)[:,None];P_=tip+np.concatenate([1.4*x,.12*np.sin(x*8+t*3)*x,.40*x+.10*np.sin(x*11-t*4)*x],1);Y1(P_);st=np.repeat(tip[None],40,0);z0=np.zeros(40);setc(FZ,np.stack([st]+[st+np.stack([-k*np.ones(40),rr[:,0]*k*.45,rr[:,1]*k*.45],1) for k in(.012,.024,.036)],1));l.location=V(tip)+V((0,-.05,.05));D_(t*.4,vel=(-.4,0,.5));FX['pts']={}
-    hh0=V((-.05,9,14.08))
-    return show(c,[A],lambda t,u:(hh0+L3((-.18,-1.40,.02),(-.06,-1.15,-.02),ss(u))+hh(t,.25),hh0+L3((-.22,0,-.08),(-.10,0,-.07),ss(u)),.02,1.15),ex)
+        bpy.context.view_layer.update();h=np.array(onhand(p,1,(0,0,-.165)));gap=.030+.030*math.sin(min(1,t/1.0)*pi)*-1+.30*max(0,t-.75)**1.5;gap=max(.014,gap);tip=h+np.array((-gap,0,.01+.10*max(0,t-.75)));x=np.linspace(0,1,80)[:,None];P_=tip+np.concatenate([-1.4*x,.12*np.sin(x*8+t*3)*x,.40*x+.10*np.sin(x*11-t*4)*x],1);Y1(P_);st=np.repeat(tip[None],40,0);z0=np.zeros(40);setc(FZ,np.stack([st]+[st+np.stack([k*np.ones(40),rr[:,0]*k*.45,rr[:,1]*k*.45],1) for k in(.012,.024,.036)],1));l.location=V(tip)+V((0,-.05,.05));D_(t*.4,vel=(-.4,0,.5));FX['pts']={}
+    hh0=V((.05,9,14.08))
+    return show(c,[A],lambda t,u:(hh0+L3((.18,-1.40,.02),(.06,-1.15,-.02),ss(u))+hh(t,.25),hh0+L3((.22,0,-.08),(.10,0,-.07),ss(u)),.02,1.15),ex)
 # ------------------------------------------------------------------ the third cup
 MX3=((-.66,1.10,.765),(-.05,1.32,.765),(.60,1.10,.765))
 def kn(ghosts=1,warm=1.0,milo=0):
@@ -382,10 +382,10 @@ def hathand(o,s=1.0):
     m=cloth8('#f2c22a','leather');z,a=smoothz([(-.055,.440),(-.050,.455),(-.01,.345),(.02,.285),(.10,.27),(.20,.215),(.235,.12),(.24,.01)],22);g=empty();uvloft(rings(z,a,a*.95,56,2.3),m,g,name='hatb');g.scale=(s,)*3;return g
 @shot(52)
 def _():
-    S,o,J_=kn(0);c=camera(37,2.0);o=speak(o,'G');M_=[Mug(1.25) for _ in range(3)];th=w('then');H=hathand(o,.80);A=Act(o,**{**GPK,'yaw':-.05}).K(-1,'rest','sad',talk=1,hy=.35,hp=.05).K(.25,'rest','calm',talk=1,hy=.10,ba=.3).K(.62,'rest','calm',talk=1,Rp=2.55,Re=1.15,Ro=-.05,Rf=.6,hy=.0,hp=.10).K(th+.30,'rest','calm',talk=1,Rp=1.45,Re=.95,Ro=-.15,Rf=.7,hy=.05,hp=.0).K(1.7,'rest','tiredsmile',talk=1,Rp=1.15,Re=.75,Ro=-.15,Rf=.7,hy=.05,hp=.0).go();ho=[q for q in o.hc.children_recursive if q.name.startswith('hat')];keyl(-1.2,-.8,2.1,32,'#ffd8a8',.8,(0,1.7,1.3));toff=th-.06
+    S,o,J_=kn(0);c=camera(37,2.0);o=speak(o,'G');M_=[Mug(1.25) for _ in range(3)];th=w('then');H=hathand(o,.80);A=Act(o,**{**GPK,'yaw':-.05}).K(-1,'rest','sad',talk=1,hy=.35,hp=.05).K(.25,'rest','calm',talk=1,hy=.10,ba=.3).K(.62,'rest','calm',talk=1,Rp=2.55,Re=1.15,Ro=-.05,Rf=.6,hy=.0,hp=.10).K(th+.30,'rest','calm',talk=1,Rp=1.15,Re=.85,Ro=.10,Rf=.7,hy=.05,hp=.0).K(1.7,'rest','tiredsmile',talk=1,Rp=.80,Re=.95,Ro=.05,Rf=.7,hy=.05,hp=.0).go();ho=[q for q in o.hc.children_recursive if q.name.startswith('hat')];keyl(-1.2,-.8,2.1,32,'#ffd8a8',.8,(0,1.7,1.3));toff=th-.06
     def ex(t,u):
         S.t(t);[m(P_,t,(0,0,(.1,.1,2.6)[i])) for i,(m,P_) in enumerate(zip(M_,MX3))];[setattr(q,'hide_render',t>toff) for q in ho];bpy.context.view_layer.update()
-        if t>toff:h=o.hands[1].g.matrix_world;H.matrix_world=MX.Translation(onhand(o,1,(0,-.05,-.14)))@MX.Rotation(.5*ss((t-toff)/.4),4,'X')@MX.Scale(.80,4)
+        if t>toff:h=o.hands[1].g.matrix_world;H.matrix_world=MX.Translation(onhand(o,1,(0,-.05,-.14)))@MX.Rotation(.5*ss((t-toff)/.4),4,'X')@MX.Scale(.66,4)
         else:H.location=(0,0,-20)
         o.blow(t,None,.6);FX['pts']={}
     return show(c,[A],lambda t,u:(L3((-.45,-1.15,1.40),(-.28,-.70,1.36),ss(u))+hh(t,.4),(-.04,1.75,1.28),0,2.6),ex)
@@ -398,7 +398,7 @@ def _():
 def _():
     S=arena('eve',bnt=1);area((-7,-4,12),900,'#ffcf80',5,(0,3,1));c=camera(33,2.4);o=nohat(oldman8());D_=Dust(1700,((-4,4),(-2.5,12),(0,7)),6,1.0,6);nkey(.95,0,1.2,-3.5);scatter(20,-6,6,4,24,8);T0=1.22;GO=Gone(o,13000);LL=light('POINT',(0,-1.0,1.6),0,'#ffc040',.5);A=Act(o,x=0,y=0,yaw=.10).K(-1,'rest','tiredsmile',hp=-.05).K(.45,'hugopen','peace',Lp=.75,Rp=.75,Lo=.8,Ro=.8,Le=.35,Re=.35,Lf=.05,Rf=.05,hp=-.20).K(1.1,'hugopen','peace',Lp=.85,Rp=.85,Lo=.85,Ro=.85,Le=.35,Re=.35,Lf=.05,Rf=.05,hp=-.28).go(lambda t,q:dict(blink=0) if t>T0 else {})
     def ex(t,u):
-        D_(t,vel=(.15,-.1,-.85));LL.data.energy=55*pulse(t,T0-.3,T0+.8);GO(t-T0,wind=(1.4,.6,2.6));FX['pts']={'m':(0,-.1,1.2)}
+        D_(t,vel=(.15,-.1,-.85));LL.data.energy=22*pulse(t,T0-.3,T0+.8);GO(t-T0,wind=(1.4,.6,2.6),k=.0062);FX['pts']={'m':(0,-.1,1.2)}
         if t<T0:o.blow(t,(.02,.03,0),1.1)
     return show(c,[A],lambda t,u:(L3((.10,-3.1,1.25),(.0,-3.9,1.35),ss(u))+hh(t,.6),L3((0,0,1.18),(0,0,1.35),ss(u)),0,3.2),ex)
 @shot(55)
