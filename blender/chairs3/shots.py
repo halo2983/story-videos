@@ -106,7 +106,7 @@ def _():return netfaces('J',jg,((-.05,-2.1,1.14),(.05,-1.7,1.14)),((-.5,'rest','
 @shot(17)
 def _():
     S=dusk(1.0);onewin();c=camera(20,0);B=crowdS('joy');P_=ringpos(80,3,.9,-1,20,5.9,.92);E=putall(B,P_);nkey(.9,0,1.2,-4.5);W1=Web(links([(x,y,1.0) for x,y in P_],2.5,3,2,-3,.0),14,.026,5.5);LL=light('POINT',(0,6,3.5),900,'#ffc040',2.0);D_=Dust(1400,((-8,8),(-3,26),(0,18)),4,1.4,6);ta=w('a',1) if 0 else .95;MO=Moth(23);mkey(.4,(0,44,30))
-    def ex(t,u):sway(E,t,.05,.08);W1(t,.35);k=ss((t-ta)/.5);LL.data.energy=900+2200*k;D_(t,vel=(.1,0,2.0));q=ss((t-1.35)/.6);MO((2,46,8+20*q),t,flapw(.10,.2,.6),rev=.06+.25*q,lit=.2+.5*q,moon=2.6,hp=.2);FX['pts']={}
+    def ex(t,u):sway(E,t,.05,.08);W1(t,.35);k=ss((t-ta)/.5);LL.data.energy=900+2200*k;D_(t,vel=(.1,0,2.0));q=ss((t-1.35)/.6);MO((2,46,8+20*q),t,flapw(.10,.2,.6),rev=.06+.25*q,lit=.02+.68*q,moon=2.6*q+.001,hp=.2);FX['pts']={}
     return show(c,[],lambda t,u:(L3((0,-7.4,5.2),(0,-8.2,3.6),ss(u))+hh(t),L3((0,8,1.2),(0,14,7.5),ss((t-.8)/1.0)),0),ex)
 @shot(18)
 def _():
@@ -135,7 +135,7 @@ def _():
         l.data.energy=(20+230*math.exp(-e*5)) if on else 14*a;l2.data.energy=(190+520*math.exp(-e*3)) if on else 0;sp(e,(0,-.4,.1),3.0,5.0,3.0,.5);FX['aura']=[(p,1.0 if on else a*.5)];FX['pts']={'hit':(0,-.4,.9),'m':(0,-.85,1.15)};FX['th']=TH
     def cm(t,u):
         if t<TH:q=t/TH;return(V((-.15+.15*q,-3.4+.35*q,1.15))+hh(t,.5),(0,-.4,1.12),0,2.9-.3*q)
-        e=t-TH;k=back(e/.55,.7);return(V((0,-3.05-3.2*k-.4*e,1.15-.55*k))+shake(t,TH,.12,3)+hh(t),(0,-.4,1.12+.95*k+.2*e),.0,2.6+3.4*k)
+        e=t-TH;k=back(e/.55,.7);return(V((0,-3.05-2.1*k-.4*e,1.15-.62*k))+shake(t,TH,.12,3)+hh(t),(0,-.4,1.12+.62*k+.15*e),.0,2.6+2.2*k)
     return show(c,[A],cm,ex)
 @shot(23)
 def _():
@@ -347,7 +347,7 @@ def _():
 def _():
     S,E,c,ch=headend('eve',38);nkey(1.0,-1.6,.9,-3.0);area((0,2,6),420,'#ffcf80',3,(0,3,.8));m_=Mug(1.25);p=miloS();A=Act(p,x=-.72,y=-1.70,yaw=.42).K(-1,'rest','calm',hy=.65,gx=.8,hp=.10).K(.55,'rest','calm',hy=.05,hp=.0).K(1.1,'rest','tiredsmile',hy=-.10,hp=.0).go();D_=Dust(260,((-5,5),(-4,12),(0,6)),3,.6,5)
     def ex(t,u):m_((0,-.45,.725),t,(0,0,.6));D_(t,vel=(.1,0,-.25));p.blow(t,(.02,.02,0),1);FX['pts']={}
-    return show(c,[A],lambda t,u:(L3((.10,-4.2,1.22),(-.10,-3.8,1.18),ss(u))+hh(t,.5),(-.16,-1.6,.95),0,2.5),ex)
+    return show(c,[A],lambda t,u:(L3((.10,-4.2,1.22),(-.10,-3.8,1.18),ss(u))+hh(t,.5),(-.36,-1.6,.95),0,2.5),ex)
 @shot(55)
 def _():
     S=arena('eve',bnt=1);area((0,3,6),420,'#ffcf80',3,(0,1,.6));longtable(.2,5,1.15);c=camera(34,2.0);ch=chair(5,(0,-1.20,0),pi-.04,1.05);nkey(.9,-1.3,.6,-3.0);sp=area((-.4,-2.6,3.8),75,'#ffe0a8',.4,(0,-1.1,.5));m_=Mug(1.25);r=random.Random(5)
