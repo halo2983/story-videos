@@ -25,7 +25,7 @@ def meta(pth):
         if m is not None:cv2.imwrite(pth[:-4]+'.png',m)
     json.dump(d,open(pth[:-4]+'.json','w'))
 import json
-ap=argparse.ArgumentParser();ap.add_argument('n',type=int);ap.add_argument('--still',type=str);ap.add_argument('--w',type=int,default=720);ap.add_argument('--spp',type=int,default=4);ap.add_argument('--out',default='fr');ap.add_argument('--step',type=int,default=1);ap.add_argument('--mb',type=int,default=1);ap.add_argument('--mask',type=int,default=0);a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('n',type=int);ap.add_argument('--still',type=str);ap.add_argument('--w',type=int,default=640);ap.add_argument('--spp',type=int,default=4);ap.add_argument('--out',default='fr');ap.add_argument('--step',type=int,default=1);ap.add_argument('--mb',type=int,default=1);ap.add_argument('--mask',type=int,default=0);a=ap.parse_args()
 import hd
 if a.w<400:hd.HQ.update(hair=.35,fuzz=.15,grass=.3)
 G.i=a.n;studio(a.w,a.w*16//9,a.spp);C_=sc.cycles;C_.denoising_prefilter='FAST';C_.denoising_quality='BALANCED' if a.w>500 else 'FAST';C_.denoising_input_passes='RGB_ALBEDO_NORMAL';C_.use_light_tree=False;C_.seed=7;C_.transparent_max_bounces=16;C_.max_bounces=4;C_.diffuse_bounces=2;C_.glossy_bounces=2;C_.transmission_bounces=2;C_.sample_clamp_indirect=3;C_.sample_clamp_direct=0;C_.blur_glossy=.5;sc.cycles_curves.shape='RIBBONS';bpy.context.view_layer.use_pass_z=True

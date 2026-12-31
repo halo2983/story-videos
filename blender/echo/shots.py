@@ -37,9 +37,9 @@ def _():
     return show(c,[A],lambda t,u:(V((.5-.3*u,6.3+.3*u,1.05))+hh(t)+shake(t,tl,.20,4),L3((0,-6,2.4),(0,-4,1.6),ss(t/.6)),.03),ex)
 @shot(3)
 def _():
-    S=canyon('gold');c=camera(36,2.6);p=teacher8();W_=Word('goodbye',.235,'blue');th=w('goodbye')-.02;A=Act(p,x=.62,y=-1.9,yaw=-2.25).K(-1,'wave','smile').K(th-.05,'wave','joy',mo=.6,eyes='happy').go(lambda t,q:dict(Ro=.35+.30*math.sin(t*13),Re=.45+.2*math.sin(t*13+1)));keyl(-2.2,1.6,2.8,150,'#ffe0b0',1.4,(.7,-1.9,1.2))
-    def ex(t,u):e=max(0,t-th);W_.line((-.42-.10*e,-2.1-1.0*e,1.36+.26*e),back(seg(t-th,0,.16),1.2)*(1+.10*e),pi-.12,lambda i:(0,0,.04*math.sin(t*9+i),0,.10*math.sin(t*7+i),0,1));W_.hide(t<th);p.blow(t,(.0,.03,0),1.5);FX['pts']={}
-    return show(c,[A],lambda t,u:(V((-.10+.15*u,3.2-.3*u,1.20))+hh(t),(.02,-2.2,1.28),-.02,5.0),ex)
+    S=canyon('gold');c=camera(41,2.6);p=teacher8();W_=Word('goodbye',.24,'blue');th=w('goodbye')-.02;A=Act(p,x=.62,y=-1.9,yaw=-2.25).K(-1,'rest','smile',Rp=2.0,Ro=.25,Re=.3,Rf=.0,Lp=-.2,Lo=.25,hr=-.10).K(th-.10,'rest','joy',mo=.8,eyes='happy',Rp=2.0,Ro=.25,Re=.3,Rf=.0,Lp=-.4,Lo=.35,lean=.12,hr=.10).go(lambda t,q:dict(Rp=2.0+.22*math.sin(t*15),Re=.55+.45*math.sin(t*15+1),Ro=.30,hz=.05*abs(math.sin(t*7.5)),roll=.05*math.sin(t*7.5)));keyl(-2.2,1.6,2.8,150,'#ffe0b0',1.4,(.7,-1.9,1.2))
+    def ex(t,u):e=max(0,t-th);W_.line((-.42-.06*e,-2.1-1.0*e,1.66+.22*e),back(seg(t-th,0,.16),1.2)*(1+.10*e),pi-.12,lambda i:(0,0,.04*math.sin(t*9+i),0,.10*math.sin(t*7+i),0,1));W_.hide(t<th);p.blow(t,(.0,.03,0),1.5);FX['pts']={}
+    return show(c,[A],lambda t,u:(V((-.15+.3*u,3.2-.5*u,1.15))+hh(t),(.0,-2.2,1.30),-.02,5.0),ex)
 @shot(4)
 def _():
     S=canyon('gold');c=camera(23,0);W_=Word('GOODBYE',1.12,em=.10);p=teacher8();tl=.34;daykey(.7,-4,3)
@@ -57,9 +57,9 @@ def _():
     return show(c,[],lambda t,u:(V((-.05+.05*u,-.86+.05*u,3.75-.20*u))+hh(t,.3)+shake(t,tk,.02,9),(.0,.02,.75),0),ex)
 @shot(6)
 def _():
-    S=canyon('gold');c=camera(35,2.8);p=rex8();W_=Word('THE BEST',.235,'blue');th=w('best')-.02;A=Act(p,x=.62,y=-1.9,yaw=-2.25).K(-1,'hips','smug').K(.70,'fists','grin',lean=-.14,hp=-.18).K(th-.10,'fists','yell',lean=.14,hp=.02,Ls=.1).go(lambda t,q:dict(hz=.03*math.sin(t*40)*(t>th)));keyl(-2.2,1.6,2.9,155,'#ffe0b0',1.4,(.7,-1.9,1.3))
+    S=canyon('gold');c=camera(38,2.8);p=rex8();W_=Word('THE BEST',.25,'blue');th=w('best')-.02;A=Act(p,x=.62,y=-1.9,yaw=-2.25).K(-1,'hips','smug',lean=-.06,hp=-.10).K(.45,'rest','grin',lean=-.14,hp=-.18,Lp=1.1,Le=1.9,Lo=-.25,Lf=1,Rp=-.2,Re=.5).K(th-.34,'fists','flat',lean=-.30,hp=-.30,Ll=.2,Rl=.2,Lk=.5,Rk=.5).K(th-.06,'fists','yell',lean=.30,hp=.10,Ls=.1,Lp=-.9,Rp=-.9,Lo=.5,Ro=.5,Le=.3,Re=.3).go(lambda t,q:dict(hz=.025*math.sin(t*40)*(t>th)-.10*pulse(t,th-.36,th-.05)+.16*pulse(t,th-.05,th+.22),x=.62-.12*ss((t-th+.1)/.15)));keyl(-2.2,1.6,2.9,155,'#ffe0b0',1.4,(.7,-1.9,1.3))
     def ex(t,u):e=max(0,t-th);W_.line((-.44-.15*e,-2.1-1.2*e,1.62+.24*e),back(seg(t-th,0,.16),1.2)*(1+.12*e),pi-.12,lambda i:(0,0,.04*math.sin(t*9+i),0,.10*math.sin(t*7+i),0,1));W_.hide(t<th);p.blow(t,(.0,.03,.0),1.5);FX['pts']={}
-    return show(c,[A],lambda t,u:(V((.2-.3*u,3.7-.5*u,.95))+hh(t),(-.02,-2.2,1.50),.03,5.4),ex)
+    return show(c,[A],lambda t,u:(V((.2-.35*u,3.8-.5*u-.35*ss((t-th)/.2),.80))+hh(t)+shake(t,th,.03,6),(-.04,-2.2,1.48),.03,5.4),ex)
 @shot(7)
 def _():
     S=canyon('gold');c=camera(23,0);W1=Word('THE',2.1,em=.10);W2=Word('BEST',2.1,em=.10);p=rex8();tl=.40;daykey(.8,-4,2);A=Act(p,x=.0,y=.9,yaw=pi-.25).K(-1,'fists','yell').K(.16,'fists','shock').K(tl+.02,'cheeks','shock',lean=.25,Ll=.3,Rl=-.2).K(tl+.42,'fists','angry',lean=-.1).K(tl+.60,'fists','yell',lean=.10,hp=.05).go();sp=Splash(150,4,(.03,.13),'#e8c890')

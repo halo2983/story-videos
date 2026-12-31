@@ -43,7 +43,7 @@ def card(g):
     q=id(g)
     if q not in C:
         who=g['who'];ws=g['w'];b=[x for x in ws if x[3]];a=[x for x in ws if not x[3]];base=KD[who];hot='gold' if who=='M' else 'blood' if who=='E' else base
-        if b and a and ws[-1][3]:C[q]=draw([[x[0] for x in a],[x[0] for x in b]],[[base]*len(a),[hot]*len(b)],[74,128],300)
+        if b and a and all(x[3] for x in ws[len(a):]):C[q]=draw([[x[0] for x in a],[x[0] for x in b]],[[base]*len(a),[hot]*len(b)],[74,128],300)
         else:C[q]=draw([[x[0] for x in ws]],[[hot if x[3] else base for x in ws]],[122 if b else 88],300)
     return C[q]
 TITLE=draw([['THE','LAST'],['WORD']],[['ash','ash'],['gold']],[150,215],460)
