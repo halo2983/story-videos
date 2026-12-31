@@ -34,7 +34,16 @@ Sofo has the paid ElevenLabs plan (Creator, 131,000 credits a month; one episode
 - Check with creative_transcribe_audio on the finished mix: every line must be understood. Start each cut .2 seconds before the word (measure the sound, not only the word times).
 - `tools/publish.sh` and `publish_many.sh` REPLACE everything on the upload branch: older links stop working.
 
-## NEWEST BASE SINCE 30 DECEMBER 2026: blender/year (episode 9, New Year's Eve, epic then warm). Same HD look, wins over blender/winter for giants, towers and night towns
+## NEWEST BASE SINCE 30 DECEMBER 2026, EVENING: blender/echo (episode 10, funny, epic, warm end). Same HD look, wins over blender/year for giants with a real mouth, canyons, flying words and bedrooms
+- All files are in blender/echo; work folder /home/claude/r10 (paths inside the scripts). setup.sh first, then copy blender/winter/*, blender/year/* and blender/echo/* there. The heavy font is made once from mont.ttf (weight 900) as /home/claude/kit/montblack.ttf with fontTools instancer.
+- kit12.py: canyon(mood gold / night) with a ledge and striped walls (strata()), sky12(), Word (letters that fly one by one: stone, gold, blue), Echo (big soft creature: mouth that really opens, ears that bend and fold, lids, tears, arms that reach any point, open palm to stand on), Pillow, bedroom() with round window, lamp and quilt, Goat, windoweye(). Do not use the Echo, flying words or the pillow again unless Sofo asks for a part 2.
+- The Echo's L and R_ are world sides (L = minus x), whichever way it looks. With the camera at +y looking to -y, plus x is on the LEFT of the picture.
+- plan10.py makes the times, mix10.py is the whole mix (canyon echoes on the shouts), fixlines.py checks that no cut starts after the word.
+- pv2.py folder rows shots: 12 pictures of every shot in one row, the quickest way to judge movement.
+- Drawing: 720 wide for the big moments, 640 for the rest, 4 samples, 1,985 pictures took 6 hours (12:55 to 19:02) in the background (bg.sh, did not stop at 2 hours); effects 4 minutes. Everything was ready to draw 45 minutes after the start.
+- 30 December: Buffer refused YouTube again (Free plan). The rule stays: stop there and tell Sofo.
+
+## BASE SINCE 30 DECEMBER 2026: blender/year (episode 9, New Year's Eve, epic then warm). Same HD look, wins over blender/winter for giants, towers and night towns
 - All files are in blender/year; work folder /home/claude/r9 (paths inside the scripts). setup.sh first, then copy blender/winter/* and then blender/year/* there.
 - kit11.py: Year (clock giant), ClockHand (17 m sword), Loose (flying calendar pages), Horn (party horn that rolls out), topfloor()/top() (round tower roof), lowtown9(), bigtower(), plaza9(), Firework, Rocket, Baby (alarm clock), table9(), wall9(), hatcone(), candles(). Do not use the Old Year, the clock hands or the horn again unless Sofo asks for a part 2.
 - Check before the full drawing: a rolled horn in front of a mouth looks like a tongue (hold it lower); a hat on another hat must touch it; no giant roar under a spoken line.

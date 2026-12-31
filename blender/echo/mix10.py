@@ -28,7 +28,7 @@ def taps(x,dt=.34,n=4,g=.42,f=2600):
 # ---- voices
 V=np.zeros((M,2));SH=np.zeros((M,2));SO=np.zeros((M,2));TA=np.zeros((M,2))
 for f,a,b,sh,s,k in L:
-    x=fades(S[f][int(a*sr):int(b*sr)],.006,.03).mean(1);x=rb(x,k,.90 if f=='e1' else .94 if f=='e2' and sh in(29,31) else 1);x=np.stack([x,x],1);x=hp(x,38 if f[0]=='e' else 80);t={'e1':-15.5,'e2':-16.6}.get(f,-17)+(-2.0 if sh==40 else 0);x=x*db(t-lufs(x));i=int((F[sh]+s)*sr);q=SH if f=='e1' else SO if f=='e2' else V;q[i:i+len(x)]+=x
+    x=fades(S[f][int(a*sr):int(b*sr)],.006,.03).mean(1);x=rb(x,k,.90 if f=='e1' else .94 if f=='e2' and sh in(29,31) else 1);x=np.stack([x,x],1);x=hp(x,38 if f[0]=='e' else 80);t={'e1':-15.5,'e2':-16.6}.get(f,-17)+(.5 if sh==40 else 0);x=x*db(t-lufs(x));i=int((F[sh]+s)*sr);q=SH if f=='e1' else SO if f=='e2' else V;q[i:i+len(x)]+=x
     if sh in(1,3,34) and f!='e2':TA[i:i+len(x)]+=x
 def comp(x,th,ra):e=np.sqrt(np.maximum(lp((x**2).mean(1),25),1e-10));g=np.where(e>db(th),(e/db(th))**(1/ra-1),1);return x*g[:,None]
 V=comp(V+.20*bp(V,2800,6500)+.10*bp(V,150,300),-22,2.5)*db(3.5)
@@ -62,6 +62,7 @@ put('gust',.06,.30,.8,1.8);put('whoosh',f[0]+2.45,.42,.7);[put('pop',f[k]+t,.26,
 SL=lambda t,g,p=1.0:(put('slam',t,g,p),put('impact',t,g*.42,1.1,1.2))
 TL=f[2]+.46;SL(TL,.85);put('whoosh',TL-.10,.5,.8);[put('slam',TL+a,.34,1.2+.1*i,.6,pan=(-.4,.4,-.2,.5)[i]) for i,a in enumerate((.045,.09,.135,.18))];put('smash',TL+.03,.30,.8,1.2);put('pillow',f[2]+1.35,.25,.7)
 TL=f[4]+.34;put('whoosh',TL-.05,.55,.75);put('slam',TL,.40,1.2,.6);put('whoosh',f[4]+1.0,.45,.6);put('gust',f[4]+.55,.24,.9,1.2);put('pillow',f[5]+.26,.16,1.8)
+put('whoosh',f[6]+1.40,.34,1.1);put('foot',f[6]+1.62,.30,.8);put('slam',f[6]+1.62,.14,1.7,.3)
 SL(f[7]+.40,.80,1.05);put('whoosh',f[7]+.32,.45,.8);put('slam',f[7]+.62,.62,1.2,1.0);[put('slam',f[8]+.10+.145*i,.15+.008*i,1.75,.30,pan=.45*(-1)**(i+1)) for i in range(12)]
 put('rumble',f[10]+.0,.30,.9,1.5,frm=.7,fi=.2);put('slam',f[10]+.72,.18,.6,.8);put('pop',f[10]+1.12,.34,.75);[put('pop',f[10]+1.55+.13*i,.12,1.8+.2*i) for i in range(3)]
 put('rumble',f[11]+.0,.42,.8,1.9,frm=.7,fi=.1);put('step',f[11]+.52,.85,.75);put('step',f[11]+.72,.75,.8);put('slam',f[11]+.52,.40,.7,1.0)
@@ -76,6 +77,7 @@ C=f[24]+.62;put('whoosh',C-.10,.62,.95);put('smash',C,.95,.9);put('pillow',C,.70
 [put('gust',f[27]+a,g,.85,.9) for a,g in((.02,.55),(.60,.5),(1.0,.70))];put('impact',f[27]+1.0,.32,1.0,1.2);put('pop',f[29]+1.60,.20,1.0)
 put('gust',f[32]+.18,.45,.7,1.8);put('chimes',f[32]+.3,.46,1.0,3.9,frm=.55);[put('pop',f[32]+.3+.085*i,.10,1.1+.06*(i%7),pan=.6*(-1)**i) for i in range(20)];put('chimes',f[33]+.4,.30,1.2,1.4,frm=1.2)
 put('goat',f[36]+2.62,.40,1.0);put('click',f[39]+.42,.35,1.0);put('rumble',f[39]+.95,.14,.8,1.2,frm=.7,fi=.3);put('chimes',f[40]+.45,.22,1.1,2.3,frm=.6)
+put('pillow',f[25]+1.12,.18,.6);put('pop',f[37]+.02,.10,.8)
 x=rb(S['e2'][int(11.68*sr):int(13.30*sr)].mean(1),1.05);x=np.stack([x,x],1);add(lp(x,1300)*db(-30-lufs(x)),f[35]+.10);x=rb(S['e2'][int(8.7*sr):int(10.4*sr)].mean(1),1.5);x=np.stack([x,x],1);add(lp(x,1500)*db(-28-lufs(x)),f[37]+.02)
 # ---- music
 A=S['mus_a']*db(-18.5-lufs(S['mus_a'][12*sr:40*sr]));A2=S['mus_a']*db(-21.5-lufs(S['mus_a'][0:10*sr]));Bm=S['mus_b']*db(-13.0-lufs(S['mus_b'][:21*sr]));Cm=S['mus_c'];MU=np.zeros((M,2))
