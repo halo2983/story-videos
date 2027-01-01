@@ -1,6 +1,6 @@
 # TODAY (read this first)
-- **31 December 2026: BOTH POSTS OF TODAY ARE TAKEN (TikTok and YouTube): Episode 9 went up at 12:44 pm, and Part 1 of the new 3-part story, made in the chat with Sofo, goes up tonight.** The daily run finishes Episode 11 but does NOT post it today on any site. Keep it ready, with its links in stories.md.
-- **1 and 2 January 2027: one of the 2 posts a day is kept for Part 2 and Part 3 of that story (made in the chat).** The daily run may post 1 video a day on each site at most.
+- **Windsor lets us upload ONE video a day to YouTube (the count starts again at 3 am Toronto time). On 1, 2 and 3 January 2027 that one upload is for Parts 1, 2 and 3 of "Too Many Chairs", made in the chat with Sofo. The daily run does NOT post on YouTube through Windsor on these days; keep the film ready for later.**
+- **1, 2 and 3 January 2027, TikTok: one of the 2 posts a day is kept for Part 1, Part 2 and Part 3.** The daily run may post 1 video a day there at most.
 - **28 December 2026: SKIP.** Sofo and Claude are making today's video in the chat with the new HD graphics. The daily run makes nothing and posts nothing on this date. On later dates: run normally.
 - **Posting limit (Sofo, 28 December, wins over every other number in this file): at most 2 posts a day on each site. Take the whole day to develop them.**
 
