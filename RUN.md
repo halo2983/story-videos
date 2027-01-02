@@ -36,7 +36,15 @@ Sofo has the paid ElevenLabs plan (Creator, 131,000 credits a month; one episode
 - Check with creative_transcribe_audio on the finished mix: every line must be understood. Start each cut .2 seconds before the word (measure the sound, not only the word times).
 - `tools/publish.sh` and `publish_many.sh` REPLACE everything on the upload branch: older links stop working.
 
-## NEWEST BASE SINCE 30 DECEMBER 2026, EVENING: blender/echo (episode 10, funny, epic, warm end). Same HD look, wins over blender/year for giants with a real mouth, canyons, flying words and bedrooms
+## BASE OF 1 JANUARY 2027: blender/owl (episode 11, funny, epic, warm end). Same HD look, wins over blender/echo for feathers, statues, flying and town squares
+- All files are in blender/owl; work folder /home/claude/r11 (paths inside the scripts). setup.sh first, then copy blender/hd/*, winter/*, year/*, echo/* and owl/* there, make st fr pv and /tmp/w, run `python3 plan11.py` (makes voice.wav), and make montblack.ttf.
+- kit13.py (owl): Owl (feathers, lids, tear, beak, feet, cage(), flap), square13(mood), roofs(), sky13('high'), stonify()/p.st() (a line of light turns a person into stone), shades, tape13, Pigeon, Onion, chunk13 (a piece of the square), Beam, Crumbs, bigquilt, cape, Bubble (snore). Do not use the owl, the staring game, statues or the onion again unless Sofo asks for a part 2.
+- Closed eyes: lid=1 and slid at least .6, ba=-1.5; with slid=.36 a gold slit stays open.
+- Drawing: 720 wide for the big moments, 640 for the rest, 2,130 pictures took 6 h 35 (12:34 to 19:10) with two redraws. Background jobs did not stop at 2 hours. Effects at full size: 8 minutes in two halves.
+- Finished video node: add a sandbox node with assets {"clip":{"kind":"video"}}, then connect the video to its port "clip", then run it. Its download link works for Windsor and Buffer.
+- Live count of today's posts: Windsor get_action_history (get_data is a cached list and can miss today).
+
+## BASE SINCE 30 DECEMBER 2026, EVENING: blender/echo (episode 10, funny, epic, warm end). Same HD look, wins over blender/year for giants with a real mouth, canyons, flying words and bedrooms
 - All files are in blender/echo; work folder /home/claude/r10 (paths inside the scripts). setup.sh first, then copy blender/winter/*, blender/year/* and blender/echo/* there. The heavy font is made once from mont.ttf (weight 900) as /home/claude/kit/montblack.ttf with fontTools instancer.
 - kit12.py: canyon(mood gold / night) with a ledge and striped walls (strata()), sky12(), Word (letters that fly one by one: stone, gold, blue), Echo (big soft creature: mouth that really opens, ears that bend and fold, lids, tears, arms that reach any point, open palm to stand on), Pillow, bedroom() with round window, lamp and quilt, Goat, windoweye(). Do not use the Echo, flying words or the pillow again unless Sofo asks for a part 2.
 - The Echo's L and R_ are world sides (L = minus x), whichever way it looks. With the camera at +y looking to -y, plus x is on the LEFT of the picture.
