@@ -44,6 +44,11 @@ Sofo has the paid ElevenLabs plan (Creator, 131,000 credits a month; one episode
 - Finished video node: add a sandbox node with assets {"clip":{"kind":"video"}}, then connect the video to its port "clip", then run it. Its download link works for Windsor and Buffer.
 - Live count of today's posts: Windsor get_action_history (get_data is a cached list and can miss today).
 
+## FOR LONG STORIES AND CROWDS: blender/chairs, chairs2, chairs3 (31 December 2026, "Too Many Chairs", 3 parts of 2 minutes, epic then touching)
+- kit13.py: giant moth, gold dust, many chairs, June (Milo's sister). kit14.py: gold rims for the forgotten, threads, class room and streets full of people. kit15.py: net of threads, moth that unravels, long table.
+- 576 wide, 4 samples, 24 pictures a second: about 7 to 12 pictures a minute, so a 2-minute part takes 4 to 6 hours. Start it in the background, 2 hours at most each time; run `python3 resume.py FOLDER` before each new start, then `bash batch.sh $(seq 0 N)`.
+- Before building the film, check that no picture number is missing (two were missing once). Keep the finished file under 100 MB for YouTube (ffmpeg -maxrate 6300k for 2 minutes) and keep 12 GB of disk free for each part.
+
 ## BASE SINCE 30 DECEMBER 2026, EVENING: blender/echo (episode 10, funny, epic, warm end). Same HD look, wins over blender/year for giants with a real mouth, canyons, flying words and bedrooms
 - All files are in blender/echo; work folder /home/claude/r10 (paths inside the scripts). setup.sh first, then copy blender/winter/*, blender/year/* and blender/echo/* there. The heavy font is made once from mont.ttf (weight 900) as /home/claude/kit/montblack.ttf with fontTools instancer.
 - kit12.py: canyon(mood gold / night) with a ledge and striped walls (strata()), sky12(), Word (letters that fly one by one: stone, gold, blue), Echo (big soft creature: mouth that really opens, ears that bend and fold, lids, tears, arms that reach any point, open palm to stand on), Pillow, bedroom() with round window, lamp and quilt, Goat, windoweye(). Do not use the Echo, flying words or the pillow again unless Sofo asks for a part 2.
